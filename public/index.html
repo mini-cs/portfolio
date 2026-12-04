@@ -168,6 +168,20 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
   .toc .me::before { width: 18px; opacity: 1; }
   .band, footer { padding-left: 220px; }
 }
+
+/* 펴봄 구조 */
+.flow { list-style: none; margin: 16px 0 0; padding: 0; counter-reset: s; }
+.flow li { counter-increment: s; position: relative; display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: 12px; padding: 10px 0 10px 40px; border-top: 1px solid var(--line); font-size: 15px; }
+.flow li:last-child { border-bottom: 1px solid var(--line); }
+.flow li::before { content: counter(s); position: absolute; left: 0; top: 10px; width: 24px; height: 24px; border: 1px solid #cfccc6; border-radius: 50%; font-size: 12px; line-height: 22px; text-align: center; color: var(--gray); font-variant-numeric: tabular-nums; }
+.flow b { font-weight: 600; color: var(--ink); }
+.flow span { color: var(--ink-2); }
+.flow li.key::before { background: var(--ink); border-color: var(--ink); color: #fff; }
+.flow-out { font-size: 15px; color: var(--gray); }
+@media (max-width: 599px) { .flow li { grid-template-columns: minmax(0, 1fr); } }
+footer .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+footer p { margin: 0; }
+.contact a { margin-right: 16px; color: var(--ink-2); }
 @media print {
   @page { size: A4; margin: 14mm 14mm 16mm; }
   .toc, .pdf { display: none !important; }
@@ -183,6 +197,15 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
   .shot img.phone { width: 230px; }
   .card { aspect-ratio: auto; gap: 18px; }
   .card-links { flex-direction: column; gap: 2px; }
+  .story { margin-top: 32px; }
+  .story h3 { margin-top: 22px; }
+  .story p { margin-top: 6px; }
+  .metrics { margin-top: 28px; }
+  .metric { padding-top: 18px; padding-bottom: 18px; }
+  .flow li { padding-top: 6px; padding-bottom: 6px; }
+  .list { margin-top: 24px; }
+  .list li { padding: 10px 0; }
+  .skills { break-inside: avoid; }
   .card-links a[href^="mailto"]::after { content: " " attr(title); }
   .card-links .ext::after { content: " " attr(href); font-size: 1em; }
   a { text-decoration: none; }
@@ -236,7 +259,7 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
           <dt>기간</dt><dd>2026.10~ (진행 중)</dd>
           <dt>역할</dt><dd>개인 프로젝트 (기획, 개발, 평가)</dd>
           <dt>기술</dt><dd>Python(FastAPI), OpenAI API, Neon Postgres + pgvector, Supabase, Vercel</dd>
-          <dt>링크</dt><dd><a class="ext" href="https://pyeobom.help" target="_blank" rel="noopener noreferrer">pyeobom.help</a><br><a class="ext" href="https://github.com/mini-cs/pyeobom" target="_blank" rel="noopener noreferrer" aria-label="펴봄 GitHub 저장소">GitHub</a><br><a class="ext" href="https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c" target="_blank" rel="noopener noreferrer" aria-label="펴봄 Notion 페이지">Notion</a></dd>
+          <dt>링크</dt><dd><a class="ext" href="https://pyeobom.help" target="_blank" rel="noopener noreferrer">pyeobom.help</a><br><a class="ext" href="https://github.com/mini-cs/pyeobom" target="_blank" rel="noopener noreferrer" aria-label="펴봄 GitHub 저장소">GitHub</a><br><a class="ext" href="https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c" target="_blank" rel="noopener noreferrer" aria-label="펴봄 Notion 페이지">Notion</a><br><a class="ext" href="https://docs.google.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view" target="_blank" rel="noopener noreferrer" aria-label="펴봄 시연 영상">시연 영상</a></dd>
         </dl>
       </div>
       <div class="metrics">
@@ -248,12 +271,24 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
         <figcaption>실제 답변 화면 (2026.12.04, 모바일). '이불 코스는 어떻게 해요?'에 최대 용량 4.0 kg을 소수점까지 답하고, 근거로 사용설명서 38쪽 원문을 펼쳐 보여 줍니다.</figcaption>
       </figure>
       <div class="story">
+        <h3><span class="k">구조</span> 질문 하나가 답이 되기까지</h3>
+        <ol class="flow">
+          <li><b>입력 검사</b><span>빈 질문·길이·모델을 확인하고 전화·이메일·주소를 가립니다</span></li>
+          <li><b>질문 바꾸기</b><span>앞 대화가 있을 때만, 앞 대화를 참고해 혼자 읽어도 되는 한 문장으로 바꿉니다</span></li>
+          <li><b>임베딩</b><span>OpenAI text-embedding-3-small</span></li>
+          <li><b>검색</b><span>Neon Postgres + pgvector에서 고른 모델의 설명서 조각만 찾습니다</span></li>
+          <li><b>답변</b><span>OpenAI가 근거 조각과 인용을 함께 냅니다</span></li>
+          <li class="key"><b>근거 검증</b><span>인용이 찾은 조각에 그대로 있는지 검사합니다. 어긋나면 한 번 더 묻고, 또 어긋나면 "찾지 못함"으로 답합니다</span></li>
+        </ol>
+        <p class="flow-out">→ 화면에는 답과 쪽 번호, 원문 인용이 함께 나갑니다. 설명서 PDF와 공식 가이드는 미리 조각으로 나눠 임베딩해 DB에 넣어 둡니다(로컬, LangChain 없이 직접 구성).</p>
         <h3><span class="k">문제</span> 설명서 PDF를 글자로 바꾸는 단계에서 소수점이 사라졌습니다</h3>
         <p>테스트 질문의 정답을 원문과 대조하다가, 처음 쓴 도구(pdfplumber)가 "4.0 kg"을 "4 0 kg"으로 바꾼 것을 찾았습니다. 다시 세어 보니 삼성 설명서의 kg 값 24곳에서 소수점이 지워져 있었습니다.</p>
         <h3><span class="k">결정</span> 소수점 유지를 기준에 넣고 추출 도구 4개를 다시 비교했습니다</h3>
         <p>처음 비교(pdfplumber, MarkItDown)에서는 MarkItDown도 안에서 pdfplumber를 써서 차이가 드러나지 않았습니다. pdfplumber, pypdf, pdftotext, pypdfium2를 다시 비교하니 pdftotext와 pypdfium2가 점을 지켰습니다. 그중 pypdfium2를 골라 제 컴퓨터에서 pdfplumber와 같은 기준으로 다시 쟀고(삼성 설명서 추출 6.9초 → 0.2초), 과정을 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/016-%EC%B6%94%EC%B6%9C-%EB%8F%84%EA%B5%AC-%EC%84%A0%ED%83%9D.md" target="_blank" rel="noopener noreferrer">결정기록 016</a>에 남겼습니다.</p>
         <h3><span class="k">결과</span> 30문항 평가에서 답이 있는 25문항 중 22문항을 맞혔습니다</h3>
         <p>사람이 직접 판정한 결과입니다. 답이 없어야 하는 함정 5문항에서는 지어낸 답이 한 번도 나오지 않았습니다.</p>
+        <h3><span class="k">2차</span> 없는 모델은 요청받고, 추가되면 메일로 알렸습니다</h3>
+        <p>지원하지 않는 모델은 로그인(메일 코드·구글)한 뒤 요청할 수 있게 했습니다. 요청은 Supabase 표에 저장되고 RLS로 본인 요청만 읽히며, 요청이 들어오거나 상태가 바뀌면 데이터베이스 웹훅이 메일(Resend)을 보냅니다. 요청 #44로 LG 드럼세탁기 FX21을 더해 운영 모델이 4개가 됐습니다.</p>
         <h3><span class="k">AI와 일한 방식</span> 구현은 AI가, 문제 정의와 판단·검증은 제가 맡았습니다</h3>
         <p>구현과 테스트는 Claude Code가 맡았고, 저는 문제를 정의하고 무엇을 채택할지 판단하고 결과를 검증했습니다. 소수점 버그도 정답을 원문과 대조하다 제가 찾았고, 정답률은 제가 직접 판정했습니다. Claude와 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EC%9E%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.md" target="_blank" rel="noopener noreferrer">작업 가이드라인</a>을 정해 두고 개발했습니다. AI가 틀린 곳은 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/AI-%EC%8B%A4%EC%88%98-%EA%B8%B0%EB%A1%9D.md" target="_blank" rel="noopener noreferrer">AI 실수 기록</a>에 날짜와 함께 남겼습니다.</p>
       </div>
@@ -417,6 +452,6 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
     </div>
   </section>
 </main>
-<footer><div class="wrap">2026.12.04 업데이트</div></footer>
+<footer><div class="wrap foot"><p class="contact"><a href="mailto:blackmindy@naver.com">blackmindy@naver.com</a> <a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer">github.com/mini-cs</a></p><p>2026.12.04 업데이트</p></div></footer>
 </body>
 </html>

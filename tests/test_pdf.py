@@ -26,7 +26,7 @@ def test_pdf_file_is_a_real_short_pdf():
 
 def test_pdf_matches_the_current_page():
     # 페이지를 고치고 PDF를 다시 만들지 않으면 실패: 맨 아래 업데이트 날짜와 첫 화면 제목이 같아야 한다
-    date = re.search(r"<footer><div class=\"wrap\">(\S+) 업데이트</div></footer>", html()).group(1)
+    date = re.search(r"<footer>.*?<p>(\d{4}\.\d{2}\.\d{2}) 업데이트</p>.*?</footer>", html(), re.S).group(1)
     t = re.sub(r"\s+", " ", pdf_text())
     assert f"{date} 업데이트" in t
     assert "운영 서버 반영부터" in t and "AI 서비스 평가까지" in t

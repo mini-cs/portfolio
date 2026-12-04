@@ -52,11 +52,13 @@ def test_screen_comes_before_the_story():
         assert h.index('<figure class="shot">') < h.index('<div class="story">'), sec
 
 
-def test_footer_shows_only_the_update_date():
-    # 이름은 명함과 목차에 이미 있으므로 맨 아래는 마지막 업데이트 날짜만
+def test_footer_shows_contact_and_update_date_but_no_name():
+    # 끝까지 읽은 사람이 바로 연락할 수 있게 주소를 글자 그대로, 이름은 명함·목차에 있으므로 넣지 않는다
     foot = re.search(r"<footer>(.*?)</footer>", PAGE.read_text(encoding="utf-8"), re.S).group(1)
-    text = re.sub(r"<[^>]+>", "", foot).strip()
-    assert re.fullmatch(r"\d{4}\.\d{2}\.\d{2} 업데이트", text), text
+    assert '<a href="mailto:blackmindy@naver.com">blackmindy@naver.com</a>' in foot
+    assert re.search(r'<a class="ext" href="https://github\.com/mini-cs"[^>]*>github\.com/mini-cs</a>', foot)
+    assert re.search(r"<p>\d{4}\.\d{2}\.\d{2} 업데이트</p>", foot)
+    assert "임종찬" not in foot
 
 
 def test_internship_has_no_screens():

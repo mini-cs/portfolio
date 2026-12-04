@@ -166,3 +166,34 @@ def test_princessmaker_links_its_demo_video_because_it_cannot_run():
         r'<a class="ext" href="https://drive\.google\.com/file/d/1lNuPwulXkdzGljxSCBKSNlnScTQvGTa2/view"'
         r' target="_blank" rel="noopener noreferrer"[^>]*>시연 영상</a>', h)
     assert "동작은 시연 영상으로 볼 수 있습니다" in h
+
+
+def test_pyeobom_links_its_v2_demo_video():
+    # 2차(요청·로그인·메일 알림) 흐름은 화면 하나로 보이지 않아 시연 영상(Google Vids, 링크 공유)으로 보여 준다
+    h = section_html("pyeobom")
+    assert re.search(
+        r'<a class="ext" href="https://docs\.google\.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view"'
+        r' target="_blank" rel="noopener noreferrer" aria-label="펴봄 시연 영상">시연 영상</a>', h)
+    links = re.search(r"<dt>링크</dt><dd>(.*?)</dd>", h).group(1)
+    assert links.index("pyeobom.help") < links.index("시연 영상")
+
+
+FLOW_STEPS = ["입력 검사", "질문 바꾸기", "임베딩", "검색", "답변", "근거 검증"]
+
+
+def test_pyeobom_shows_how_a_question_becomes_an_answer():
+    # 리뷰어의 첫 질문 "어떻게 돌아가요?"에 답하는 그림: README·코드에 있는 순서 그대로, 근거 검증만 강조
+    h = section_html("pyeobom")
+    flow = re.search(r'<ol class="flow">(.*?)</ol>', h, re.S)
+    assert flow, "구조 그림 없음"
+    steps = re.findall(r"<li(?: class=\"(\w+)\")?><b>(.*?)</b>", flow.group(1))
+    assert [s for _, s in steps] == FLOW_STEPS
+    assert [s for cls, s in steps if cls == "key"] == ["근거 검증"]
+    assert h.index('<ol class="flow">') < h.index('<span class="k">문제</span>')
+    assert "LangChain 없이" in h
+
+
+def test_pyeobom_mentions_phase2_backend_features():
+    t = section_text("pyeobom")
+    for s in ["2차", "로그인", "RLS", "Resend", "FX21", "4개"]:
+        assert s in t, s
