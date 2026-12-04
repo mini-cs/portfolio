@@ -6,218 +6,250 @@
 <title>임종찬 · 신입 백엔드 개발자 포트폴리오</title>
 <meta name="description" content="신입 백엔드 개발자 임종찬의 포트폴리오: 펴봄, BookGrow, 프린세스 메이커, 효성전기 IT팀 현장실습">
 <style>
+/*
+  틀: Will Beeching — 흰 바탕과 옅은 회색 띠가 번갈아, 왼쪽에 작은 목차, 두 톤(회색+검정) 제목, 굵기 400
+  프로젝트 머리: Zion 케이스 스터디 — 작은 테두리 칩, 큰 제목, 가는 선 사이의 큰 숫자 두 개
+  본문: Wayflyer — 문장으로 된 소제목
+  비밀 값: Francisc Toth — 가는 선으로 나눈 세 칸과 고정폭 라벨
+*/
 :root {
-  --ink: #161616;
-  --ink-2: #4a4a4a;
-  --mute: #767676;
-  --line: #e4e4e4;
-  --wash: #f6f6f4;
-  --accent: #1d4fa3;
-  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --ink: #111;
+  --ink-2: #3f3f3f;
+  --gray: #5c5c5c;
+  --mute: #8a8a8a;
+  --line: #e4e2de;
+  --band: #f7f6f5;
+  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "D2Coding", monospace;
+  --wrap: 1000px;
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body {
-  margin: 0;
-  background: #fff;
-  color: var(--ink);
-  font: 16px/1.75 var(--sans);
-  word-break: keep-all;
-  overflow-wrap: break-word;
+  margin: 0; background: #fff; color: var(--ink);
+  font: 400 17px/1.7 var(--sans);
+  word-break: keep-all; overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
-.layout { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-.toc {
-  display: flex; flex-wrap: wrap; gap: 4px 16px;
-  padding: 16px 0; border-bottom: 1px solid var(--line);
-  font-size: 14px;
-}
-.toc a { color: var(--ink-2); text-decoration: none; }
-.toc a:hover { color: var(--ink); text-decoration: underline; }
-.toc .toc-name { color: var(--ink); font-weight: 600; margin-right: 8px; }
-main { min-width: 0; }
-section { padding: 56px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
-section:last-child { border-bottom: none; }
-.label { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--mute); margin: 0 0 8px; }
-h1, h2, h3 { line-height: 1.35; margin: 0; }
-h2 { font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
-h3 { font-size: 18px; font-weight: 600; margin-top: 28px; }
-p { margin: 8px 0 0; }
-.ext::after { content: " ↗"; font-size: .85em; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #b9b6b0; text-underline-offset: 4px; }
+a:hover { text-decoration-color: currentColor; }
+.ext::after { content: "↗"; margin-left: 2px; font-size: .8em; }
+h1, h2, h3 { font-weight: 400; margin: 0; }
+p { margin: 0; }
+.dim { color: var(--gray); }
 
-/* 첫 화면: 큰 문장 + 명함 */
-#intro { padding-top: 72px; }
-.headline { font-size: 34px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; max-width: 20em; }
+/* 목차 */
+.toc { padding: 20px max(5vw, 20px); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.toc a { text-decoration: none; color: var(--gray); }
+.toc a:hover { color: var(--ink); }
+.toc .me { color: var(--ink); }
+
+/* 띠와 내부 폭 */
+.band { padding: 88px max(5vw, 20px); }
+.band.alt { background: var(--band); }
+.wrap { max-width: var(--wrap); margin: 0 auto; }
+.title { font-size: clamp(30px, 4.2vw, 44px); line-height: 1.22; letter-spacing: -.02em; }
+.title span { display: block; }
+
+/* 첫 화면 */
+#intro { padding-top: 120px; padding-bottom: 72px; }
+.headline { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.18; letter-spacing: -.025em; }
+.hero-row { display: grid; gap: 40px; margin-top: 56px; align-items: start; }
+.headline span { display: block; }
 .card {
-  margin-top: 32px; max-width: 360px; padding: 20px 22px;
-  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  width: 100%; max-width: 360px; aspect-ratio: 1.75 / 1;
+  border: 1px solid var(--line); border-radius: 14px; background: #fff;
+  padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between;
 }
-.card-name { margin: 0; font-size: 22px; font-weight: 600; }
-.card-role { margin: 2px 0 0; color: var(--mute); font-size: 14px; }
-.card-links { list-style: none; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
-.card-links li + li { margin-top: 4px; }
-.points { margin: 32px 0 0; padding: 0; list-style: none; max-width: 40em; }
-.points li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.card-name { font-size: 24px; letter-spacing: -.01em; }
+.card-role { color: var(--gray); font-size: 14px; margin-top: 2px; }
+.card-links { display: flex; gap: 20px; list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); font-size: 15px; }
+.points { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.points li { padding: 20px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
+.points b { display: block; font-weight: 400; color: var(--mute); font-size: 13px; margin-bottom: 4px; }
 
-/* 프로젝트 머리: 제목 아래 큰 숫자 두 개 + 옆 칸 정보 */
-.project-head { display: grid; gap: 24px; margin-top: 4px; }
-.lede { color: var(--ink-2); max-width: 36em; }
-.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
-.metric { background: var(--wash); border-radius: 8px; padding: 14px 16px; }
-.metric-label { margin: 0; font-size: 13px; color: var(--mute); }
-.metric-value { margin: 2px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
-.metric-note { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
-.meta { margin: 0; font-size: 14px; }
-.meta dt { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 12px; }
+/* 프로젝트 머리 */
+.chip { display: inline-block; border: 1px solid #cfccc6; border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--gray); margin-bottom: 20px; }
+.project-head { display: grid; gap: 32px; }
+.lede { margin-top: 18px; color: var(--ink-2); max-width: 34em; }
+.status { display: inline-block; margin-top: 16px; font-size: 14px; color: #7a4a00; background: #fbf0dc; border-radius: 999px; padding: 3px 12px; }
+.meta { margin: 0; font-size: 15px; }
+.meta dt { font-size: 13px; color: var(--mute); margin-top: 16px; }
 .meta dt:first-child { margin-top: 0; }
-.meta dd { margin: 2px 0 0; }
-.status { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 6px; background: #fff4e0; color: #6b4300; font-size: 14px; }
+.meta dd { margin: 2px 0 0; color: var(--ink-2); }
+.meta a { color: var(--ink); }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.metric { padding: 28px 24px 28px 0; }
+.metric + .metric { padding-left: 24px; border-left: 1px solid var(--line); }
+.metric-value { font-size: clamp(40px, 6vw, 60px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.metric-value small { font-size: .42em; letter-spacing: 0; margin-left: 4px; color: var(--ink-2); }
+.metric-label { margin-top: 12px; font-size: 14px; color: var(--gray); }
 
-/* 프로젝트 본문: 문장형 소제목 */
-.story p { color: var(--ink-2); max-width: 40em; }
-.story h3 + p { margin-top: 6px; }
-figure { margin: 20px 0 0; }
-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
-figcaption { margin-top: 6px; font-size: 13px; color: var(--mute); }
-/* 비밀 값 관리: 얇은 선으로 나눈 세 칸 + 고정폭 라벨 */
-.steps { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
-.step { border: 1px solid #cfcfcf; padding: 18px 18px 20px; }
-.step + .step { border-top: none; }
-.step-label { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: .03em; }
-.step h3 { margin-top: 8px; font-size: 17px; }
-.step p { font-size: 15px; color: var(--ink-2); }
-.footnote { font-size: 13px; color: var(--mute); max-width: 44em; }
+/* 프로젝트 본문 */
+.story { margin-top: 56px; max-width: 680px; }
+.story h3 { font-size: 21px; line-height: 1.45; letter-spacing: -.01em; margin-top: 40px; }
+.story h3:first-child { margin-top: 0; }
+.story h3 .k { color: var(--mute); margin-right: 6px; }
+.story p { margin-top: 10px; color: var(--ink-2); }
+figure { margin: 24px 0 0; }
+figure img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+figcaption { margin-top: 8px; font-size: 13px; color: var(--mute); }
+
+/* 비밀 값 관리 */
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 48px; border: 1px solid #d6d3cd; }
+.step { padding: 24px 24px 28px; background: #fff; }
+.step + .step { border-top: 1px solid #d6d3cd; }
+.step-label { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: .02em; }
+.step h3 { font-size: 19px; margin-top: 14px; }
+.step p { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+.footnote { margin-top: 16px; font-size: 13px; color: var(--mute); max-width: 52em; }
 
 /* 현장실습, 교육과 기술 */
-.list { margin: 16px 0 0; padding: 0; list-style: none; max-width: 44em; }
-.list li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
-.list li:last-child { border-bottom: 1px solid var(--line); }
-.list b { color: var(--ink); font-weight: 600; }
-.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
-.skills li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
-.skills .lv { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-left: 6px; }
-.skills .why { display: block; font-size: 12px; color: var(--mute); }
-@media (max-width: 479px) {
+.list { margin: 40px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); max-width: 760px; }
+.list li { padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 16px; }
+.list b { display: block; font-weight: 400; color: var(--ink); margin-bottom: 2px; }
+.sub { font-size: 21px; margin-top: 56px; }
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.skills li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.skills .lv { font-size: 13px; color: var(--mute); margin-left: 6px; }
+.skills .why { display: block; font-size: 12px; color: var(--mute); margin-top: 2px; }
+footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute); }
+
+@media (max-width: 599px) {
+  .band { padding-top: 64px; padding-bottom: 64px; }
+  #intro { padding-top: 72px; }
   .metrics { grid-template-columns: minmax(0, 1fr); }
-  .headline { font-size: 30px; }
+  .metric { padding: 22px 0; }
+  .metric + .metric { padding-left: 0; border-left: none; border-top: 1px solid var(--line); }
 }
 @media (min-width: 768px) {
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .step + .step { border-top: 1px solid #cfcfcf; border-left: none; }
-  .project-head { grid-template-columns: minmax(0, 1fr) 220px; gap: 40px; }
-  .meta { border-left: 1px solid var(--line); padding-left: 20px; }
+  .step + .step { border-top: none; border-left: 1px solid #d6d3cd; }
+  .project-head { grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; align-items: start; }
 }
-@media (min-width: 1024px) {
-  .layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 56px; }
+@media (min-width: 900px) {
+  .hero-row { grid-template-columns: 340px minmax(0, 1fr); gap: 56px; }
+}
+@media (min-width: 1200px) {
+  .band { padding-top: 128px; padding-bottom: 128px; }
+  #intro { padding-top: 168px; padding-bottom: 96px; }
   .toc {
-    position: sticky; top: 0; align-self: start;
-    flex-direction: column; flex-wrap: nowrap; gap: 6px;
-    padding: 56px 0; border-bottom: none;
+    position: fixed; left: 40px; top: 160px; z-index: 1;
+    flex-direction: column; flex-wrap: nowrap; gap: 10px;
+    padding: 0; border: none; font-size: 13px; width: 150px;
   }
-  .toc .toc-name { margin: 0 0 12px; }
+  .toc a { display: flex; align-items: center; gap: 8px; }
+  .toc a::before { content: ""; width: 6px; height: 1px; background: currentColor; opacity: .6; }
+  .toc .me { margin-bottom: 10px; }
+  .toc .me::before { width: 18px; opacity: 1; }
+  .band, footer { padding-left: 220px; }
 }
 </style>
 </head>
 <body>
-<div class="layout">
-  <nav class="toc" aria-label="목차">
-    <a class="toc-name" href="#intro">임종찬</a>
-    <a href="#pyeobom">펴봄</a>
-    <a href="#bookgrow">BookGrow</a>
-    <a href="#princessmaker">프린세스 메이커</a>
-    <a href="#secrets">비밀 값 관리</a>
-    <a href="#internship">현장실습</a>
-    <a href="#education">교육과 기술</a>
-  </nav>
-  <main>
-    <section id="intro">
-      <h1 class="headline">현업 요청 프로그램을 운영 서버까지 반영해 본 신입 백엔드 개발자</h1>
-      <div class="card">
-        <p class="card-name">임종찬</p>
-        <p class="card-role">신입 백엔드 개발자</p>
-        <ul class="card-links">
-          <li><a href="mailto:blackmindy@naver.com">blackmindy@naver.com</a></li>
-          <li><a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer">github.com/mini-cs</a></li>
+<nav class="toc" aria-label="목차">
+  <a class="me" href="#intro">임종찬</a>
+  <a href="#pyeobom">펴봄</a>
+  <a href="#bookgrow">BookGrow</a>
+  <a href="#princessmaker">프린세스 메이커</a>
+  <a href="#secrets">비밀 값 관리</a>
+  <a href="#internship">현장실습</a>
+  <a href="#education">교육과 기술</a>
+</nav>
+<main>
+  <section id="intro" class="band">
+    <div class="wrap">
+      <h1 class="headline"><span class="dim">현업 요청 프로그램을 운영 서버까지</span><span>반영해 본 신입 백엔드 개발자</span></h1>
+      <div class="hero-row">
+        <div class="card">
+          <div>
+            <p class="card-name">임종찬</p>
+            <p class="card-role">신입 백엔드 개발자</p>
+          </div>
+          <ul class="card-links">
+            <li><a href="mailto:blackmindy@naver.com" title="blackmindy@naver.com">Email</a></li>
+            <li><a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div><!-- /card -->
+        <ul class="points">
+        <li><b>실무</b>효성전기 IT팀 현장실습에서 현업이 요청한 프로그램 두 개를 개발해 운영 서버에 반영했고, 실습이 끝난 뒤에도 그대로 쓰였습니다.</li>
+        <li><b>팀 프로젝트</b>교육과정 팀 프로젝트 두 번 모두 팀장을 맡아 DB 설계와 백엔드를 담당했습니다.</li>
+        <li><b>개인 프로젝트</b>가전 설명서를 근거로만 답하는 서비스 펴봄을 만들어 30문항으로 평가하고 운영하고 있습니다.</li>
         </ul>
-      </div><!-- /card -->
-      <ul class="points">
-        <li>효성전기 IT팀 현장실습에서 현업이 요청한 프로그램 두 개를 개발해 운영 서버에 반영했고, 실습이 끝난 뒤에도 그대로 쓰였습니다.</li>
-        <li>교육과정 팀 프로젝트 두 번 모두 팀장을 맡아 DB 설계와 백엔드를 담당했습니다.</li>
-        <li>개인 프로젝트 펴봄에서 가전 설명서를 근거로만 답하는 서비스를 만들어 30문항으로 평가하고 운영하고 있습니다.</li>
-      </ul>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="pyeobom">
-      <p class="label">01 · 개인 프로젝트 · 2026.10~</p>
+  <section id="pyeobom" class="band alt">
+    <div class="wrap">
+      <span class="chip">개인 프로젝트 · 2026.10~</span>
       <div class="project-head">
         <div>
-          <h2>펴봄 — 가전 설명서 Q&amp;A 서비스</h2>
-          <p class="lede">가전 공식 설명서에서 근거를 찾아 답하고, 근거가 된 쪽수와 원문을 함께 보여 주는 서비스입니다. 설명서에 없는 내용은 추측하지 않고 모른다고 답합니다.</p>
-          <div class="metrics">
-            <div class="metric"><p class="metric-label">사람 판정 정답률 (답이 있는 질문)</p><p class="metric-value">25문항 중 22문항</p><p class="metric-note">함정 5문항에서 지어낸 답 0</p></div>
-            <div class="metric"><p class="metric-label">PDF 추출 도구 비교</p><p class="metric-value">소수점 깨짐 24곳 발견</p><p class="metric-note">추출 도구 3개를 두 차례에 걸쳐 비교</p></div>
-          </div>
+          <h2 class="title"><span class="dim">펴봄.</span><span>가전 설명서 Q&amp;A 서비스</span></h2>
+          <p class="lede">가전 공식 설명서에서 근거를 찾아 답하고, 근거가 된 쪽수와 원문을 함께 보여 줍니다. 설명서에 없는 내용은 추측하지 않고 모른다고 답합니다.</p>
         </div>
         <dl class="meta">
           <dt>기간</dt><dd>2026.10~ (진행 중)</dd>
           <dt>역할</dt><dd>개인 프로젝트 (기획, 개발, 평가)</dd>
           <dt>기술</dt><dd>Python(FastAPI), OpenAI API, Neon Postgres + pgvector, Supabase, Vercel</dd>
-          <dt>링크</dt><dd><a class="ext" href="https://pyeobom.help" target="_blank" rel="noopener noreferrer">pyeobom.help</a><br><a class="ext" href="https://github.com/mini-cs/pyeobom" target="_blank" rel="noopener noreferrer">GitHub 저장소</a></dd>
+          <dt>링크</dt><dd><a class="ext" href="https://pyeobom.help" target="_blank" rel="noopener noreferrer">pyeobom.help</a><br><a class="ext" href="https://github.com/mini-cs/pyeobom" target="_blank" rel="noopener noreferrer">GitHub</a><br><a class="ext" href="https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c" target="_blank" rel="noopener noreferrer">Notion 정리</a></dd>
         </dl>
       </div>
+      <div class="metrics">
+        <div class="metric"><p class="metric-value">22<small>/ 25</small></p><p class="metric-label">사람 판정 정답 (답이 있는 문항, 함정 5문항은 지어낸 답 0)</p></div>
+        <div class="metric"><p class="metric-value">24<small>곳</small></p><p class="metric-label">정답을 원문과 대조하다 찾은, 추출 도구가 지운 소수점</p></div>
+      </div>
       <div class="story">
-        <h3>문제: 설명서 PDF를 글자로 바꾸는 단계에서 소수점이 사라졌습니다</h3>
-        <p>처음 쓴 도구(pdfplumber)가 "4.0 kg"을 "4 0 kg"으로 바꿔, 삼성 설명서에서 24곳의 소수점이 지워졌습니다.</p>
-        <h3>결정: 추출 도구 세 가지를 직접 비교해 pypdfium2를 골랐습니다</h3>
-        <p>pdfplumber를 MarkItDown, pypdfium2와 차례로 비교했고, 고른 이유를 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/016-%EC%B6%94%EC%B6%9C-%EB%8F%84%EA%B5%AC-%EC%84%A0%ED%83%9D.md" target="_blank" rel="noopener noreferrer">결정기록 016</a>으로 남겼습니다.</p>
-        <h3>결과: 30문항 평가에서 답이 있는 25문항 중 22문항을 맞혔습니다</h3>
+        <h3><span class="k">문제</span>설명서 PDF를 글자로 바꾸는 단계에서 소수점이 사라졌습니다</h3>
+        <p>테스트 질문의 정답을 원문과 대조하다가, 처음 쓴 도구(pdfplumber)가 "4.0 kg"을 "4 0 kg"으로 바꿔 삼성 설명서에서 24곳의 소수점을 지운 것을 찾았습니다.</p>
+        <h3><span class="k">결정</span>소수점 유지를 기준에 넣고 추출 도구 4개를 다시 비교했습니다</h3>
+        <p>처음 비교(pdfplumber, MarkItDown)에서는 MarkItDown도 안에서 pdfplumber를 써서 차이가 드러나지 않았습니다. pdfplumber, pypdf, pdftotext, pypdfium2를 다시 비교해 점을 지킨 pypdfium2를 골랐고, 이유를 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/016-%EC%B6%94%EC%B6%9C-%EB%8F%84%EA%B5%AC-%EC%84%A0%ED%83%9D.md" target="_blank" rel="noopener noreferrer">결정기록 016</a>에 남겼습니다.</p>
+        <h3><span class="k">결과</span>30문항 평가에서 답이 있는 25문항 중 22문항을 맞혔습니다</h3>
         <p>사람이 직접 판정한 결과입니다. 답이 없어야 하는 함정 5문항에서는 지어낸 답이 한 번도 나오지 않았습니다.</p>
-        <h3>AI와 일한 방식: 규칙은 함께 정하고, 결정은 제가 내렸습니다</h3>
+        <h3><span class="k">AI와 일한 방식</span>규칙은 함께 정하고, 결정은 제가 내렸습니다</h3>
         <p>Claude와 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EC%9E%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.md" target="_blank" rel="noopener noreferrer">작업 가이드라인</a>을 정해 두고 개발했습니다. AI가 틀린 곳은 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/AI-%EC%8B%A4%EC%88%98-%EA%B8%B0%EB%A1%9D.md" target="_blank" rel="noopener noreferrer">AI 실수 기록</a>에 날짜와 함께 남겼습니다.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="bookgrow">
-      <p class="label">02 · 팀 프로젝트 · 2026.02~2026.04</p>
+  <section id="bookgrow" class="band">
+    <div class="wrap">
+      <span class="chip">팀 프로젝트 · 2026.02~2026.04</span>
       <div class="project-head">
         <div>
-          <h2>BookGrow — 어린이·청소년 독서 관리 서비스</h2>
+          <h2 class="title"><span class="dim">BookGrow.</span><span>어린이·청소년 독서 관리 서비스</span></h2>
           <p class="lede">공공데이터를 바탕으로 한 어린이·청소년 독서 관리 서비스입니다. 이스트소프트 백엔드 과정의 5명 팀에서 팀장을 맡아 백엔드와 DB 설계를 담당했습니다.</p>
           <p class="status">현재 서버 종료 · AWS 프리 티어 기간이 끝나 서비스 주소는 열리지 않습니다</p>
-          <div class="metrics">
-            <div class="metric"><p class="metric-label">MySQL 테이블</p><p class="metric-value">14개</p><p class="metric-note">설계 ERD 12개, 이후 게시판 테이블 2개 추가</p></div>
-            <div class="metric"><p class="metric-label">도서 검색</p><p class="metric-value">3단계</p><p class="metric-note">로컬 DB → 국립중앙도서관 API → 네이버 API</p></div>
-          </div>
         </div>
         <dl class="meta">
           <dt>기간</dt><dd>2026.02~2026.04</dd>
           <dt>역할</dt><dd>팀장, 백엔드, DB 설계 (팀 5명)</dd>
           <dt>기술</dt><dd>Java, Spring Boot, JPA, MySQL, AWS EC2, GitHub Actions</dd>
-          <dt>링크</dt><dd><a class="ext" href="https://github.com/2025-EST-BE-13/OMG" target="_blank" rel="noopener noreferrer">GitHub 저장소</a></dd>
+          <dt>링크</dt><dd><a class="ext" href="https://github.com/2025-EST-BE-13/OMG" target="_blank" rel="noopener noreferrer">GitHub</a><br><a class="ext" href="https://app.notion.com/p/BookGrow-2f898ed17e8881c0bac0c173b9f7293a" target="_blank" rel="noopener noreferrer">Notion 정리</a></dd>
         </dl>
       </div>
+      <div class="metrics">
+        <div class="metric"><p class="metric-value">14<small>개</small></p><p class="metric-label">MySQL 테이블 (설계 ERD 12개, 이후 게시판 테이블 2개 추가)</p></div>
+        <div class="metric"><p class="metric-value">3<small>단계</small></p><p class="metric-label">도서 검색: 로컬 DB → 국립중앙도서관 API → 네이버 API</p></div>
+      </div>
       <div class="story">
-        <h3>문제: 로컬 DB에 없는 책도 찾을 수 있어야 했습니다</h3>
+        <h3><span class="k">문제</span>로컬 DB에 없는 책도 찾을 수 있어야 했습니다</h3>
         <p>도서 데이터는 공공데이터 JSON을 파싱해 DB에 넣었지만, 그 안에 없는 책은 검색되지 않았습니다.</p>
-        <h3>결정: 로컬 DB에서 못 찾으면 외부 API를 차례로 조회하는 3단계 검색을 만들었습니다</h3>
+        <h3><span class="k">결정</span>로컬 DB에서 못 찾으면 외부 API를 차례로 조회하게 했습니다</h3>
         <p>로컬 DB, 국립중앙도서관 API, 네이버 API 순서로 찾습니다. 검색 흐름(<a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/BookSearchService.java" target="_blank" rel="noopener noreferrer">BookSearchService</a>)과 두 API 연동(<a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NLService.java" target="_blank" rel="noopener noreferrer">NLService</a>, <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NaverService.java" target="_blank" rel="noopener noreferrer">NaverService</a>)은 제가 처음 작성했습니다.</p>
-        <h3>결과: 엔티티 14개와 배포 설정을 직접 만들었습니다</h3>
+        <h3><span class="k">결과</span>엔티티 14개와 배포 설정을 직접 만들었습니다</h3>
         <p><a class="ext" href="https://github.com/2025-EST-BE-13/OMG/tree/main/BookGrow/src/main/java/estcamp/site/bookgrow/entity" target="_blank" rel="noopener noreferrer">엔티티 14개</a>를 모두 처음 작성했고, <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">배포 설정(deploy.yml)</a>으로 EC2에 올렸습니다. 프로젝트 기간 커밋 698개 중 226개가 제 계정 커밋입니다.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="princessmaker">
-      <p class="label">03 · 팀 프로젝트 · 2026.01</p>
+  <section id="princessmaker" class="band alt">
+    <div class="wrap">
+      <span class="chip">팀 프로젝트 · 2026.01</span>
       <div class="project-head">
         <div>
-          <h2>프린세스 메이커 — Java 콘솔 게임</h2>
+          <h2 class="title"><span class="dim">프린세스 메이커.</span><span>Java 콘솔 육성 게임</span></h2>
           <p class="lede">교육과정 첫 팀 프로젝트로 만든 육성 시뮬레이션 콘솔 게임입니다. 4명 팀의 팀장으로 총괄과 View·DAO 개발, DB와 기획을 맡았습니다.</p>
-          <div class="metrics">
-            <div class="metric"><p class="metric-label">팀 저장소 커밋 중 제 커밋</p><p class="metric-value">115 / 178</p><p class="metric-note">약 65%</p></div>
-            <div class="metric"><p class="metric-label">DB 접근 코드(DAO)</p><p class="metric-value">5개 파일 단독 작성</p><p class="metric-note">만들고 고친 사람이 저 혼자입니다</p></div>
-          </div>
         </div>
         <dl class="meta">
           <dt>기간</dt><dd>2026.01</dd>
@@ -226,72 +258,83 @@ figcaption { margin-top: 6px; font-size: 13px; color: var(--mute); }
           <dt>코드</dt><dd>저장소 비공개 · DB 접속 정보가 코드에 남아 있어 공개하지 않았습니다. 대화 중에 화면으로 보여 드립니다.</dd>
         </dl>
       </div>
+      <div class="metrics">
+        <div class="metric"><p class="metric-value">115<small>/ 178</small></p><p class="metric-label">팀 저장소 커밋 중 제 커밋 (약 65%)</p></div>
+        <div class="metric"><p class="metric-value">5<small>개</small></p><p class="metric-label">혼자 만들고 고친 DB 접근 코드(DAO) 파일</p></div>
+      </div>
       <div class="story">
-        <h3>문제: 게임 진행 상황을 DB에 저장하고 다시 불러와야 했습니다</h3>
+        <h3><span class="k">문제</span>게임 진행 상황을 DB에 저장하고 다시 불러와야 했습니다</h3>
         <p>한 달씩 교육, 아르바이트, 휴식을 고르며 스탯이 바뀌는 게임이라 캐릭터 상태를 저장하고 이어서 할 수 있어야 했습니다.</p>
-        <h3>결정: MVC로 화면(View)과 DB 접근(DAO)을 나누고, 테이블 4개를 설계했습니다</h3>
+        <h3><span class="k">결정</span>MVC로 화면(View)과 DB 접근(DAO)을 나누고, 테이블 4개를 설계했습니다</h3>
         <figure>
-          <img src="img/princessmaker-erd.png" alt="프린세스 메이커 ERD: 회원(USER), 딸(Daughter), 엔딩(Ending), 엔딩목록(EndingList) 테이블 4개와 관계" width="562" height="382" loading="lazy">
+          <img src="img/princessmaker-erd.png" alt="프린세스 메이커 ERD: 회원(USER), 딸(Daughter), 엔딩(Ending), 엔딩목록(EndingList) 테이블 4개와 관계" width="562" height="382">
           <figcaption>회원, 딸(캐릭터), 엔딩, 엔딩목록 테이블 4개 (Oracle)</figcaption>
         </figure>
-        <h3>결과: 회원가입부터 엔딩까지 DB와 이어지는 게임을 완성해 시연 영상으로 발표했습니다</h3>
+        <h3><span class="k">결과</span>회원가입부터 엔딩까지 DB와 이어지는 게임을 완성해 시연 영상으로 발표했습니다</h3>
         <p>회원가입, 로그인, 캐릭터 저장·불러오기, 스탯에 따라 달라지는 엔딩(DB에 저장한 아스키아트 출력)이 동작합니다.</p>
       </div>
-    </section>
-    <section id="secrets">
-      <p class="label">04 · 세 프로젝트를 이어 본 기록</p>
-      <h2>비밀 값 관리: 같은 문제를 세 번 다르게 다룬 기록</h2>
+    </div>
+  </section>
+
+  <section id="secrets" class="band">
+    <div class="wrap">
+      <span class="chip">세 프로젝트를 이어 본 기록</span>
+      <h2 class="title"><span class="dim">비밀 값 관리.</span><span>같은 문제를 세 번 다르게 다룬 기록</span></h2>
       <p class="lede">DB 비밀번호나 API 키 같은 비밀 값을 세 프로젝트에서 어떻게 다뤘는지 차례로 적었습니다.</p>
       <div class="steps">
         <div class="step">
-          <p class="step-label">01 · 2026.01 · 프린세스 메이커</p>
+          <p class="step-label">01 — 2026.01 — 프린세스 메이커</p>
           <h3>코드에 직접 썼습니다</h3>
           <p>DB 접속 비밀번호를 DAO 코드에 그대로 적었습니다. 그래서 이 저장소는 공개하지 않았습니다.</p>
         </div>
         <div class="step">
-          <p class="step-label">02 · 2026.02~04 · BookGrow</p>
+          <p class="step-label">02 — 2026.02~04 — BookGrow</p>
           <h3>설정 파일에서 분리했습니다</h3>
           <p>개발 중에는 DB 비밀번호와 소셜 로그인·API 키가 설정 파일과 함께 커밋됐습니다. 2026.03.23에 값을 설정 파일 밖으로 옮기고 로컬 설정 파일을 .gitignore에 넣었으며, 배포 때는 GitHub Secrets에서 값을 받게 했습니다.</p>
         </div>
         <div class="step">
-          <p class="step-label">03 · 2026.10~ · 펴봄</p>
+          <p class="step-label">03 — 2026.10~ — 펴봄</p>
           <h3>처음부터 규칙과 점검을 두었습니다</h3>
           <p>.env는 Git에서 빼고 .env.example에는 이름만 적었습니다. 화면에 내려가는 값은 공개 주소와 공개 키 두 개뿐입니다. push 전에는 키 모양 문자열 개수를 세어 0이 아니면 멈추고, 비밀 값은 Claude 채팅창에 붙여 넣지 않고 제가 직접 입력합니다.</p>
         </div>
       </div>
       <p class="footnote">펴봄 저장소의 커밋 888개 전체를 검사했을 때 실제 키 모양 문자열은 나오지 않았습니다(OpenAI·Supabase·Resend 키, DB 주소, 토큰 모양 기준, 2026.12.04).</p>
-    </section>
+    </div>
+  </section>
 
-    <section id="internship">
-      <p class="label">05 · 실무 경험 · 2023.09~2023.12</p>
+  <section id="internship" class="band alt">
+    <div class="wrap">
+      <span class="chip">실무 경험 · 2023.09~2023.12</span>
       <div class="project-head">
         <div>
-          <h2>효성전기 IT팀 장기현장실습</h2>
-          <p class="lede">대학 4학년 때 4개월 동안 IT팀 실습생으로 사내 프로그램 개발과 IT 지원을 맡았습니다.</p>
+          <h2 class="title"><span class="dim">효성전기 IT팀.</span><span>장기현장실습 4개월</span></h2>
+          <p class="lede">대학 4학년 때 IT팀 실습생으로 사내 프로그램 개발과 IT 지원을 맡았습니다.</p>
         </div>
         <dl class="meta">
-          <dt>기간</dt><dd>2023.09~2023.12 (4개월)</dd>
+          <dt>기간</dt><dd>2023.09~2023.12</dd>
           <dt>기술</dt><dd>전자정부프레임워크, MyBatis, Oracle</dd>
         </dl>
       </div>
       <ul class="list">
-        <li><b>HR 시스템 협력업체정보관리 프로그램 신규 개발</b> — 다른 부서가 요청한 프로그램을 요구사항에 맞춰 등록·조회·수정·삭제 기능으로 만들고, 현업 담당자 테스트 뒤 화면을 고쳐 팀장 승인을 받아 운영 서버에 반영했습니다.</li>
-        <li><b>그룹웨어 전산기기관리 프로그램</b> — 사내 PC·전자기기 현황을 조회하고 관리하는 기능을 단독으로 개발해 운영 서버에 반영했습니다.</li>
-        <li><b>실습 뒤에도 사용</b> — 두 프로그램 모두 실습이 끝난 뒤에도 계속 쓰였습니다.</li>
-        <li><b>운영 프로그램 오류 수정</b> — 운영 중인 HR 프로그램의 오류 원인을 코드로 분석해 고쳤습니다(시험·개발·운영 서버가 나뉜 환경).</li>
-        <li><b>IT 지원</b> — 입·퇴사자 기기 세팅과 회수, 공장 PC 장애 처리를 맡았습니다.</li>
+        <li><b>HR 시스템 협력업체정보관리 프로그램 신규 개발</b>다른 부서가 요청한 프로그램을 요구사항에 맞춰 등록·조회·수정·삭제 기능으로 만들고, 현업 담당자 테스트 뒤 화면을 고쳐 팀장 승인을 받아 운영 서버에 반영했습니다.</li>
+        <li><b>그룹웨어 전산기기관리 프로그램</b>사내 PC·전자기기 현황을 조회하고 관리하는 기능을 단독으로 개발해 운영 서버에 반영했습니다.</li>
+        <li><b>실습 뒤에도 사용</b>두 프로그램 모두 실습이 끝난 뒤에도 계속 쓰였습니다.</li>
+        <li><b>운영 프로그램 오류 수정</b>운영 중인 HR 프로그램의 오류 원인을 코드로 분석해 고쳤습니다(시험·개발·운영 서버가 나뉜 환경).</li>
+        <li><b>IT 지원</b>입·퇴사자 기기 세팅과 회수, 공장 PC 장애 처리를 맡았습니다.</li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section id="education">
-      <p class="label">06 · 교육과 기술</p>
-      <h2>교육과 기술</h2>
+  <section id="education" class="band">
+    <div class="wrap">
+      <span class="chip">교육과 기술</span>
+      <h2 class="title"><span class="dim">교육과 기술.</span><span>배운 곳과 다룰 수 있는 것</span></h2>
       <ul class="list">
-        <li><b>원티드랩 AI 네이티브 커리어 캠프 2기</b> — 2026.10~2027.01 (진행 중)</li>
-        <li><b>이스트소프트 오르미 백엔드 과정 (Java, Spring, JPA)</b> — 2025.11~2026.04, 728시간, 팀 프로젝트 2회 팀장</li>
-        <li><b>경성대학교 컴퓨터공학과</b> — 2024.02 졸업</li>
+        <li><b>원티드랩 AI 네이티브 커리어 캠프 2기</b>2026.10~2027.01 (진행 중) · <a class="ext" href="https://app.notion.com/p/7608ea8ed1008332a17d01b1bea4cf78" target="_blank" rel="noopener noreferrer">데일리 리플렉션</a></li>
+        <li><b>이스트소프트 오르미 백엔드 과정 (Java, Spring, JPA)</b>2025.11~2026.04 · 728시간 · 팀 프로젝트 2회 팀장 · <a class="ext" href="https://app.notion.com/p/2b18ea8ed100812f8282ef627f1c8beb" target="_blank" rel="noopener noreferrer">데일리 리플렉션</a></li>
+        <li><b>경성대학교 컴퓨터공학과</b>2024.02 졸업</li>
       </ul>
-      <h3>기술</h3>
+      <h3 class="sub">기술</h3>
       <ul class="skills">
         <li>Java<span class="lv">초급</span></li>
         <li>Spring Boot<span class="lv">초급</span></li>
@@ -302,8 +345,9 @@ figcaption { margin-top: 6px; font-size: 13px; color: var(--mute); }
         <li>Python<span class="lv">입문</span></li>
         <li>AWS<span class="lv">기초</span><span class="why">팀 프로젝트 배포용 서버</span></li>
       </ul>
-    </section>
-  </main>
-</div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">임종찬 · 2026.12 기준</div></footer>
 </body>
 </html>

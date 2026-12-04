@@ -15,14 +15,18 @@ def test_intro_business_card():
     assert card, "이름 칸이 명함(.card)으로 따로 묶여 있어야 함"
     body = card.group(1)
     assert "임종찬" in body and "백엔드" in body
-    assert 'href="mailto:blackmindy@naver.com"' in body
-    assert 'href="https://github.com/mini-cs"' in body
+    assert re.search(r'<a [^>]*href="mailto:blackmindy@naver\.com"[^>]*>Email</a>', body)
+    assert re.search(r'<a [^>]*href="https://github\.com/mini-cs"[^>]*>GitHub</a>', body)
 
 
 def test_pyeobom_facts():
     t = section_text("pyeobom")
     for s in ["30문항", "25문항 중 22문항", "24곳", "pyeobom.help", "Claude"]:
         assert s in t
+    # 결정기록 016: 1차 pdfplumber·MarkItDown, 재비교 pdfplumber·pypdf·pdftotext·pypdfium2
+    for s in ["MarkItDown", "pypdf", "pdftotext", "pypdfium2", "4개"]:
+        assert s in t
+    assert "3개" not in t and "세 가지" not in t
 
 
 def test_bookgrow_facts():
@@ -70,3 +74,25 @@ def test_images_exist_with_alt():
     for i in found:
         assert i.get("alt")
         assert (PAGE.parent / i["src"]).is_file(), i["src"]
+
+
+NOTION = {
+    "pyeobom": "https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c",
+    "bookgrow": "https://app.notion.com/p/BookGrow-2f898ed17e8881c0bac0c173b9f7293a",
+}
+REFLECTIONS = [
+    "https://app.notion.com/p/2b18ea8ed100812f8282ef627f1c8beb",  # 이스트소프트 오르미 백엔드 13회차
+    "https://app.notion.com/p/7608ea8ed1008332a17d01b1bea4cf78",  # 원티드랩 캠프 2기
+]
+
+
+def test_project_notion_links():
+    for sec, url in NOTION.items():
+        assert f'href="{url}"' in section_html(sec), sec
+
+
+def test_reflection_links_in_education():
+    edu = section_html("education")
+    for url in REFLECTIONS:
+        assert f'href="{url}"' in edu
+    assert "source=copy_link" not in html()
