@@ -142,3 +142,10 @@ def test_page_title_and_description_use_the_same_role_as_the_card():
     assert "<title>임종찬 · 신입 개발자 포트폴리오</title>" in h
     assert 'content="신입 개발자 임종찬의 포트폴리오' in h
     assert "신입 백엔드 개발자" not in h
+
+
+def test_princessmaker_says_it_does_not_run_now():
+    # 교육 과정용 DB가 종료되어 지금은 로그인부터 막힌다: BookGrow처럼 상태를 밝히고 결과는 과거형으로
+    h = section_html("princessmaker")
+    assert '<p class="status">현재 실행 불가 · 교육 과정용 DB가 종료되어 회원가입·로그인·저장이 동작하지 않습니다</p>' in h
+    assert "동작했습니다" in h and "동작합니다." not in h
