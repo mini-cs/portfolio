@@ -7,7 +7,7 @@ BOOKGROW_SITE_UP = False  # notes/facts.md: AWS 프리 티어 만료로 사이�
 
 
 def test_intro_headline():
-    assert "현업 요청 프로그램을 운영 서버까지 반영해 본" in section_text("intro")
+    assert "운영 서버 반영부터 AI 서비스 평가까지 해 본 신입 백엔드 개발자" in section_text("intro")
 
 
 def test_intro_business_card():
