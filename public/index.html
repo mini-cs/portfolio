@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>임종찬 · 신입 백엔드 개발자 포트폴리오</title>
+<meta name="description" content="신입 백엔드 개발자 임종찬의 포트폴리오: 펴봄, BookGrow, 프린세스 메이커, 효성전기 IT팀 현장실습">
+<style>
+:root {
+  --ink: #161616;
+  --ink-2: #4a4a4a;
+  --mute: #767676;
+  --line: #e4e4e4;
+  --wash: #f6f6f4;
+  --accent: #1d4fa3;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "D2Coding", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.75 var(--sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+.layout { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.toc {
+  display: flex; flex-wrap: wrap; gap: 4px 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.toc a { color: var(--ink-2); text-decoration: none; }
+.toc a:hover { color: var(--ink); text-decoration: underline; }
+.toc .toc-name { color: var(--ink); font-weight: 600; margin-right: 8px; }
+main { min-width: 0; }
+section { padding: 56px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+section:last-child { border-bottom: none; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--mute); margin: 0 0 8px; }
+h1, h2, h3 { line-height: 1.35; margin: 0; }
+h2 { font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+h3 { font-size: 18px; font-weight: 600; margin-top: 28px; }
+p { margin: 8px 0 0; }
+@media (min-width: 1024px) {
+  .layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 56px; }
+  .toc {
+    position: sticky; top: 0; align-self: start;
+    flex-direction: column; flex-wrap: nowrap; gap: 6px;
+    padding: 56px 0; border-bottom: none;
+  }
+  .toc .toc-name { margin: 0 0 12px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="목차">
+    <a class="toc-name" href="#intro">임종찬</a>
+    <a href="#pyeobom">펴봄</a>
+    <a href="#bookgrow">BookGrow</a>
+    <a href="#princessmaker">프린세스 메이커</a>
+    <a href="#secrets">비밀 값 관리</a>
+    <a href="#internship">현장실습</a>
+    <a href="#education">교육과 기술</a>
+  </nav>
+  <main>
+    <section id="intro">
+      <h1>소개</h1>
+    </section>
+    <section id="pyeobom">
+      <p class="label">01 · 개인 프로젝트</p>
+      <h2>펴봄</h2>
+    </section>
+    <section id="bookgrow">
+      <p class="label">02 · 팀 프로젝트</p>
+      <h2>BookGrow</h2>
+    </section>
+    <section id="princessmaker">
+      <p class="label">03 · 팀 프로젝트</p>
+      <h2>프린세스 메이커</h2>
+    </section>
+    <section id="secrets">
+      <p class="label">04 · 세 프로젝트를 이어 본 기록</p>
+      <h2>비밀 값 관리</h2>
+    </section>
+    <section id="internship">
+      <p class="label">05 · 실무 경험</p>
+      <h2>현장실습</h2>
+    </section>
+    <section id="education">
+      <p class="label">06 · 교육과 기술</p>
+      <h2>교육과 기술</h2>
+    </section>
+  </main>
+</div>
+</body>
+</html>
