@@ -27,6 +27,9 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 body {
   margin: 0; background: #fff; color: var(--ink);
   font: 400 17px/1.7 var(--sans);
@@ -151,6 +154,25 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
   .toc .me::before { width: 18px; opacity: 1; }
   .band, footer { padding-left: 220px; }
 }
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  .toc, .pdf { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .band, .band.alt { background: #fff; padding: 36px 0 !important; border-top: 1px solid var(--line); }
+  #intro { padding-top: 0 !important; border-top: none; }
+  .metrics, .metric, figure, .step, .list li, .skills li, .points li, .meta { break-inside: avoid; }
+  .story h3, .title, .sub, .chip { break-after: avoid; }
+  #pyeobom, #bookgrow, #princessmaker, #secrets { break-before: page; border-top: none; }
+  .steps { break-inside: avoid; }
+  .shot { margin-top: 32px; }
+  .shot img { width: 520px; }
+  .shot img.phone { width: 230px; }
+  .card { aspect-ratio: auto; gap: 18px; }
+  .card-links { flex-direction: column; gap: 2px; }
+  .card-links a[href^="mailto"]::after { content: " " attr(title); }
+  .card-links .ext::after { content: " " attr(href); font-size: 1em; }
+  a { text-decoration: none; }
+}
 </style>
 </head>
 <body>
@@ -176,6 +198,7 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
           <ul class="card-links">
             <li><a href="mailto:blackmindy@naver.com" title="blackmindy@naver.com">Email</a></li>
             <li><a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF</a></li>
           </ul>
         </div><!-- /card -->
         <ul class="points">
