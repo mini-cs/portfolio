@@ -45,6 +45,46 @@ h1, h2, h3 { line-height: 1.35; margin: 0; }
 h2 { font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
 h3 { font-size: 18px; font-weight: 600; margin-top: 28px; }
 p { margin: 8px 0 0; }
+.ext::after { content: " ↗"; font-size: .85em; }
+
+/* 첫 화면: 큰 문장 + 명함 */
+#intro { padding-top: 72px; }
+.headline { font-size: 34px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; max-width: 20em; }
+.card {
+  margin-top: 32px; max-width: 360px; padding: 20px 22px;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+}
+.card-name { margin: 0; font-size: 22px; font-weight: 600; }
+.card-role { margin: 2px 0 0; color: var(--mute); font-size: 14px; }
+.card-links { list-style: none; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+.card-links li + li { margin-top: 4px; }
+.points { margin: 32px 0 0; padding: 0; list-style: none; max-width: 40em; }
+.points li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+
+/* 프로젝트 머리: 제목 아래 큰 숫자 두 개 + 옆 칸 정보 */
+.project-head { display: grid; gap: 24px; margin-top: 4px; }
+.lede { color: var(--ink-2); max-width: 36em; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.metric { background: var(--wash); border-radius: 8px; padding: 14px 16px; }
+.metric-label { margin: 0; font-size: 13px; color: var(--mute); }
+.metric-value { margin: 2px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.metric-note { margin: 4px 0 0; font-size: 13px; color: var(--ink-2); }
+.meta { margin: 0; font-size: 14px; }
+.meta dt { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 12px; }
+.meta dt:first-child { margin-top: 0; }
+.meta dd { margin: 2px 0 0; }
+.status { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 6px; background: #fff4e0; color: #6b4300; font-size: 14px; }
+
+/* 프로젝트 본문: 문장형 소제목 */
+.story p { color: var(--ink-2); max-width: 40em; }
+.story h3 + p { margin-top: 6px; }
+figure { margin: 20px 0 0; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+figcaption { margin-top: 6px; font-size: 13px; color: var(--mute); }
+@media (min-width: 768px) {
+  .project-head { grid-template-columns: minmax(0, 1fr) 220px; gap: 40px; }
+  .meta { border-left: 1px solid var(--line); padding-left: 20px; }
+}
 @media (min-width: 1024px) {
   .layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 56px; }
   .toc {
@@ -69,19 +109,110 @@ p { margin: 8px 0 0; }
   </nav>
   <main>
     <section id="intro">
-      <h1>소개</h1>
+      <h1 class="headline">현업 요청 프로그램을 운영 서버까지 반영해 본 신입 백엔드 개발자</h1>
+      <div class="card">
+        <p class="card-name">임종찬</p>
+        <p class="card-role">신입 백엔드 개발자</p>
+        <ul class="card-links">
+          <li><a href="mailto:blackmindy@naver.com">blackmindy@naver.com</a></li>
+          <li><a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer">github.com/mini-cs</a></li>
+        </ul>
+      </div><!-- /card -->
+      <ul class="points">
+        <li>효성전기 IT팀 현장실습에서 현업이 요청한 프로그램 두 개를 개발해 운영 서버에 반영했고, 실습이 끝난 뒤에도 그대로 쓰였습니다.</li>
+        <li>교육과정 팀 프로젝트 두 번 모두 팀장을 맡아 DB 설계와 백엔드를 담당했습니다.</li>
+        <li>개인 프로젝트 펴봄에서 가전 설명서를 근거로만 답하는 서비스를 만들어 30문항으로 평가하고 운영하고 있습니다.</li>
+      </ul>
     </section>
+
     <section id="pyeobom">
-      <p class="label">01 · 개인 프로젝트</p>
-      <h2>펴봄</h2>
+      <p class="label">01 · 개인 프로젝트 · 2026.10~</p>
+      <div class="project-head">
+        <div>
+          <h2>펴봄 — 가전 설명서 Q&amp;A 서비스</h2>
+          <p class="lede">가전 공식 설명서에서 근거를 찾아 답하고, 근거가 된 쪽수와 원문을 함께 보여 주는 서비스입니다. 설명서에 없는 내용은 추측하지 않고 모른다고 답합니다.</p>
+          <div class="metrics">
+            <div class="metric"><p class="metric-label">사람 판정 정답률 (답이 있는 질문)</p><p class="metric-value">25문항 중 22문항</p><p class="metric-note">함정 5문항에서 지어낸 답 0</p></div>
+            <div class="metric"><p class="metric-label">PDF 추출 도구 비교</p><p class="metric-value">소수점 깨짐 24곳 발견</p><p class="metric-note">추출 도구 3개를 두 차례에 걸쳐 비교</p></div>
+          </div>
+        </div>
+        <dl class="meta">
+          <dt>기간</dt><dd>2026.10~ (진행 중)</dd>
+          <dt>역할</dt><dd>개인 프로젝트 (기획, 개발, 평가)</dd>
+          <dt>기술</dt><dd>Python(FastAPI), OpenAI API, Neon Postgres + pgvector, Supabase, Vercel</dd>
+          <dt>링크</dt><dd><a class="ext" href="https://pyeobom.help" target="_blank" rel="noopener noreferrer">pyeobom.help</a><br><a class="ext" href="https://github.com/mini-cs/pyeobom" target="_blank" rel="noopener noreferrer">GitHub 저장소</a></dd>
+        </dl>
+      </div>
+      <div class="story">
+        <h3>문제: 설명서 PDF를 글자로 바꾸는 단계에서 소수점이 사라졌습니다</h3>
+        <p>처음 쓴 도구(pdfplumber)가 "4.0 kg"을 "4 0 kg"으로 바꿔, 삼성 설명서에서 24곳의 소수점이 지워졌습니다.</p>
+        <h3>결정: 추출 도구 세 가지를 직접 비교해 pypdfium2를 골랐습니다</h3>
+        <p>pdfplumber를 MarkItDown, pypdfium2와 차례로 비교했고, 고른 이유를 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/016-%EC%B6%94%EC%B6%9C-%EB%8F%84%EA%B5%AC-%EC%84%A0%ED%83%9D.md" target="_blank" rel="noopener noreferrer">결정기록 016</a>으로 남겼습니다.</p>
+        <h3>결과: 30문항 평가에서 답이 있는 25문항 중 22문항을 맞혔습니다</h3>
+        <p>사람이 직접 판정한 결과입니다. 답이 없어야 하는 함정 5문항에서는 지어낸 답이 한 번도 나오지 않았습니다.</p>
+        <h3>AI와 일한 방식: 규칙은 함께 정하고, 결정은 제가 내렸습니다</h3>
+        <p>Claude와 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EC%9E%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.md" target="_blank" rel="noopener noreferrer">작업 가이드라인</a>을 정해 두고 개발했습니다. AI가 틀린 곳은 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/AI-%EC%8B%A4%EC%88%98-%EA%B8%B0%EB%A1%9D.md" target="_blank" rel="noopener noreferrer">AI 실수 기록</a>에 날짜와 함께 남겼습니다.</p>
+      </div>
     </section>
+
     <section id="bookgrow">
-      <p class="label">02 · 팀 프로젝트</p>
-      <h2>BookGrow</h2>
+      <p class="label">02 · 팀 프로젝트 · 2026.02~2026.04</p>
+      <div class="project-head">
+        <div>
+          <h2>BookGrow — 어린이·청소년 독서 관리 서비스</h2>
+          <p class="lede">공공데이터를 바탕으로 한 어린이·청소년 독서 관리 서비스입니다. 이스트소프트 백엔드 과정의 5명 팀에서 팀장을 맡아 백엔드와 DB 설계를 담당했습니다.</p>
+          <p class="status">현재 서버 종료 · AWS 프리 티어 기간이 끝나 서비스 주소는 열리지 않습니다</p>
+          <div class="metrics">
+            <div class="metric"><p class="metric-label">MySQL 테이블</p><p class="metric-value">14개</p><p class="metric-note">설계 ERD 12개, 이후 게시판 테이블 2개 추가</p></div>
+            <div class="metric"><p class="metric-label">도서 검색</p><p class="metric-value">3단계</p><p class="metric-note">로컬 DB → 국립중앙도서관 API → 네이버 API</p></div>
+          </div>
+        </div>
+        <dl class="meta">
+          <dt>기간</dt><dd>2026.02~2026.04</dd>
+          <dt>역할</dt><dd>팀장, 백엔드, DB 설계 (팀 5명)</dd>
+          <dt>기술</dt><dd>Java, Spring Boot, JPA, MySQL, AWS EC2, GitHub Actions</dd>
+          <dt>링크</dt><dd><a class="ext" href="https://github.com/2025-EST-BE-13/OMG" target="_blank" rel="noopener noreferrer">GitHub 저장소</a></dd>
+        </dl>
+      </div>
+      <div class="story">
+        <h3>문제: 로컬 DB에 없는 책도 찾을 수 있어야 했습니다</h3>
+        <p>도서 데이터는 공공데이터 JSON을 파싱해 DB에 넣었지만, 그 안에 없는 책은 검색되지 않았습니다.</p>
+        <h3>결정: 로컬 DB에서 못 찾으면 외부 API를 차례로 조회하는 3단계 검색을 만들었습니다</h3>
+        <p>로컬 DB, 국립중앙도서관 API, 네이버 API 순서로 찾습니다. 검색 흐름(<a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/BookSearchService.java" target="_blank" rel="noopener noreferrer">BookSearchService</a>)과 두 API 연동(<a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NLService.java" target="_blank" rel="noopener noreferrer">NLService</a>, <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NaverService.java" target="_blank" rel="noopener noreferrer">NaverService</a>)은 제가 처음 작성했습니다.</p>
+        <h3>결과: 엔티티 14개와 배포 설정을 직접 만들었습니다</h3>
+        <p><a class="ext" href="https://github.com/2025-EST-BE-13/OMG/tree/main/BookGrow/src/main/java/estcamp/site/bookgrow/entity" target="_blank" rel="noopener noreferrer">엔티티 14개</a>를 모두 처음 작성했고, <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">배포 설정(deploy.yml)</a>으로 EC2에 올렸습니다. 프로젝트 기간 커밋 698개 중 226개가 제 계정 커밋입니다.</p>
+      </div>
     </section>
+
     <section id="princessmaker">
-      <p class="label">03 · 팀 프로젝트</p>
-      <h2>프린세스 메이커</h2>
+      <p class="label">03 · 팀 프로젝트 · 2026.01</p>
+      <div class="project-head">
+        <div>
+          <h2>프린세스 메이커 — Java 콘솔 게임</h2>
+          <p class="lede">교육과정 첫 팀 프로젝트로 만든 육성 시뮬레이션 콘솔 게임입니다. 4명 팀의 팀장으로 총괄과 View·DAO 개발, DB와 기획을 맡았습니다.</p>
+          <div class="metrics">
+            <div class="metric"><p class="metric-label">팀 저장소 커밋 중 제 커밋</p><p class="metric-value">115 / 178</p><p class="metric-note">약 65%</p></div>
+            <div class="metric"><p class="metric-label">DB 접근 코드(DAO)</p><p class="metric-value">5개 파일 단독 작성</p><p class="metric-note">만들고 고친 사람이 저 혼자입니다</p></div>
+          </div>
+        </div>
+        <dl class="meta">
+          <dt>기간</dt><dd>2026.01</dd>
+          <dt>역할</dt><dd>팀장 (총괄, View·DAO 개발, DB와 기획)</dd>
+          <dt>기술</dt><dd>Java, Oracle(JDBC), MVC 구조</dd>
+          <dt>코드</dt><dd>저장소 비공개 · DB 접속 정보가 코드에 남아 있어 공개하지 않았습니다. 대화 중에 화면으로 보여 드립니다.</dd>
+        </dl>
+      </div>
+      <div class="story">
+        <h3>문제: 게임 진행 상황을 DB에 저장하고 다시 불러와야 했습니다</h3>
+        <p>한 달씩 교육, 아르바이트, 휴식을 고르며 스탯이 바뀌는 게임이라 캐릭터 상태를 저장하고 이어서 할 수 있어야 했습니다.</p>
+        <h3>결정: MVC로 화면(View)과 DB 접근(DAO)을 나누고, 테이블 4개를 설계했습니다</h3>
+        <figure>
+          <img src="img/princessmaker-erd.png" alt="프린세스 메이커 ERD: 회원(USER), 딸(Daughter), 엔딩(Ending), 엔딩목록(EndingList) 테이블 4개와 관계" width="562" height="382" loading="lazy">
+          <figcaption>회원, 딸(캐릭터), 엔딩, 엔딩목록 테이블 4개 (Oracle)</figcaption>
+        </figure>
+        <h3>결과: 회원가입부터 엔딩까지 DB와 이어지는 게임을 완성해 시연 영상으로 발표했습니다</h3>
+        <p>회원가입, 로그인, 캐릭터 저장·불러오기, 스탯에 따라 달라지는 엔딩(DB에 저장한 아스키아트 출력)이 동작합니다.</p>
+      </div>
     </section>
     <section id="secrets">
       <p class="label">04 · 세 프로젝트를 이어 본 기록</p>
