@@ -25,6 +25,7 @@ class _Collector(HTMLParser):
         self.all_text: list[str] = []
         self._stack: list[str | None] = []  # 열린 태그마다 그 태그가 속한 섹션 id
         self._skip = 0
+        self._a: dict[str, str] | None = None  # 지금 열려 있는 <a>(글자를 모은다)
 
     def _current(self) -> str | None:
         return next((s for s in reversed(self._stack) if s), None)
@@ -32,7 +33,9 @@ class _Collector(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
         if tag == "a":
+            a["_text"] = ""
             self.anchors.append(a)
+            self._a = a
         if tag == "img":
             self.imgs.append(a)
         if tag in ("style", "script"):
@@ -46,6 +49,9 @@ class _Collector(HTMLParser):
         self._stack.append(sec)
 
     def handle_endtag(self, tag):
+        if tag == "a" and self._a is not None:
+            self._a["_text"] = re.sub(r"\s+", " ", self._a["_text"]).strip()
+            self._a = None
         if tag in ("style", "script"):
             self._skip = max(0, self._skip - 1)
         if tag in _VOID or not self._stack:
@@ -56,6 +62,8 @@ class _Collector(HTMLParser):
         if self._skip:
             return
         self.all_text.append(data)
+        if self._a is not None:
+            self._a["_text"] += data
         cur = self._current()
         if cur:
             self.text[cur].append(data)

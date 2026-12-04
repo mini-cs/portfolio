@@ -18,6 +18,10 @@ def main() -> None:
         page.goto((PUBLIC / "index.html").as_uri())
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(500)
+        # 상대 주소 링크(그림 원본, PDF 받기)는 PDF 안에서 이 컴퓨터의 file:// 주소가 되므로 PDF에서만 뺀다
+        page.evaluate("""() => document.querySelectorAll('a[href]').forEach(a => {
+            if (!/^(https?:|mailto:|#)/.test(a.getAttribute('href'))) a.removeAttribute('href');
+        })""")
         page.pdf(
             path=str(PUBLIC / "portfolio.pdf"),
             prefer_css_page_size=True,
