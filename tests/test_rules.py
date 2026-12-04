@@ -44,3 +44,16 @@ def test_forbidden_strings_absent():
     lines = [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
     found = [n for n, l in enumerate(lines, 1) if l in html()]
     assert not found, f"forbidden.txt {found}번째 줄 문자열이 페이지에 있음(값은 출력하지 않음)"
+
+
+def test_secrets_pyeobom_step_dates_the_push_check():
+    # push 전 점검은 2026-11-25에 CLAUDE.md에 들어갔다. "처음부터"라고 쓰면 링크한 기록과 어긋난다
+    t = section_text("secrets")
+    assert "2026.11.25" in t and "처음부터" not in t
+
+
+def test_labels_do_not_run_into_text():
+    h = html()
+    assert not re.search(r"</b>[^\s<]", h)
+    assert not re.search(r"[^\s>]<span class=\"(lv|why)\"", h)
+    assert not re.search(r"<span class=\"k\">[^<]*</span>[^\s<]", h)

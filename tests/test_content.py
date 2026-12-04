@@ -2,7 +2,7 @@ import re
 
 from page import PAGE, anchors, html, imgs, page_text, section_html, section_text
 
-PUBLIC_REPOS = {"mini-cs/pyeobom", "2025-EST-BE-13/OMG"}  # Task 7에서 mini-cs/portfolio 추가
+PUBLIC_REPOS = {"mini-cs/pyeobom", "2025-EST-BE-13/OMG"}
 BOOKGROW_SITE_UP = False  # notes/facts.md: AWS 프리 티어 만료로 사이트 작동 안 함
 
 
@@ -27,18 +27,25 @@ def test_pyeobom_facts():
     for s in ["MarkItDown", "pypdf", "pdftotext", "pypdfium2", "4개"]:
         assert s in t
     assert "3개" not in t and "세 가지" not in t
+    assert "pdftotext와 pypdfium2" in t      # 둘 다 소수점을 지켰다(결정기록 016 부록)
+    assert "2026.11 측정" in t and "kg" in t
+    assert "Claude Code" in t and "검증" in t  # 누가 코드를 썼는지 밝힌다(펴봄 노션 역할 분담)
 
 
 def test_bookgrow_facts():
     t = section_text("bookgrow")
-    for s in ["14개", "ERD 12개", "국립중앙도서관", "네이버", "2026.02", "2026.04", "팀장"]:
+    for s in ["14개", "ERD 12개", "국립중앙도서관", "네이버", "2026.02", "2026.04", "팀장", "548개 중 168개", "병합 커밋"]:
         assert s in t
+    assert "698" not in t
 
 
 def test_princessmaker_facts():
     t = section_text("princessmaker")
-    for s in ["178", "115", "DAO", "MVC", "팀장", "2026.01"]:
+    # 커밋 수는 GitHub 기여 그래프처럼 병합 커밋을 뺀 값으로 쓴다(전체 178/115는 병합 포함)
+    for s in ["145", "98", "병합 커밋 제외", "DAO", "MVC", "팀장", "2026.01"]:
         assert s in t
+    assert "178" not in t and "115" not in t
+    assert "대화 중에" not in t
     assert "EST_Miniproject" not in html()
 
 
