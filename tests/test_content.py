@@ -2,7 +2,7 @@ import re
 
 from page import PAGE, anchors, html, imgs, page_text, section_html, section_text
 
-PUBLIC_REPOS = {"mini-cs/pyeobom", "2025-EST-BE-13/OMG"}
+PUBLIC_REPOS = {"mini-cs/pyeobom", "2025-EST-BE-13/OMG", "mini-cs/EST_Miniproject_PrincessMaker_w_Java"}
 BOOKGROW_SITE_UP = False  # notes/facts.md: AWS 프리 티어 만료로 사이트 작동 안 함
 
 
@@ -49,7 +49,10 @@ def test_princessmaker_facts():
         assert s in t
     assert "178" not in t and "115" not in t
     assert "대화 중에" not in t
-    assert "EST_Miniproject" not in html()
+    sec = section_html("princessmaker")
+    assert 'href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java"' in sec
+    assert 'href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java/tree/main/princessMaker/src/DAO"' in sec
+    assert "비공개" not in t
 
 
 def test_project_heads_have_two_metrics():

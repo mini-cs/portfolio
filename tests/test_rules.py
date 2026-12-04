@@ -57,3 +57,9 @@ def test_labels_do_not_run_into_text():
     assert not re.search(r"</b>[^\s<]", h)
     assert not re.search(r"[^\s>]<span class=\"(lv|why)\"", h)
     assert not re.search(r"<span class=\"k\">[^<]*</span>[^\s<]", h)
+
+
+def test_secrets_princessmaker_step_says_password_was_removed():
+    t = section_text("secrets")
+    assert "공개하지 않았습니다" not in t
+    assert "커밋 기록에서" in t and "지웠습니다" in t
