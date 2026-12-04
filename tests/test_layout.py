@@ -16,6 +16,29 @@ def page():
         browser.close()
 
 
+def test_small_headings_are_bolder_than_body(page):
+    # 훑어볼 때 눈이 멈출 곳: 작은 소제목은 본문(400)보다 굵게
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.goto(PAGE.as_uri())
+    for sel in [".story h3", ".step h3", ".list b", ".card-name", ".sub"]:
+        w = page.eval_on_selector(sel, "el => getComputedStyle(el).fontWeight")
+        assert int(w) >= 600, (sel, w)
+    body = page.eval_on_selector(".story p", "el => getComputedStyle(el).fontWeight")
+    assert int(body) == 400
+
+
+def test_pretendard_actually_renders(page):
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.goto(PAGE.as_uri())
+    page.evaluate("document.fonts.ready")
+    page.wait_for_timeout(300)
+    loaded = page.evaluate(
+        "[...document.fonts].filter(f => f.family.replace(/[\"']/g, '') === 'Pretendard Variable'"
+        " && f.status === 'loaded').length"
+    )
+    assert loaded >= 1
+
+
 @pytest.mark.parametrize("width", [375, 768, 1280])
 def test_no_horizontal_overflow(page, width):
     page.set_viewport_size({"width": width, "height": 900})
