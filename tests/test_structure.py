@@ -29,3 +29,8 @@ def test_no_external_resources():
 
 def test_korean_line_breaking():
     assert "word-break: keep-all" in html()
+
+
+def test_two_tone_headings_keep_a_space_between_parts():
+    # 두 톤 제목은 줄을 나눠 보여도, 글자로 읽힐 때(검색 미리보기·낭독기)는 낱말이 붙으면 안 된다
+    assert "</span><span" not in html()
