@@ -96,6 +96,10 @@ p { margin: 0; }
 figure { margin: 24px 0 0; }
 figure img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 figcaption { margin-top: 8px; font-size: 13px; color: var(--mute); }
+.shot { margin: 48px 0 0; }
+.shot img { width: 680px; padding: 0; border-radius: 12px; }
+.shot img.phone { width: 320px; }
+.shot figcaption { margin-top: 12px; max-width: 40em; }
 
 /* 비밀 값 관리 */
 .steps { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 48px; border: 1px solid #d6d3cd; }
@@ -202,6 +206,10 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
         <div class="metric"><p class="metric-value">22<small>/ 25</small></p><p class="metric-label">사람 판정 정답 (답이 있는 문항, 2026.11 측정, 함정 5문항은 지어낸 답 0)</p></div>
         <div class="metric"><p class="metric-value">24<small>곳</small></p><p class="metric-label">정답을 원문과 대조하다 찾은, 추출 도구가 지운 kg 값의 소수점</p></div>
       </div>
+      <figure class="shot">
+        <img class="phone" src="img/pyeobom-answer.jpg" alt="펴봄 모바일 답변 화면: 이불 코스 질문에 대한 답과 사용설명서 38쪽 근거 원문" width="375" height="652">
+        <figcaption>실제 답변 화면 (2026.12.04, 모바일). '이불 코스는 어떻게 해요?'에 최대 용량 4.0 kg을 소수점까지 답하고, 근거로 사용설명서 38쪽 원문을 펼쳐 보여 줍니다.</figcaption>
+      </figure>
       <div class="story">
         <h3><span class="k">문제</span> 설명서 PDF를 글자로 바꾸는 단계에서 소수점이 사라졌습니다</h3>
         <p>테스트 질문의 정답을 원문과 대조하다가, 처음 쓴 도구(pdfplumber)가 "4.0 kg"을 "4 0 kg"으로 바꾼 것을 찾았습니다. 다시 세어 보니 삼성 설명서의 kg 값 24곳에서 소수점이 지워져 있었습니다.</p>
@@ -235,6 +243,10 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
         <div class="metric"><p class="metric-value">14<small>개</small></p><p class="metric-label">MySQL 테이블 (설계 ERD 12개, 이후 게시판 테이블 2개 추가)</p></div>
         <div class="metric"><p class="metric-value">3<small>단계</small></p><p class="metric-label">도서 검색: 로컬 DB → 국립중앙도서관 API → 네이버 API</p></div>
       </div>
+      <figure class="shot">
+        <img src="img/bookgrow-search.jpg" alt="BookGrow 도서 검색 화면: '바다'로 검색한 결과 18권 목록" width="858" height="660">
+        <figcaption>도서 검색 화면 (팀 포트폴리오 자료에 있던 개발 중 캡처). 로컬 DB에 없는 책은 국립중앙도서관 API, 네이버 API 순서로 찾습니다.</figcaption>
+      </figure>
       <div class="story">
         <h3><span class="k">문제</span> 로컬 DB에 없는 책도 찾을 수 있어야 했습니다</h3>
         <p>도서 데이터는 공공데이터 JSON을 파싱해 DB에 넣었지만, 그 안에 없는 책은 검색되지 않았습니다.</p>
@@ -265,6 +277,10 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
         <div class="metric"><p class="metric-value">98<small>/ 145</small></p><p class="metric-label">팀 저장소 커밋 중 제 커밋 (병합 커밋 제외, 약 68%)</p></div>
         <div class="metric"><p class="metric-value">5<small>개</small></p><p class="metric-label">혼자 만들고 고친 <a class="ext" href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java/tree/main/princessMaker/src/DAO" target="_blank" rel="noopener noreferrer">DB 접근 코드(DAO)</a> 파일</p></div>
       </div>
+      <figure class="shot">
+        <img src="img/princessmaker-console.png" alt="프린세스 메이커 콘솔 화면: PRINCESS 아스키아트 시작 화면과 체력, 지능, 부담, 자금이 나온 상태창" width="829" height="671">
+        <figcaption>시작 화면과 첫 달 상태창. 저장소 코드를 2026.12.04에 DB 없이 실행한 출력을 터미널 모양으로 옮겼습니다. 캐릭터 이름 '프린세스'는 예시로 넣은 값입니다.</figcaption>
+      </figure>
       <div class="story">
         <h3><span class="k">문제</span> 게임 진행 상황을 DB에 저장하고 다시 불러와야 했습니다</h3>
         <p>한 달씩 교육, 아르바이트, 휴식을 고르며 스탯이 바뀌는 게임이라 캐릭터 상태를 저장하고 이어서 할 수 있어야 했습니다.</p>
@@ -351,6 +367,6 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
     </div>
   </section>
 </main>
-<footer><div class="wrap">임종찬 · 2026.12 기준</div></footer>
+<footer><div class="wrap">2026.12.04 업데이트</div></footer>
 </body>
 </html>
