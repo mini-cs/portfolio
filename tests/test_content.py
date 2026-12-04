@@ -7,7 +7,10 @@ BOOKGROW_SITE_UP = False  # notes/facts.md: AWS 프리 티어 만료로 사이�
 
 
 def test_intro_headline():
-    assert "운영 서버 반영부터 AI 서비스 평가까지 해 본 신입 백엔드 개발자" in section_text("intro")
+    h1 = re.search(r'<h1 class="headline">(.*?)</h1>', section_html("intro"), re.S).group(1)
+    text = re.sub(r"<[^>]+>", "", h1)
+    assert "운영 서버 반영부터" in text and "AI 서비스 평가까지" in text
+    assert "신입 백엔드 개발자" not in text  # 직무는 바로 아래 명함에 있으므로 제목에서 되풀이하지 않는다
 
 
 def test_intro_business_card():
