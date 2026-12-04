@@ -110,3 +110,26 @@ def test_reflection_links_in_education():
     for url in REFLECTIONS:
         assert f'href="{url}"' in edu
     assert "source=copy_link" not in html()
+
+
+SKILL_GROUPS = {
+    # 묶음: [(기술, 숙련도(사람인 표기), 쓴 곳)]
+    "언어": [("Java", "초급", "프린세스 메이커, BookGrow"), ("Python", "입문", "펴봄")],
+    "프레임워크": [("Spring Boot", "초급", "BookGrow"), ("MyBatis", "초급", "현장실습 (사내 프로그램 개발)")],
+    "DB": [("Oracle", "초급", "프린세스 메이커, 현장실습"), ("MySQL", "초급", "BookGrow"),
+           ("PostgreSQL", "기초", "펴봄 (검색용 DB 구축)")],
+    "인프라": [("AWS", "기초", "BookGrow (배포용 서버)")],
+}
+
+
+def test_skills_are_grouped_with_where_they_were_used():
+    h = section_html("education")
+    block = re.search(r'<dl class="skills">(.*?)</dl>', h, re.S)
+    assert block, "기술 묶음(dl.skills) 없음"
+    groups = re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", block.group(1), re.S)
+    assert [g for g, _ in groups] == list(SKILL_GROUPS)
+    for (name, items_html), expected in zip(groups, SKILL_GROUPS.values()):
+        items = re.findall(
+            r'<li><b>(.*?)</b> <span class="lv">(.*?)</span> <span class="used">(.*?)</span></li>', items_html)
+        assert items == expected, name
+    assert 'class="why"' not in h
