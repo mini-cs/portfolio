@@ -99,6 +99,10 @@ figcaption { margin-top: 6px; font-size: 13px; color: var(--mute); }
 .skills li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
 .skills .lv { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-left: 6px; }
 .skills .why { display: block; font-size: 12px; color: var(--mute); }
+@media (max-width: 479px) {
+  .metrics { grid-template-columns: minmax(0, 1fr); }
+  .headline { font-size: 30px; }
+}
 @media (min-width: 768px) {
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .step + .step { border-top: 1px solid #cfcfcf; border-left: none; }
