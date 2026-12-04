@@ -95,7 +95,8 @@ REFLECTIONS = [
 
 def test_project_notion_links():
     for sec, url in NOTION.items():
-        assert f'href="{url}"' in section_html(sec), sec
+        assert re.search(rf'href="{re.escape(url)}"[^>]*>Notion</a>', section_html(sec)), sec
+    assert "Notion 정리" not in html()
 
 
 def test_reflection_links_in_education():
