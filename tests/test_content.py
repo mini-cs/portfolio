@@ -149,3 +149,12 @@ def test_princessmaker_says_it_does_not_run_now():
     h = section_html("princessmaker")
     assert '<p class="status">현재 실행 불가 · 교육 과정용 DB가 종료되어 회원가입·로그인·저장이 동작하지 않습니다</p>' in h
     assert "동작했습니다" in h and "동작합니다." not in h
+
+
+def test_bookgrow_links_its_demo_video_because_the_server_is_down():
+    # 서버가 내려가 동작을 볼 방법이 없으므로 시연 영상(드라이브, 링크 공유)으로 보여 준다
+    h = section_html("bookgrow")
+    assert re.search(
+        r'<a class="ext" href="https://drive\.google\.com/file/d/1jdhhAwa8tlz5ZpeWbXC9OHKVh-jLbGBO/view"'
+        r' target="_blank" rel="noopener noreferrer">시연 영상</a>', h)
+    assert "drive.google.com/drive/folders" not in html()  # 폴더째 링크는 넣지 않는다
