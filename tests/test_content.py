@@ -197,3 +197,45 @@ def test_pyeobom_mentions_phase2_backend_features():
     t = section_text("pyeobom")
     for s in ["2차", "로그인", "RLS", "Resend", "FX21", "4개"]:
         assert s in t, s
+
+
+def test_bookgrow_says_its_stack_came_from_the_course():
+    # 과정에서 배운 내용을 활용하는 팀 프로젝트였다(사용자 2026-12-09). 기술을 고른 이유를 지어내지 않고 출처를 밝힌다.
+    # 과정에서 배웠다고 확인된 것은 Java·Spring Boot·JPA뿐이다(notes/facts.md 교육). EC2·GitHub Actions는 넣지 않는다.
+    lede = re.search(r'<p class="lede">(.*?)</p>', section_html("bookgrow"), re.S).group(1)
+    assert "국립중앙도서관 사서 추천 도서 공공데이터" in lede
+    assert "과정에서 배운 Java·Spring Boot·JPA를 활용한 5명 팀 프로젝트" in lede
+    assert "EC2" not in lede and "GitHub Actions" not in lede
+
+
+def test_bookgrow_decision_explains_the_three_step_search():
+    # OMG BookSearchService.java: 71~113행 검색 순서와 외부 결과 저장, 120~182행 빈 정보 채우기, 328~344행 같은 책 판단
+    h = section_html("bookgrow")
+    decision = re.search(r'<span class="k">결정</span>(.*?)<h3>', h, re.S).group(1)
+    assert "로컬 DB → 국립중앙도서관 API → 네이버 API 순서로 찾고, 빈 정보는 다음 단계에서 채웠습니다" in decision
+    for s in ["로컬 DB에 저장", "ISBN", "제목과 저자", "표지 이미지나 소개 글"]:
+        assert s in decision, s
+    assert "제가 처음 작성했습니다" in decision
+    assert "표지 이미지 같은 정보가 빈" in section_text("bookgrow")
+    # 로컬 DB를 먼저 본 이유는 사용자만 알아서 쓰지 않는다(면접 질문 은행 빈칸)
+    assert "속도" not in decision and "호출 제한" not in decision
+
+
+DECISION_LINKS = {
+    "004": "004-%EA%B8%B0%EC%88%A0-%EA%B5%AC%EC%A1%B0.md",
+    "005": "005-%EA%B2%80%EC%83%89-%EB%8D%B0%EC%9D%B4%ED%84%B0.md",
+    "043": "043-2%EC%B0%A8-%EA%B5%AC%EC%A1%B0%EC%99%80-DB-%EC%97%B0%EA%B2%B0-%EA%B7%9C%EC%B9%99.md",
+}
+
+
+def test_pyeobom_explains_why_each_technology():
+    # 멘토 공통 수정 사항(2026-12-09): 기술을 나열만 하지 말고 고른 이유를 쓴다. 이유는 결정기록 004·005·043에 있는 것만
+    h = section_html("pyeobom")
+    assert h.index('<ol class="flow">') < h.index('<span class="k">기술 선택</span>') < h.index('<span class="k">문제</span>')
+    why = re.search(r'<span class="k">기술 선택</span>(.*?)<h3>', h, re.S).group(1)
+    for num, path in DECISION_LINKS.items():
+        assert f'href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/{path}"' in why, num
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", why))
+    for s in ["FastAPI + Vercel", "API 키는 서버 환경 변수에만", "Neon Postgres + pgvector", "고른 모델의 설명서에서만",
+              "영구 저장", "약 0.8초", "Supabase Auth", "RLS", "DB가 둘"]:
+        assert s in text, s
