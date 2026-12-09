@@ -1,0 +1,129 @@
+"""지원서 첨부용 PDF: 웹 화면을 찍지 않고 A4 전용 문서로 짠다(2026-12-09 설계).
+
+- 문장은 웹 페이지 것만 쓴다(차례 같은 PDF 전용 글은 data-print-only로 표시)
+- 가장 작은 글씨도 9pt(12px) 이상
+- 프로젝트마다 새 쪽에서 시작하고, 차례의 쪽 번호가 실제 쪽과 맞는다
+"""
+import re
+import sys
+
+import pytest
+
+from page import PAGE, ROOT
+
+sys.path.insert(0, str(ROOT / "tools"))
+import make_pdf  # noqa: E402
+
+sync_api = pytest.importorskip("playwright.sync_api")
+
+PDF = PAGE.parent / "portfolio.pdf"
+
+
+def norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip()
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_api.sync_playwright() as p:
+        b = p.chromium.launch()
+        yield b
+        b.close()
+
+
+@pytest.fixture(scope="module")
+def printed(browser):
+    pg = browser.new_page()
+    pg.emulate_media(media="print")
+    pg.goto(PAGE.as_uri())
+    make_pdf.compose(pg)
+    yield pg
+    pg.close()
+
+
+@pytest.fixture(scope="module")
+def pages():
+    return [norm(t) for t in make_pdf.page_texts(PDF)]
+
+
+def test_print_stylesheet_lives_outside_public():
+    assert (ROOT / "print" / "print.css").is_file()
+    assert not list((ROOT / "public").glob("print*"))
+
+
+def test_print_document_adds_no_sentences(browser, printed):
+    web = browser.new_page()
+    web.goto(PAGE.as_uri())
+    # 공백은 빼고 비교한다(줄 바꿈 대신 가로로 늘어놓아도 글자 순서는 같아야 한다)
+    web_text = re.sub(r"\s+", "", web.evaluate("document.body.innerText"))
+    web.close()
+    lines = printed.evaluate("""() => {
+        const c = document.body.cloneNode(true);
+        c.querySelectorAll('[data-print-only]').forEach(e => e.remove());
+        document.body.after(c); const t = c.innerText; c.remove(); return t.split('\\n');
+    }""")
+    extra = [norm(l) for l in lines if norm(l) and re.sub(r"\s+", "", l) not in web_text]
+    assert not extra, extra[:5]
+
+
+def test_print_only_text_is_marked(printed):
+    # 표지의 차례처럼 PDF에만 있는 글은 표시해 둔다(위 테스트에서 빼려고)
+    assert printed.locator("[data-print-only]").count() >= 1
+    assert "차례" in printed.locator("[data-print-only]").first.inner_text()
+
+
+def test_print_text_is_at_least_9pt(printed):
+    small = printed.evaluate("""() => {
+        const out = [];
+        for (const el of document.body.querySelectorAll('*')) {
+            const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+            if (!own || !el.getClientRects().length) continue;
+            const px = parseFloat(getComputedStyle(el).fontSize);
+            if (px < 12) out.push([el.tagName, el.className, px, el.textContent.trim().slice(0, 20)]);
+        }
+        return out;
+    }""")
+    assert not small, small[:5]
+
+
+def test_body_text_is_10_5pt(printed):
+    px = printed.eval_on_selector(".story p:not(.flow-out)", "el => parseFloat(getComputedStyle(el).fontSize)")
+    assert px == 14, px
+
+
+def test_pdf_has_reasonable_length(pages):
+    assert 2 <= len(pages) <= 20, len(pages)
+
+
+def test_every_page_has_name_and_page_number(pages):
+    total = len(pages)
+    for i, t in enumerate(pages, 1):
+        assert f"임종찬 {i} / {total}" in t, (i, t[-60:])
+
+
+def first_page_with(pages, title):
+    return next(i for i, t in enumerate(pages) if i > 0 and title in t)
+
+
+def test_projects_start_on_their_own_page(pages):
+    for sec_id, _name, title, chip, new_page in make_pdf.TOC:
+        if not new_page:
+            continue
+        hits = [i for i, t in enumerate(pages) if i > 0 and t.startswith(chip)]
+        assert hits, (sec_id, chip)
+        assert title in pages[hits[0]], (sec_id, title)
+
+
+def test_table_of_contents_page_numbers_are_right(pages):
+    cover = pages[0]
+    for sec_id, name, title, chip, _new in make_pdf.TOC:
+        actual = first_page_with(pages, title) + 1
+        m = re.search(rf"(\d+) {re.escape(name)} ", cover)
+        assert m, (name, cover[:300])
+        assert int(m.group(1)) == actual, (name, m.group(1), actual)
+
+
+def test_cover_shows_addresses_as_text(pages):
+    cover = pages[0]
+    for s in ["blackmindy@naver.com", "github.com/mini-cs", "portfolio.mini-cs.workers.dev"]:
+        assert s in cover, s

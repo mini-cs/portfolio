@@ -20,7 +20,7 @@ def test_pdf_file_is_a_real_short_pdf():
     assert PDF.read_bytes()[:5] == b"%PDF-"
     info = subprocess.run(["pdfinfo", str(PDF)], capture_output=True, text=True).stdout
     pages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
-    assert 2 <= pages <= 10, pages
+    assert 2 <= pages <= 20, pages  # 쪽수는 맞추지 않는다(2026-12-09), 지나치게 길어지는 것만 막는다
     assert PDF.stat().st_size < 4 * 1024 * 1024
 
 

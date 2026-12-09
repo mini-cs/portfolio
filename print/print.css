@@ -1,0 +1,134 @@
+/*
+  지원서 첨부용 A4 PDF 전용 스타일 (tools/make_pdf.py가 public/index.html에 이 파일만 붙여 찍는다)
+  - 웹의 두 톤(회색+검정) 제목과 Pretendard는 그대로, 크기와 간격만 종이에 맞춘다
+  - 본문 14px(10.5pt), 가장 작은 글씨 12px(9pt)
+  - 프로젝트마다 새 쪽, 쪽 아래 이름과 쪽 번호는 make_pdf.py의 바닥글이 넣는다
+*/
+@page { size: A4; margin: 17mm 18mm 18mm; }
+:root {
+  --ink: #111; --ink-2: #333; --gray: #555; --mute: #66625d; --line: #dedbd6;
+  --sans: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+body {
+  font: 400 14px/1.68 var(--sans); color: var(--ink);
+  word-break: keep-all; overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; font-weight: 400; }
+.dim { color: var(--gray); }
+.toc, .pdf, .card-links { display: none !important; }
+.ext::after { content: "↗"; margin-left: 1px; font-size: .85em; color: var(--mute); }
+
+/* 구역: 프로젝트마다 새 쪽 */
+.band { padding: 0; }
+.wrap { max-width: none; margin: 0; }
+main > section + section { break-before: page; }
+#secrets, #education { break-before: auto; break-inside: avoid; margin-top: 10mm; padding-top: 8mm; border-top: 1px solid var(--line); }
+.chip { display: inline-block; border: 1px solid #cfccc6; border-radius: 999px; padding: 1px 10px; font-size: 12px; color: var(--gray); margin-bottom: 12px; }
+.title { font-size: 27px; line-height: 1.3; letter-spacing: -.02em; break-after: avoid; }
+.title span { display: block; }
+.lede { margin-top: 10px; color: var(--ink-2); }
+.status { display: inline-block; margin-top: 10px; font-size: 12px; color: #7a4a00; background: #fbf0dc; border-radius: 6px; padding: 2px 10px; }
+
+/* 정보 칸: 웹은 오른쪽 기둥, 종이는 제목 아래 이름표 줄 */
+.project-head { display: block; }
+.meta { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); column-gap: 14px; row-gap: 3px; margin: 14px 0 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12.5px; break-inside: avoid; }
+.meta dt { color: var(--mute); }
+.meta dd { margin: 0; color: var(--ink-2); }
+.meta dd br { display: none; }
+.meta dd a { margin-right: 14px; color: var(--ink); }
+
+/* 숫자 두 칸 */
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.metric { padding: 12px 18px 14px 0; }
+.metric + .metric { padding-left: 18px; border-left: 1px solid var(--line); }
+.metric-value { font-size: 34px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.metric-value small { font-size: 14px; letter-spacing: 0; margin-left: 3px; color: var(--ink-2); }
+.metric-label { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--gray); }
+
+/* 화면 캡처 */
+figure { margin: 16px 0 0; break-inside: avoid; }
+figure a { display: block; width: fit-content; max-width: 100%; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--mute); }
+.shot img { width: 470px; }
+.shot:has(img.phone) { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 18px; align-items: end; }
+.shot img.phone { width: 190px; }
+#princessmaker .shot img { width: 400px; }
+.shot:has(img.phone) figcaption { margin-top: 0; }
+
+/* 본문 */
+.story { margin-top: 18px; }
+.story h3 { font-size: 15px; font-weight: 600; line-height: 1.5; margin-top: 16px; break-after: avoid; }
+.story h3:first-child { margin-top: 0; }
+.story h3 .k { color: var(--mute); font-weight: 400; margin-right: 5px; }
+.story p { margin-top: 4px; color: var(--ink-2); }
+.story figure { margin-top: 10px; }
+.story figure img { width: 440px; }
+
+/* 펴봄 구조 흐름과 기술 선택 */
+.flow { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: s; break-inside: avoid; }
+.flow li { counter-increment: s; position: relative; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); column-gap: 10px; padding: 4px 0 4px 30px; border-top: 1px solid var(--line); font-size: 12.5px; }
+.flow li:last-child { border-bottom: 1px solid var(--line); }
+.flow li::before { content: counter(s); position: absolute; left: 0; top: 5px; width: 19px; height: 19px; border: 1px solid #cfccc6; border-radius: 50%; font-size: 12px; line-height: 17px; text-align: center; color: var(--gray); }
+.flow li.key::before { background: var(--ink); border-color: var(--ink); color: #fff; }
+.flow b { font-weight: 600; }
+.flow span { color: var(--ink-2); }
+.flow-out { margin-top: 6px !important; font-size: 12.5px; color: var(--gray) !important; }
+.points { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.points li { padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 13px; break-inside: avoid; }
+.points b { display: block; font-weight: 600; color: var(--ink); font-size: 13px; }
+
+/* 비밀 값 관리 세 칸 */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; border: 1px solid #d6d3cd; break-inside: avoid; }
+.step { padding: 12px 14px 14px; }
+.step + .step { border-left: 1px solid #d6d3cd; }
+.step-label { font-size: 12px; color: var(--mute); }
+.step-label .n { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.step h3 { font-size: 14px; font-weight: 600; line-height: 1.45; margin-top: 6px; }
+.step p { margin-top: 6px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.footnote { margin-top: 10px; font-size: 12px; color: var(--mute); }
+
+/* 현장실습, 교육과 기술 */
+.list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.list li { padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); break-inside: avoid; }
+.list b { display: block; font-weight: 600; color: var(--ink); }
+.sub { font-size: 16px; font-weight: 600; margin-top: 24px; break-after: avoid; }
+.skills { display: grid; grid-template-columns: 6em minmax(0, 1fr); margin: 8px 0 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.skills dt { padding: 8px 0; font-size: 12px; color: var(--mute); border-bottom: 1px solid var(--line); }
+.skills dd { margin: 0; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.skills ul { margin: 0; padding: 0; list-style: none; }
+.skills li { display: grid; grid-template-columns: 8.5em 3em minmax(0, 1fr); padding: 2px 0; font-size: 13px; color: var(--ink-2); }
+.skills b { font-weight: 600; color: var(--ink); }
+.skills .lv, .skills .used { font-size: 12.5px; color: var(--gray); }
+
+/* 맨 아래(웹 바닥글): 연락처와 업데이트 날짜 */
+footer { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mute); }
+footer .foot { display: flex; justify-content: space-between; gap: 8px 24px; }
+footer .contact a { margin-right: 14px; }
+
+/* 표지: 웹 첫 화면 + 차례 + 연락처 */
+#intro .wrap { display: flex; flex-direction: column; min-height: 255mm; }
+.headline { font-size: 34px; line-height: 1.25; letter-spacing: -.025em; margin-top: 18mm; }
+.headline span { display: block; }
+.hero-row { display: block; margin-top: 14mm; }
+.card { border: none; padding: 0; aspect-ratio: auto; }
+.card-name { font-size: 20px; font-weight: 600; }
+.card-role { color: var(--gray); font-size: 13px; margin-top: 2px; }
+#intro .points { margin-top: 10mm; }
+#intro .points li { font-size: 13.5px; padding: 9px 0; }
+#intro .points b { color: var(--mute); font-weight: 400; font-size: 12px; margin-bottom: 1px; }
+.print-toc { margin-top: 12mm; }
+.print-toc h2 { font-size: 12px; color: var(--mute); margin-bottom: 6px; }
+.print-toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.print-toc li { display: grid; grid-template-columns: 2.2em 9.5em minmax(0, 1fr); padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.print-toc .no { font-variant-numeric: tabular-nums; color: var(--mute); }
+.print-toc .nm { font-weight: 600; }
+.print-toc .sb { color: var(--gray); }
+.print-contact { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 12.5px; color: var(--ink-2); }
+/* 1차 인쇄에서 쪽 번호를 찾는 표시: 자리를 차지하지 않게 띄운다 */
+main > section { position: relative; }
+.marker { position: absolute; top: 0; left: 0; font-size: 12px; color: #fff; }
