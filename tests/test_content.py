@@ -6,24 +6,6 @@ PUBLIC_REPOS = {"mini-cs/pyeobom", "2025-EST-BE-13/OMG", "mini-cs/EST_Miniprojec
 BOOKGROW_SITE_UP = False  # notes/facts.md: AWS 프리 티어 만료로 사이트 작동 안 함
 
 
-def test_princessmaker_facts():
-    t = section_text("princessmaker")
-    # 커밋 수는 GitHub 기여 그래프처럼 병합 커밋을 뺀 값으로 쓴다(전체 178/115는 병합 포함)
-    for s in ["145", "98", "병합 커밋 제외", "DAO", "MVC", "팀장", "2026.01"]:
-        assert s in t
-    assert "178" not in t and "115" not in t
-    assert "대화 중에" not in t
-    sec = section_html("princessmaker")
-    assert 'href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java"' in sec
-    assert 'href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java/tree/main/princessMaker/src/DAO"' in sec
-    assert "비공개" not in t
-
-
-def test_project_heads_have_two_metrics():
-    for sec in ["princessmaker"]:
-        assert section_html(sec).count('class="metric"') == 2, sec
-
-
 def test_github_links_are_public():
     repos = {m.group(1) for a in anchors()
              if (m := re.match(r"https://github\.com/([^/]+/[^/#?]+)", a.get("href", "")))}
@@ -93,13 +75,6 @@ def test_skills_are_grouped_with_where_they_were_used():
             r'<li><b>(.*?)</b> <span class="lv">(.*?)</span> <span class="used">(.*?)</span></li>', items_html)
         assert items == expected, name
     assert 'class="why"' not in h
-
-
-def test_princessmaker_says_it_does_not_run_now():
-    # 교육 과정용 DB가 종료되어 지금은 로그인부터 막힌다: BookGrow처럼 상태를 밝히고 결과는 과거형으로
-    h = section_html("princessmaker")
-    assert '<p class="status">현재 실행 불가 · 교육 과정용 DB가 종료되어 회원가입·로그인·저장이 동작하지 않습니다.' in h
-    assert "동작했습니다" in h and "동작합니다." not in h
 
 
 def test_princessmaker_links_its_demo_video_because_it_cannot_run():

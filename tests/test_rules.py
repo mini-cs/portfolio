@@ -18,12 +18,6 @@ def test_secrets_bookgrow_step_is_honest():
     assert "2026.03.23" in t and "커밋" in t
 
 
-def test_internship():
-    t = section_text("internship")
-    for s in ["2023.09", "2023.12", "운영 서버", "단독"]:
-        assert s in t
-
-
 def test_education():
     t = section_text("education")
     for s in ["728시간", "2025.11", "2026.04", "경성대학교", "2024.02", "초급"]:

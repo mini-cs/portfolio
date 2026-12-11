@@ -6,7 +6,7 @@ from PIL import Image
 
 from page import PAGE, banned_in, facts, flow_steps, section_html, section_text, story_headings
 
-MIGRATED = ["bookgrow", "pyeobom"]
+MIGRATED = ["bookgrow", "pyeobom", "princessmaker", "internship"]
 
 
 @pytest.mark.parametrize("sec", MIGRATED)
@@ -179,3 +179,38 @@ def test_pyeobom_ai_role():
     t = section_text(PY)
     assert "설계 결정과 운영 DB 변경 SQL 실행, 결과 판정은 제가 맡았고" in t
     assert "Claude Code" in t and "작업 가이드라인" in t and "AI 실수 기록" in t
+
+
+def test_princessmaker():
+    f = facts("princessmaker")
+    assert f["기간"] == "2026.01"
+    assert f["역할"] == "팀장, 총괄과 화면 코드와 DB 접근 코드 개발, DB 설계와 기획, 팀 4명"
+    assert f["기술"] == "Java, Oracle, JDBC, MVC 구조"
+    t = section_text("princessmaker")
+    assert "지금은 교육 과정용 DB가 종료되어 회원가입과 로그인, 저장이 동작하지 않습니다. 동작은 시연 영상으로 볼 수 있습니다." in t
+    assert story_headings("princessmaker") == [
+        "게임 진행 상황을 DB에 저장하고 다시 불러오게 했습니다",
+        "회원가입부터 엔딩까지 DB와 이어지는 게임을 완성해 발표했습니다",
+    ]
+    for s in ["병합 커밋을 빼면 팀 커밋 145개 중 98개", "DAO 파일 5개", "MVC", "테이블 4개", "동작했습니다"]:
+        assert s in t, s
+    assert "178" not in t and "115" not in t and "동작합니다." not in t
+    h = section_html("princessmaker")
+    assert 'href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java/tree/main/princessMaker/src/DAO"' in h
+
+
+def test_internship_matches_the_records():
+    assert section_html("internship").count('<h2 class="title">효성전기 IT팀 장기현장실습</h2>') == 1
+    f = facts("internship")
+    assert f["기간"] == "2023.09~2023.12" and f["역할"] == "IT팀 실습생"
+    assert story_headings("internship") == [
+        "협력업체 조회 프로그램을 개발해 운영 서버에 반영했습니다",
+        "전산기기 관리 앱을 만들어 기기 400대 이상을 등록했습니다",
+    ]
+    t = section_text("internship")
+    for s in ["현업 부서가 협력업체 정보를 찾아볼 때 쓰는 사내 조회 프로그램", "전자정부프레임워크와 MyBatis, Oracle",
+              "로컬과 테스트 서버에서 확인한 뒤 운영 서버에 반영", "조회 SQL을 MyBatis 매퍼에 직접 작성", "e-Pro", "UPDATE 쿼리",
+              "SQL 누락", "다우오피스 Works의 앱 제작 기능", "400대 이상", "IP와 시리얼 번호", "고객센터", "미니탭"]:
+        assert s in t, s
+    for s in ["HR", "등록·조회", "등록과 조회", "삭제", "계속 쓰였", "단독", "IT 지원", "오류 원인을 코드로", "직접 운영 서버에 올", "업무 전체가 멈"]:
+        assert s not in t, s
