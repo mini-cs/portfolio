@@ -204,8 +204,11 @@ def test_princessmaker():
         "게임 진행 상황을 DB에 저장하고 다시 불러오게 했습니다",
         "회원가입부터 엔딩까지 DB와 이어지는 게임을 완성해 발표했습니다",
     ]
-    for s in ["병합 커밋을 빼면 팀 커밋 145개 중 98개", "DAO 파일 5개", "MVC", "테이블 4개", "동작했습니다"]:
+    for s in ["DAO 파일 5개", "제가 작성하고 고쳤습니다", "MVC", "테이블 4개", "동작했습니다"]:
         assert s in t, s
+    # 커밋 수는 일한 양으로 읽혀 BookGrow와 같이 뺌(2026-12-11 본인 승인)
+    for s in ["145", "98개", "병합 커밋"]:
+        assert s not in t, s
     assert "178" not in t and "115" not in t and "동작합니다." not in t
     h = section_html("princessmaker")
     assert 'href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java/tree/main/princessMaker/src/DAO"' in h
