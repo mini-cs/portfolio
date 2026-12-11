@@ -18,15 +18,18 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p { margin: 0; }
-.toc, .pdf, .links { display: none !important; }
+.bar, .tiles, .acts { display: none !important; }
 
 /* 구역: 프로젝트마다 새 쪽 */
 .band { padding: 0; }
 .wrap { max-width: none; margin: 0; }
-main > section + section { break-before: page; }
+main > section ~ section { break-before: page; }
 #secrets, #education { break-before: auto; break-inside: avoid; margin-top: 10mm; padding-top: 8mm; border-top: 1px solid var(--line); }
-.title { font-size: 26px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; break-after: avoid; }
+.title { font-size: 26px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; break-after: avoid; }
 .desc { margin-top: 8px; color: var(--body); }
+#bookgrow .title::before, #pyeobom .title::before, #princessmaker .title::before, #internship .title::before { content: ""; display: block; width: 36px; height: 5px; margin-bottom: 10px; border-radius: 3px; }
+#bookgrow .title::before { background: #1e5a46; } #pyeobom .title::before { background: #2b4ea8; }
+#princessmaker .title::before { background: #16181d; } #internship .title::before { background: #c9ced8; }
 .note { margin-top: 8px; font-size: 12.5px; color: var(--faint); }
 
 /* 정보 묶음: 이름표와 값 한 줄씩 */
@@ -51,7 +54,7 @@ figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--fa
 /* 흐름 그림: 종이에서는 세로로 쌓는다 */
 figure.diagram { max-width: none; }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.flow li { display: grid; grid-template-columns: 9em minmax(0, 1fr); column-gap: 10px; padding: 6px 10px; border: 1px solid var(--line); font-size: 12.5px; break-inside: avoid; }
+.flow li { display: grid; grid-template-columns: 9em minmax(0, 1fr); column-gap: 10px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 12.5px; break-inside: avoid; }
 .flow b { font-weight: 600; }
 .flow span { color: var(--body); }
 .flow li.pen { border: 2px solid var(--pen); }
@@ -97,7 +100,9 @@ footer .contact a { margin-right: 14px; }
 
 /* 표지: 웹 첫 화면 + 차례 + 연락처 */
 #intro .wrap { display: flex; flex-direction: column; min-height: 255mm; }
-.name { font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; margin-top: 18mm; }
+.name { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; margin-top: 18mm; }
+.role { margin-top: 4px; font-size: 16px; font-weight: 700; color: var(--body); }
+.intro-row { display: block; }
 .intro { margin-top: 10mm; font-size: 14.5px; line-height: 1.8; color: var(--body); }
 .print-toc { margin-top: 14mm; }
 .print-toc h2 { font-size: 12px; font-weight: 600; color: var(--faint); margin-bottom: 6px; }

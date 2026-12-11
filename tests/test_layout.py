@@ -70,3 +70,17 @@ def test_top_bar_links_do_not_overlap_on_phones(page, width):
         assert scroll_w <= client_w, (text, scroll_w, client_w)  # 글자가 제 상자 밖으로 넘치지 않는다
     for (_t1, _l1, r1, *_), (_t2, l2, *_rest) in zip(links, links[1:]):
         assert r1 <= l2, (r1, l2)
+
+
+SECTION_COLORS = {"bookgrow": "rgb(30, 90, 70)", "pyeobom": "rgb(43, 78, 168)", "princessmaker": "rgb(22, 24, 29)", "internship": "rgb(233, 236, 241)"}
+
+
+def test_section_titles_carry_their_tile_color(page):
+    # 타일과 아래 구역을 같은 색 막대로 잇는다(2026-12-11 디자인 13번)
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.goto(PAGE.as_uri())
+    for sec, color in SECTION_COLORS.items():
+        bar = page.eval_on_selector(f"#{sec} .title", "el => { const s = getComputedStyle(el, '::before'); return [s.content, s.backgroundColor, s.height]; }")
+        assert bar[0] != "none" and bar[1] == color and bar[2] == "6px", (sec, bar)
+    radius = page.eval_on_selector("#bookgrow-deploy .flow li", "el => getComputedStyle(el).borderTopLeftRadius")
+    assert radius == "6px"

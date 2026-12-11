@@ -29,7 +29,7 @@ def test_pdf_matches_the_current_page():
     date = re.search(r"<footer>.*?<p>(\d{4}\.\d{2}\.\d{2}) 업데이트</p>.*?</footer>", html(), re.S).group(1)
     t = re.sub(r"\s+", " ", pdf_text())
     assert f"{date} 업데이트" in t
-    assert "Java와 Spring Boot를 주력으로" in t
+    assert "임종찬 Java 백엔드 개발자" in t and "사내 조회 프로그램을 운영 서버에 반영했고" in t
 
 
 def test_print_hides_navigation_and_the_pdf_link():
