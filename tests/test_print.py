@@ -87,7 +87,7 @@ def test_print_text_is_at_least_9pt(printed):
 
 
 def test_body_text_is_10_5pt(printed):
-    px = printed.eval_on_selector(".story p:not(.flow-out)", "el => parseFloat(getComputedStyle(el).fontSize)")
+    px = printed.eval_on_selector(".story p", "el => parseFloat(getComputedStyle(el).fontSize)")
     assert px == 14, px
 
 
@@ -106,17 +106,16 @@ def first_page_with(pages, title):
 
 
 def test_projects_start_on_their_own_page(pages):
-    for sec_id, _name, title, chip, new_page in make_pdf.TOC:
+    for sec_id, _name, title, new_page in make_pdf.TOC:
         if not new_page:
             continue
-        hits = [i for i, t in enumerate(pages) if i > 0 and t.startswith(chip)]
-        assert hits, (sec_id, chip)
-        assert title in pages[hits[0]], (sec_id, title)
+        hits = [i for i, t in enumerate(pages) if i > 0 and t.startswith(title)]
+        assert hits, (sec_id, title)
 
 
 def test_table_of_contents_page_numbers_are_right(pages):
     cover = pages[0]
-    for sec_id, name, title, chip, _new in make_pdf.TOC:
+    for sec_id, name, title, _new in make_pdf.TOC:
         actual = first_page_with(pages, title) + 1
         m = re.search(rf"(\d+) {re.escape(name)} ", cover)
         assert m, (name, cover[:300])
@@ -127,3 +126,9 @@ def test_cover_shows_addresses_as_text(pages):
     cover = pages[0]
     for s in ["blackmindy@naver.com", "github.com/mini-cs", "portfolio.mini-cs.workers.dev"]:
         assert s in cover, s
+
+
+def test_print_toc_has_no_subtitles(printed):
+    # 차례는 쪽 번호와 이름만: 한 줄 설명을 잘라 붙이지 않는다
+    assert printed.locator(".print-toc li").count() == len(make_pdf.TOC)
+    assert printed.locator(".print-toc .sb").count() == 0

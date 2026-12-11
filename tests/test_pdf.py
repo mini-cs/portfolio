@@ -11,9 +11,9 @@ def pdf_text():
     return subprocess.run(["pdftotext", "-layout", str(PDF), "-"], capture_output=True, text=True).stdout
 
 
-def test_card_has_pdf_download_link():
-    card = re.search(r'<div class="card">(.*?)</div><!-- /card -->', section_html("intro"), re.S).group(1)
-    assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF</a>' in card
+def test_intro_has_pdf_download_link():
+    links = re.search(r'<ul class="links">(.*?)</ul>', section_html("intro"), re.S).group(1)
+    assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a>' in links
 
 
 def test_pdf_file_is_a_real_short_pdf():
@@ -29,7 +29,7 @@ def test_pdf_matches_the_current_page():
     date = re.search(r"<footer>.*?<p>(\d{4}\.\d{2}\.\d{2}) 업데이트</p>.*?</footer>", html(), re.S).group(1)
     t = re.sub(r"\s+", " ", pdf_text())
     assert f"{date} 업데이트" in t
-    assert "운영 서버 반영부터" in t and "AI 서비스 평가까지" in t
+    assert "Java와 Spring Boot를 주력으로" in t
 
 
 def test_print_hides_navigation_and_the_pdf_link():

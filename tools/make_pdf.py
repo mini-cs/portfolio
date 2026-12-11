@@ -22,20 +22,20 @@ CSS = ROOT / "print" / "print.css"
 OUT = PUBLIC / "portfolio.pdf"
 SITE = "https://portfolio.mini-cs.workers.dev"
 
-# (구역 id, 차례에 쓸 이름, 구역 제목 첫 줄, 구역 맨 위 칩, 새 쪽에서 시작하는지) — 칩과 제목은 웹 페이지 글 그대로
+# (구역 id, 차례에 쓸 이름, 구역 제목, 새 쪽에서 시작하는지) — 제목은 웹 페이지 h2 글 그대로
 # 프로젝트와 실무 경험은 새 쪽에서 시작하고, 비밀 값 관리와 교육과 기술은 앞 구역에 이어 붙인다
 TOC = [
-    ("pyeobom", "펴봄", "펴봄.", "개인 프로젝트 · 2026.10~", True),
-    ("bookgrow", "BookGrow", "BookGrow.", "팀 프로젝트 · 2026.02~2026.04", True),
-    ("princessmaker", "프린세스 메이커", "프린세스 메이커.", "팀 프로젝트 · 2026.01", True),
-    ("secrets", "비밀 값 관리", "비밀 값 관리.", "세 프로젝트를 이어 본 기록", False),
-    ("internship", "효성전기 IT팀", "효성전기 IT팀.", "실무 경험 · 2023.09~2023.12", True),
-    ("education", "교육과 기술", "교육과 기술.", "교육과 기술", False),
+    ("bookgrow", "BookGrow", "BookGrow", True),
+    ("pyeobom", "펴봄", "펴봄", True),
+    ("princessmaker", "프린세스 메이커", "프린세스 메이커", True),
+    ("internship", "효성전기 IT팀", "효성전기 IT팀 장기현장실습", True),
+    ("secrets", "비밀 값 관리", "비밀 값 관리", False),
+    ("education", "교육과 기술", "교육과 기술", False),
 ]
 
 FOOTER = (
     '<div style="width:100%;padding:0 18mm;box-sizing:border-box;text-align:right;'
-    "font-family:'Noto Sans CJK KR',sans-serif;font-size:9pt;color:#66625d;\">"
+    "font-family:'Noto Sans CJK KR',sans-serif;font-size:9pt;color:#666666;\">"
     '임종찬 <span class="pageNumber"></span> / <span class="totalPages"></span></div>'
 )
 
@@ -59,9 +59,7 @@ _COMPOSE_JS = """async ({css, toc, pages, markers, site}) => {
         const no = document.createElement('span'); no.className = 'no';
         no.textContent = pages && pages[id] ? String(pages[id]) : '00';
         const nm = document.createElement('a'); nm.className = 'nm'; nm.href = '#' + id; nm.textContent = name;
-        const sb = document.createElement('span'); sb.className = 'sb';
-        sb.textContent = document.querySelector('#' + id + ' .title span:last-child').textContent;
-        li.append(no, nm, sb); ol.append(li);
+        li.append(no, nm); ol.append(li);
     }
     nav.append(ol); cover.append(nav);
     const contact = document.createElement('p');
