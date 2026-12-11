@@ -87,3 +87,38 @@ def test_section_titles_carry_their_tile_color(page):
     assert radius(".tile") == "0px" and radius(".prog") == "0px"
     assert radius("#bookgrow-deploy .flow li") == "4px" and radius(".shot img") == "4px" and radius(".tile .pic img") == "4px"
     assert radius(".acts .pdf") == "6px"
+
+
+FLOW_WIDTHS = [320, 375, 600, 667, 740, 768, 800, 860, 900, 1024, 1280]
+
+
+def test_tile_flow_boxes_fit_their_text(page):
+    # 600~767px에서 효성전기 타일의 흐름 상자가 글자보다 좁아져 글자가 넘쳤음(12/11 최종 검토)
+    for w in FLOW_WIDTHS:
+        page.set_viewport_size({"width": w, "height": 900})
+        page.goto(PAGE.as_uri())
+        boxes = page.evaluate(
+            "() => [...document.querySelectorAll('.mini, .mini span')]"
+            ".map(e => [e.textContent.trim() || 'mini', e.scrollWidth, e.clientWidth])"
+        )
+        assert boxes, w
+        for name, sw, cw in boxes:
+            assert sw <= cw, (w, name, sw, cw)
+
+
+def test_bar_name_stays_on_one_line_and_links_fit(page):
+    # 600~622px에서 막대 이름이 두 줄로 꺾이고 링크 줄이 제 상자를 넘었음(12/11 최종 검토)
+    for w in [320, 375, 600, 610, 622, 667, 740, 768, 1024, 1280]:
+        page.set_viewport_size({"width": w, "height": 900})
+        page.goto(PAGE.as_uri())
+        lines = page.evaluate(
+            "() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.bar .home'));"
+            " return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size; }"
+        )
+        assert lines == 1, (w, lines)
+        nav = page.evaluate(
+            "() => { const n = document.querySelector('.bar nav'); const s = getComputedStyle(n);"
+            " return [s.overflowX, n.scrollWidth, n.clientWidth]; }"
+        )
+        if nav[0] == "visible":
+            assert nav[1] <= nav[2], (w, nav)
