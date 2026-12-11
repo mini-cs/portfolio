@@ -19,13 +19,6 @@ def test_pyeobom_facts():
     assert "Claude Code" in t and "검증" in t  # 누가 코드를 썼는지 밝힌다(펴봄 노션 역할 분담)
 
 
-def test_bookgrow_facts():
-    t = section_text("bookgrow")
-    for s in ["14개", "ERD 12개", "국립중앙도서관", "네이버", "2026.02", "2026.04", "팀장", "548개 중 168개", "병합 커밋"]:
-        assert s in t
-    assert "698" not in t
-
-
 def test_princessmaker_facts():
     t = section_text("princessmaker")
     # 커밋 수는 GitHub 기여 그래프처럼 병합 커밋을 뺀 값으로 쓴다(전체 178/115는 병합 포함)
@@ -40,7 +33,7 @@ def test_princessmaker_facts():
 
 
 def test_project_heads_have_two_metrics():
-    for sec in ["pyeobom", "bookgrow", "princessmaker"]:
+    for sec in ["pyeobom", "princessmaker"]:
         assert section_html(sec).count('class="metric"') == 2, sec
 
 
@@ -48,10 +41,6 @@ def test_github_links_are_public():
     repos = {m.group(1) for a in anchors()
              if (m := re.match(r"https://github\.com/([^/]+/[^/#?]+)", a.get("href", "")))}
     assert repos and repos <= PUBLIC_REPOS
-
-
-def test_bookgrow_service_status():
-    assert ("서버 종료" in section_text("bookgrow")) == (not BOOKGROW_SITE_UP)
 
 
 def test_external_links_open_new_tab():
@@ -126,15 +115,6 @@ def test_princessmaker_says_it_does_not_run_now():
     assert "동작했습니다" in h and "동작합니다." not in h
 
 
-def test_bookgrow_links_its_demo_video_because_the_server_is_down():
-    # 서버가 내려가 동작을 볼 방법이 없으므로 시연 영상(드라이브, 링크 공유)으로 보여 준다
-    h = section_html("bookgrow")
-    assert re.search(
-        r'<a class="ext" href="https://drive\.google\.com/file/d/1jdhhAwa8tlz5ZpeWbXC9OHKVh-jLbGBO/view"'
-        r' target="_blank" rel="noopener noreferrer"[^>]*>시연 영상</a>', h)
-    assert "drive.google.com/drive/folders" not in html()  # 폴더째 링크는 넣지 않는다
-
-
 def test_princessmaker_links_its_demo_video_because_it_cannot_run():
     h = section_html("princessmaker")
     assert re.search(
@@ -172,28 +152,6 @@ def test_pyeobom_mentions_phase2_backend_features():
     t = section_text("pyeobom")
     for s in ["2차", "로그인", "RLS", "Resend", "FX21", "4개"]:
         assert s in t, s
-
-
-def test_bookgrow_says_its_stack_came_from_the_course():
-    # 과정에서 배운 내용을 활용하는 팀 프로젝트였다(사용자 2026-12-09). 기술을 고른 이유를 지어내지 않고 출처를 밝힌다.
-    # 과정에서 배웠다고 확인된 것은 Java·Spring Boot·JPA뿐이다(notes/facts.md 교육). EC2·GitHub Actions는 넣지 않는다.
-    lede = re.search(r'<p class="lede">(.*?)</p>', section_html("bookgrow"), re.S).group(1)
-    assert "국립중앙도서관 사서 추천 도서 공공데이터" in lede
-    assert "과정에서 배운 Java·Spring Boot·JPA를 활용한 5명 팀 프로젝트" in lede
-    assert "EC2" not in lede and "GitHub Actions" not in lede
-
-
-def test_bookgrow_decision_explains_the_three_step_search():
-    # OMG BookSearchService.java: 71~113행 검색 순서와 외부 결과 저장, 120~182행 빈 정보 채우기, 328~344행 같은 책 판단
-    h = section_html("bookgrow")
-    decision = re.search(r'<span class="k">결정</span>(.*?)<h3>', h, re.S).group(1)
-    assert "로컬 DB → 국립중앙도서관 API → 네이버 API 순서로 찾고, 빈 정보는 다음 단계에서 채웠습니다" in decision
-    for s in ["로컬 DB에 저장", "ISBN", "제목과 저자", "표지 이미지나 소개 글"]:
-        assert s in decision, s
-    assert "제가 처음 작성했습니다" in decision
-    assert "표지 이미지 같은 정보가 빈" in section_text("bookgrow")
-    # 로컬 DB를 먼저 본 이유는 사용자만 알아서 쓰지 않는다(면접 질문 은행 빈칸)
-    assert "속도" not in decision and "호출 제한" not in decision
 
 
 DECISION_LINKS = {

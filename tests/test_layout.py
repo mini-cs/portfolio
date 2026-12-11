@@ -41,7 +41,7 @@ def test_pretendard_actually_renders(page):
     assert loaded >= 1
 
 
-@pytest.mark.parametrize("width", [375, 768, 1280])
+@pytest.mark.parametrize("width", [320, 375, 768, 1280])
 def test_no_horizontal_overflow(page, width):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(PAGE.as_uri())
