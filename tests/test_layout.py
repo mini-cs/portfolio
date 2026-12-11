@@ -57,3 +57,16 @@ def test_secrets_steps_stack_in_one_column(page, width):
     page.goto(PAGE.as_uri())
     cols = page.eval_on_selector(".steps", "el => getComputedStyle(el).gridTemplateColumns")
     assert len(cols.split()) == 1, cols
+
+
+@pytest.mark.parametrize("width", [320, 375])
+def test_top_bar_links_do_not_overlap_on_phones(page, width):
+    # 휴대폰에서 링크 줄은 옆으로 밀어 보되, 글자끼리 겹치면 안 된다(2026-12-11 화면 확인에서 발견)
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto(PAGE.as_uri())
+    links = page.eval_on_selector_all(".bar nav a", "els => els.map(e => { const r = e.getBoundingClientRect(); return [e.innerText, r.left, r.right, e.scrollWidth, e.clientWidth]; })")
+    assert len(links) == 6
+    for text, _l, _r, scroll_w, client_w in links:
+        assert scroll_w <= client_w, (text, scroll_w, client_w)  # 글자가 제 상자 밖으로 넘치지 않는다
+    for (_t1, _l1, r1, *_), (_t2, l2, *_rest) in zip(links, links[1:]):
+        assert r1 <= l2, (r1, l2)

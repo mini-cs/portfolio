@@ -47,7 +47,7 @@ p { margin: 0; }
 .bar { max-width: 1000px; margin: 0 auto; padding: 20px max(5vw, 20px) 0; display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; font-size: 15px; box-sizing: content-box; }
 .bar .home { font-size: 17px; font-weight: 700; text-decoration: none; }
 .bar nav { display: flex; gap: 22px; }
-.bar nav a { color: var(--body); text-decoration: none; padding: 4px 0; }
+.bar nav a { flex: none; color: var(--body); text-decoration: none; padding: 4px 0; }
 .bar nav a:hover { color: var(--ink); }
 
 /* 띠와 내부 폭 */
@@ -142,6 +142,31 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 15px; color: var(--faint)
   #intro { padding-top: 72px; padding-bottom: 48px; }
 }
 
+/* 프로젝트 타일: 위 칸에 실제 화면, 아래 칸에 이름과 한 줄. 색은 프로젝트를 구분한다 */
+.tiles { max-width: 1000px; margin: 0 auto; padding: 0 max(5vw, 20px) 72px; box-sizing: content-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.tile { display: flex; flex-direction: column; min-height: 330px; border-radius: 6px; overflow: hidden; color: var(--paper); text-decoration: none; }
+.tile .pic { position: relative; display: block; height: 210px; overflow: hidden; }
+.tile .pic img { position: absolute; display: block; height: auto; border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, .28); }
+.tile .txt { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding: 14px 26px 24px; }
+.tile .txt b { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.tile .txt span { font-size: 15.5px; line-height: 1.55; }
+.tile:hover b { text-decoration: underline; text-underline-offset: 5px; }
+.t-bookgrow { background: #1e5a46; }
+.t-bookgrow .pic img { width: 80%; right: -6%; top: 24px; }
+.t-pyeobom { background: #2b4ea8; }
+.t-pyeobom .pic img { width: 34%; right: 10%; top: 24px; }
+.t-princess { background: #16181d; }
+.t-princess .pic img { width: 86%; left: 7%; top: 16px; box-shadow: none; }
+.t-hyosung { background: #e9ecf1; color: var(--ink); }
+.t-hyosung .pic { padding: 26px 26px 0; font-size: 26px; font-weight: 800; line-height: 1.38; color: #2b3445; }
+.t-hyosung .txt span { color: var(--body); }
+@media (max-width: 599px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 48px; }
+  .tile { min-height: 0; }
+  .tile .pic { height: 180px; }
+  .t-hyosung .pic { height: auto; padding-bottom: 8px; font-size: 22px; }
+}
+
 /* 흐름 그림: 단계 상자를 선으로 잇는다. 강조 단계는 파란 펜 테두리와 글로 된 표시를 함께 둔다 */
 figure.diagram { margin: 24px 0 0; max-width: 680px; }
 figure.diagram:has(.flow.row) { max-width: 880px; }
@@ -198,6 +223,12 @@ footer p { margin: 0; }
     </div>
   </section>
 
+  <nav class="tiles" aria-label="프로젝트 바로가기">
+    <a class="tile t-bookgrow" href="#bookgrow"><span class="pic"><img src="img/bookgrow-search.jpg" alt="BookGrow 도서 검색 화면" width="858" height="660"></span><span class="txt"><b>BookGrow</b><span>Spring Boot 독서 관리 서비스, 5명 팀 팀장</span><span class="when">2026.02~2026.04</span></span></a>
+    <a class="tile t-pyeobom" href="#pyeobom"><span class="pic"><img src="img/pyeobom-answer.jpg" alt="펴봄 모바일 답변 화면" width="375" height="652"></span><span class="txt"><b>펴봄</b><span>설명서 Q&amp;A 서비스, 개인 운영</span><span class="when">2026.10~2026.12</span></span></a>
+    <a class="tile t-princess" href="#princessmaker"><span class="pic"><img src="img/princessmaker-console.png" alt="프린세스 메이커 콘솔 시작 화면" width="829" height="671"></span><span class="txt"><b>프린세스 메이커</b><span>Java와 Oracle 콘솔 게임, 4명 팀 팀장</span><span class="when">2026.01</span></span></a>
+    <a class="tile t-hyosung" href="#internship"><span class="pic">협력업체 조회 프로그램을 운영 서버에 반영</span><span class="txt"><b>효성전기 IT팀</b><span>장기현장실습</span><span class="when">2023.09~2023.12</span></span></a>
+  </nav>
   <section id="bookgrow" class="band">
     <div class="wrap">
       <h2 class="title">BookGrow</h2>
