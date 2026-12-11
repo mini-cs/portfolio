@@ -4,7 +4,7 @@ from page import anchors, banned_in, html, imgs, page_text, section_html, sectio
 from test_typography import contrast
 
 TOKENS = {"paper": "#ffffff", "ink": "#000000", "body": "#333333", "faint": "#666666", "line": "#e2e2e2", "pen": "#1f3fbf"}
-NAV = ["임종찬", "BookGrow", "펴봄", "프린세스 메이커", "효성전기", "비밀 값 관리", "교육과 기술"]
+NAV = ["BookGrow", "펴봄", "프린세스 메이커", "효성전기", "비밀 값 관리", "교육과 기술"]
 
 
 def root_block():
@@ -19,12 +19,12 @@ def test_color_tokens():
         assert contrast(TOKENS[name], TOKENS["paper"]) >= 4.5, name
 
 
-def test_pen_color_only_in_diagrams_and_focus():
+def test_pen_color_only_in_button_diagrams_and_focus():
     css = re.search(r"<style>(.*?)</style>", html(), re.S).group(1)
     users = [sel.strip() for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if "var(--pen)" in body]
     assert users
     for sel in users:
-        assert ".flow" in sel or ":focus-visible" in sel, sel
+        assert ".flow" in sel or ":focus-visible" in sel or ".pdf" in sel, sel
     assert re.search(r":focus-visible\s*\{[^}]*outline:[^;]*var\(--pen\)", css)
 
 
@@ -42,28 +42,33 @@ def test_title_and_description():
     assert not banned_in(re.search(r"<title>(.*?)</title>", h).group(1))
 
 
-def test_nav_follows_new_order():
-    nav = re.search(r'<nav class="toc"[^>]*>(.*?)</nav>', html(), re.S).group(1)
+def test_top_bar_has_name_and_section_links():
+    h = html()
+    assert 'class="toc"' not in h
+    bar = re.search(r'<header class="bar">(.*?)</header>', h, re.S)
+    assert bar, "맨 위 막대 없음"
+    assert '<a class="home" href="#intro">임종찬</a>' in bar.group(1)
+    nav = re.search(r'<nav aria-label="목차">(.*?)</nav>', bar.group(1), re.S).group(1)
     assert [re.sub(r"<[^>]+>", "", a).strip() for a in re.findall(r"<a [^>]*>(.*?)</a>", nav)] == NAV
 
 
-def test_intro_is_name_summary_and_links():
+INTRO = ("효성전기 IT팀 현장실습에서 사내 조회 프로그램을 운영 서버에 반영했고, BookGrow에서는 5명 팀의 팀장으로 "
+         "DB 설계와 자동 배포를 맡았습니다. 지금은 가전 설명서 Q&A 서비스 펴봄을 직접 운영하고 있습니다.")
+
+
+def test_intro_is_name_role_two_sentences_and_actions():
     h = section_html("intro")
-    assert '<h1 class="name">임종찬</h1>' in h
-    for gone in ['class="card', 'class="dim"', 'class="headline"', 'class="points"']:
+    assert '<h1 class="name">임종찬</h1>' in h and '<p class="role">Java 백엔드 개발자</p>' in h
+    for gone in ['class="card', 'class="dim"', 'class="headline"', 'class="points"', 'class="links"']:
         assert gone not in h, gone
     t = section_text("intro")
-    assert t.startswith("임종찬 Java와 Spring Boot를 주력으로 하는 백엔드 개발자입니다.")
-    for s in ["전자정부프레임워크와 MyBatis, Oracle로 된 사내 시스템에 협력업체 조회 프로그램을 개발해 운영 서버에 반영했습니다",
-              "5명 팀의 팀장으로 Spring Boot와 JPA를 써서 BookGrow를 만들고 AWS EC2에 배포했습니다",
-              "펴봄을 운영하며 DB 권한 설계와 응답 시간 개선을 다뤘습니다"]:
-        assert s in t, s
-    assert "수료" not in t and not banned_in(t)
-    links = re.search(r'<ul class="links">(.*?)</ul>', h, re.S).group(1)
-    assert '<a href="mailto:blackmindy@naver.com">메일</a>' in links
+    assert t.startswith("임종찬 Java 백엔드 개발자 " + INTRO), t[:120]
+    assert not banned_in(t)
+    acts = re.search(r'<div class="acts">(.*?)</div>', h, re.S).group(1)
+    assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a>' in acts
     assert ('<a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer" '
-            'aria-label="임종찬 GitHub 프로필">GitHub</a>') in links
-    assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a>' in links
+            'aria-label="임종찬 GitHub 프로필">GitHub</a>') in acts
+    assert '<a href="mailto:blackmindy@naver.com">메일</a>' in acts
 
 
 def test_whole_page_has_no_banned_marks_or_words():

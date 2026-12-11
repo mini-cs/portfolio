@@ -12,8 +12,8 @@ def pdf_text():
 
 
 def test_intro_has_pdf_download_link():
-    links = re.search(r'<ul class="links">(.*?)</ul>', section_html("intro"), re.S).group(1)
-    assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a>' in links
+    acts = re.search(r'<div class="acts">(.*?)</div>', section_html("intro"), re.S).group(1)
+    assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a>' in acts
 
 
 def test_pdf_file_is_a_real_short_pdf():
@@ -36,4 +36,4 @@ def test_print_hides_navigation_and_the_pdf_link():
     m = re.search(r"@media print \{(.*?)\n\}", html(), re.S)
     assert m, "@media print 없음"
     rule = m.group(1)
-    assert ".toc" in rule and ".pdf" in rule and "display: none" in rule
+    assert ".bar" in rule and ".tiles" in rule and ".acts" in rule and "display: none" in rule

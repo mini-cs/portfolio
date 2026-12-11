@@ -25,7 +25,7 @@ def test_small_headings_are_bolder_than_body(page):
         assert int(w) >= 600, (sel, w)
     body = page.eval_on_selector(".story p", "el => getComputedStyle(el).fontWeight")
     assert int(body) == 400
-    assert page.eval_on_selector(".name", "el => getComputedStyle(el).fontSize") == "42px"
+    assert page.eval_on_selector(".name", "el => getComputedStyle(el).fontSize") == "64px"
     assert page.eval_on_selector(".story p", "el => getComputedStyle(el).fontSize") == "17px"
 
 
