@@ -20,7 +20,7 @@ def test_secrets_bookgrow_step_is_honest():
 
 def test_education():
     t = section_text("education")
-    for s in ["728시간", "2025.11", "2026.04", "경성대학교", "2024.02", "초급"]:
+    for s in ["728시간", "2025.11", "2026.04", "경성대학교", "2024.02", "중급"]:
         assert s in t
 
 
@@ -57,3 +57,19 @@ def test_secrets_princessmaker_step_says_password_was_removed():
     t = section_text("secrets")
     assert "공개하지 않았습니다" not in t
     assert "커밋 기록에서" in t and "지웠습니다" in t
+
+
+def test_secrets_pyeobom_step_adds_the_automated_check():
+    t = section_text("secrets")
+    for s in ["2026.12.04", "pre-push 훅", "PR마다", "GitHub Actions", "강사님"]:
+        assert s in t, s
+
+
+def test_secrets_and_education_heads():
+    for sec, title in [("secrets", "비밀 값 관리"), ("education", "교육과 기술")]:
+        h = section_html(sec)
+        assert f'<h2 class="title">{title}</h2>' in h
+        assert 'class="chip"' not in h and 'class="dim"' not in h
+    labels = re.findall(r'<p class="step-label">(.*?)</p>', section_html("secrets"))
+    assert [re.sub(r"<[^>]+>", "", l) for l in labels] == [
+        "1단계 프린세스 메이커, 2026.01", "2단계 BookGrow, 2026.02~2026.04", "3단계 펴봄, 2026.10~"]

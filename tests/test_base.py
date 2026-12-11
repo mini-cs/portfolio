@@ -1,6 +1,6 @@
 import re
 
-from page import anchors, banned_in, html, section_html, section_text
+from page import anchors, banned_in, html, imgs, page_text, section_html, section_text
 from test_typography import contrast
 
 TOKENS = {"paper": "#ffffff", "ink": "#000000", "body": "#333333", "faint": "#666666", "line": "#e2e2e2", "pen": "#1f3fbf"}
@@ -64,3 +64,16 @@ def test_intro_is_name_summary_and_links():
     assert ('<a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer" '
             'aria-label="임종찬 GitHub 프로필">GitHub</a>') in links
     assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a>' in links
+
+
+def test_whole_page_has_no_banned_marks_or_words():
+    assert not banned_in(page_text())
+    for i in imgs():
+        assert not banned_in(i["alt"]), i["alt"]
+
+
+def test_old_template_pieces_are_gone():
+    h = html()
+    for gone in ['class="chip"', 'class="metric', 'class="card', 'class="dim"', 'class="status"', 'class="points',
+                 "--band", "--mute", "--gray", "--ink-2", ".chip", ".metric", ".card", ".status"]:
+        assert gone not in h, gone

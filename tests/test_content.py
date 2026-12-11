@@ -55,12 +55,9 @@ def test_reflection_links_in_education():
 
 
 SKILL_GROUPS = {
-    # 묶음: [(기술, 숙련도(사람인 표기), 쓴 곳)]
-    "언어": [("Java", "초급", "프린세스 메이커, BookGrow"), ("Python", "입문", "펴봄")],
-    "프레임워크": [("Spring Boot", "초급", "BookGrow"), ("MyBatis", "초급", "현장실습 (사내 프로그램 개발)")],
-    "DB": [("Oracle", "초급", "프린세스 메이커, 현장실습"), ("MySQL", "초급", "BookGrow"),
-           ("PostgreSQL", "기초", "펴봄 (검색용 DB 구축)")],
-    "인프라": [("AWS", "기초", "BookGrow (배포용 서버)")],
+    "언어": [("Java", "중급", "프린세스 메이커, BookGrow"), ("Python", "초급", "펴봄")],
+    "프레임워크": [("Spring Boot", "중급", "BookGrow"), ("MyBatis", "초급", "현장실습 사내 프로그램 개발")],
+    "DB": [("Oracle", "중급", "프린세스 메이커, 현장실습"), ("MySQL", "중급", "BookGrow")],
 }
 
 

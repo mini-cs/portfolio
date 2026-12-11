@@ -19,11 +19,7 @@
   --body: #333333;
   --faint: #666666;
   --pen: #1f3fbf;
-  --ink-2: #3f3f3f;
-  --gray: #5c5c5c;
-  --mute: #6b6863;
   --line: #e2e2e2;
-  --band: #f7f6f5;
   --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "D2Coding", monospace;
   --wrap: 1000px;
@@ -42,15 +38,14 @@ body {
 a { color: inherit; text-decoration: underline; text-decoration-color: #b9b6b0; text-underline-offset: 4px; }
 a:hover { text-decoration-color: currentColor; }
 a:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
-.links a, .meta a, .facts a { display: inline-block; padding: 5px 0; }
+.links a, .facts a { display: inline-block; padding: 5px 0; }
 figure > a { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
 h1, h2, h3 { font-weight: 700; margin: 0; }
 p { margin: 0; }
-.dim { color: var(--gray); }
 
 /* 목차 */
 .toc { padding: 20px max(5vw, 20px); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
-.toc a { display: inline-block; padding: 3px 0; text-decoration: none; color: var(--gray); }
+.toc a { display: inline-block; padding: 3px 0; text-decoration: none; color: var(--faint); }
 .toc a:hover { color: var(--ink); }
 body:has(#bookgrow:target) .toc a[href="#bookgrow"], body:has(#pyeobom:target) .toc a[href="#pyeobom"],
 body:has(#princessmaker:target) .toc a[href="#princessmaker"], body:has(#internship:target) .toc a[href="#internship"],
@@ -62,7 +57,6 @@ body:has(#secrets:target) .toc a[href="#secrets"], body:has(#education:target) .
 main > section + section { border-top: 1px solid var(--line); }
 .wrap { max-width: var(--wrap); margin: 0 auto; }
 .title { font-size: 34px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
-.title span { display: block; }
 
 /* 첫 화면 */
 #intro { padding-top: 120px; padding-bottom: 72px; }
@@ -80,38 +74,21 @@ main > section + section { border-top: 1px solid var(--line); }
 .facts dd a { margin-right: 16px; color: var(--ink); }
 .note { margin-top: 14px; font-size: 15px; color: var(--faint); }
 
-/* 프로젝트 머리 */
-.chip { display: inline-block; border: 1px solid #cfccc6; border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--gray); margin-bottom: 20px; }
-.project-head { display: grid; gap: 32px; }
-.lede { margin-top: 18px; color: var(--ink-2); max-width: 34em; }
-.status { display: inline-block; margin-top: 16px; font-size: 14px; color: #7a4a00; background: #fbf0dc; border-radius: 8px; padding: 4px 12px; }
-.meta { margin: 0; font-size: 15px; }
-.meta dt { font-size: 13px; color: var(--mute); margin-top: 16px; }
-.meta dt:first-child { margin-top: 0; }
-.meta dd { margin: 2px 0 0; color: var(--ink-2); }
-.meta a { color: var(--ink); }
-.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 48px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.metric { padding: 28px 24px 28px 0; }
-.metric + .metric { padding-left: 24px; border-left: 1px solid var(--line); }
-.metric-value { font-size: clamp(40px, 6vw, 60px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.metric-value small { font-size: .42em; letter-spacing: 0; margin-left: 4px; color: var(--ink-2); }
-.metric-label { margin-top: 12px; font-size: 14px; color: var(--gray); }
 
 /* 프로젝트 본문 */
 .story { margin-top: 56px; }
 .story > *:not(.diagram) { max-width: 680px; }
 .story h3 { font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; margin-top: 40px; }
 .story h3:first-child { margin-top: 0; }
-.story h3 .k { color: var(--mute); font-weight: 400; margin-right: 6px; }
 .story p { margin-top: 10px; font-size: 17px; line-height: 1.75; color: var(--body); }
 .why { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .why li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.7; color: var(--body); }
 .why b { display: block; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
 figure { margin: 24px 0 0; }
-figure img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-figcaption { margin-top: 8px; font-size: 13px; color: var(--mute); }
+figure img { display: block; max-width: 100%; height: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+figcaption { margin-top: 8px; font-size: 15px; color: var(--faint); }
 .shot { margin: 48px 0 0; }
-.shot img { width: 680px; padding: 0; border-radius: 12px; }
+.shot img { width: 680px; padding: 0; }
 .shot img.phone { width: 320px; }
 .shot figcaption { margin-top: 12px; max-width: 40em; }
 
@@ -119,26 +96,26 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--mute); }
 .steps { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 48px; border: 1px solid #d6d3cd; }
 .step { padding: 24px 24px 28px; background: #fff; }
 .step + .step { border-top: 1px solid #d6d3cd; }
-.step-label { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.step-label { font-size: 15px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .step-label .n { color: var(--ink); font-weight: 600; margin-right: 6px; }
 .step h3 { font-size: 19px; font-weight: 600; margin-top: 14px; }
-.step p { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
-.footnote { margin-top: 16px; font-size: 13px; color: var(--mute); max-width: 52em; }
+.step p { margin-top: 10px; font-size: 15px; color: var(--body); }
+.footnote { margin-top: 16px; font-size: 15px; color: var(--faint); max-width: 52em; }
 
 /* 현장실습, 교육과 기술 */
 .list { margin: 40px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); max-width: 760px; }
 .story .list { margin-top: 14px; }
-.list li { padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 16px; }
+.list li { padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--body); font-size: 16px; }
 .list b { display: block; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
 .sub { font-size: 21px; font-weight: 600; margin-top: 56px; }
 .skills { margin: 20px 0 0; max-width: 760px; border-top: 1px solid var(--line); }
-.skills dt { padding-top: 16px; font-size: 13px; color: var(--mute); }
+.skills dt { padding-top: 16px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .skills dd { margin: 0; padding: 4px 0 16px; border-bottom: 1px solid var(--line); }
 .skills ul { margin: 0; padding: 0; list-style: none; }
-.skills li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; padding: 4px 0; font-size: 16px; color: var(--ink-2); }
+.skills li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; padding: 4px 0; font-size: 16px; color: var(--body); }
 .skills b { font-weight: 600; color: var(--ink); }
-.skills .lv { font-size: 14px; color: var(--mute); justify-self: end; }
-.skills .used { grid-column: 1 / -1; font-size: 14px; color: var(--gray); }
+.skills .lv { font-size: 15px; color: var(--faint); justify-self: end; }
+.skills .used { grid-column: 1 / -1; font-size: 15px; color: var(--faint); }
 @media (min-width: 768px) {
   .skills { display: grid; grid-template-columns: 120px minmax(0, 1fr); }
   .skills dt { padding: 18px 0; border-bottom: 1px solid var(--line); }
@@ -147,21 +124,17 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--mute); }
   .skills .lv { justify-self: start; }
   .skills .used { grid-column: auto; font-size: 15px; }
 }
-footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute); }
+footer { padding: 40px max(5vw, 20px) 56px; font-size: 15px; color: var(--faint); }
 
 @media (max-width: 599px) {
   .band { padding-top: 64px; padding-bottom: 64px; }
   #intro { padding-top: 72px; }
   .name { font-size: 32px; }
   .title { font-size: 28px; }
-  .metrics { grid-template-columns: minmax(0, 1fr); }
-  .metric { padding: 22px 0; }
-  .metric + .metric { padding-left: 0; border-left: none; border-top: 1px solid var(--line); }
 }
 @media (min-width: 768px) {
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .step + .step { border-top: none; border-left: 1px solid #d6d3cd; }
-  .project-head { grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; align-items: start; }
 }
 @media (min-width: 900px) {
   .intro { font-size: 20px; }
@@ -172,7 +145,7 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
   .toc {
     position: fixed; left: 40px; top: 160px; z-index: 1;
     flex-direction: column; flex-wrap: nowrap; gap: 10px;
-    padding: 0; border: none; font-size: 13px; width: 150px;
+    padding: 0; border: none; font-size: 14px; width: 150px;
   }
   .toc .me { margin-bottom: 10px; font-weight: 600; }
   .band, footer { padding-left: 220px; }
@@ -196,38 +169,16 @@ figure.diagram:has(.flow.row) { max-width: 880px; }
 }
 footer .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 footer p { margin: 0; }
-.contact a { margin-right: 16px; color: var(--ink-2); }
+.contact a { margin-right: 16px; color: var(--body); }
 @media print {
   @page { size: A4; margin: 14mm 14mm 16mm; }
   .toc, .pdf { display: none !important; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .band { background: #fff; padding: 36px 0 !important; border-top: 1px solid var(--line); }
-  #intro { padding-top: 0 !important; border-top: none; }
-  .metrics, .metric, figure, .step, .list li, .skills li, .points li, .meta { break-inside: avoid; }
-  .story h3, .title, .sub, .chip { break-after: avoid; }
-  #pyeobom, #bookgrow, #princessmaker, #secrets { break-before: page; border-top: none; }
-  .steps { break-inside: avoid; }
-  .shot { margin-top: 32px; }
-  .shot img { width: 520px; }
-  .shot img.phone { width: 230px; }
-  #pyeobom .shot { float: right; width: 210px; margin: 16px 0 12px 28px; }
-  #pyeobom .shot img.phone { width: 210px; }
-  #pyeobom .story { margin-top: 28px; }
-  .story .why-list li { padding: 6px 0; }
-  #pyeobom .story h3 { margin-top: 16px; }
-  .card { aspect-ratio: auto; gap: 18px; }
-  .card-links { flex-direction: column; gap: 2px; }
-  .story { margin-top: 32px; }
-  .story h3 { margin-top: 22px; }
-  .story p { margin-top: 6px; }
-  .metrics { margin-top: 28px; }
-  .metric { padding-top: 18px; padding-bottom: 18px; }
-  .flow li { padding-top: 6px; padding-bottom: 6px; }
-  .list { margin-top: 24px; }
-  .list li { padding: 10px 0; }
-  .skills { break-inside: avoid; }
-  .card-links a[href^="mailto"]::after { content: " " attr(title); }
-  .card-links .ext::after { content: " " attr(href); font-size: 1em; }
+  .band { padding: 36px 0 !important; }
+  #intro { padding-top: 0 !important; }
+  figure, .step, .list li, .skills li, .flow li, .why li { break-inside: avoid; }
+  .story h3, .title, .sub { break-after: avoid; }
+  #bookgrow, #pyeobom, #princessmaker, #internship { break-before: page; }
   a { text-decoration: none; }
 }
 </style>
@@ -403,60 +354,53 @@ footer p { margin: 0; }
 
   <section id="secrets" class="band">
     <div class="wrap">
-      <span class="chip">세 프로젝트를 이어 본 기록</span>
-      <h2 class="title"><span class="dim">비밀 값 관리.</span> <span>같은 문제를 세 번 다르게 다룬 기록</span></h2>
-      <p class="lede">DB 비밀번호나 API 키 같은 비밀 값을 세 프로젝트에서 어떻게 다뤘는지 차례로 적었습니다.</p>
+      <h2 class="title">비밀 값 관리</h2>
+      <p class="desc">DB 비밀번호나 API 키 같은 비밀 값을 세 프로젝트에서 어떻게 다뤘는지 시간 순서로 적었습니다.</p>
       <div class="steps">
         <div class="step">
-          <p class="step-label"><span class="n">1단계</span> 프린세스 메이커 (2026.01)</p>
+          <p class="step-label"><span class="n">1단계</span> 프린세스 메이커, 2026.01</p>
           <h3>코드에 직접 썼습니다</h3>
-          <p>DB 접속 비밀번호를 DAO 코드에 그대로 적었습니다. 저장소를 공개하면서(2026.12.04) 커밋 기록에서 비밀번호를 지웠습니다.</p>
+          <p>DB 접속 비밀번호를 DAO 코드에 그대로 적었습니다. 2026.12.04에 저장소를 공개하면서 커밋 기록에서 비밀번호를 지웠습니다.</p>
         </div>
         <div class="step">
-          <p class="step-label"><span class="n">2단계</span> BookGrow (2026.02~04)</p>
+          <p class="step-label"><span class="n">2단계</span> BookGrow, 2026.02~2026.04</p>
           <h3>설정 파일에서 분리했습니다</h3>
-          <p>개발 중에는 DB 비밀번호와 소셜 로그인·API 키가 설정 파일과 함께 커밋됐습니다. 2026.03.23에 값을 설정 파일 밖으로 옮기고 로컬 설정 파일을 .gitignore에 넣었으며, 배포 때는 GitHub Secrets에서 값을 받게 했습니다.</p>
+          <p>개발 중에는 DB 비밀번호와 소셜 로그인 키, API 키가 설정 파일과 함께 커밋됐습니다. 2026.03.23에 값을 설정 파일 밖으로 옮기고 로컬 설정 파일을 .gitignore에 넣었으며, 배포 때는 GitHub Secrets에서 값을 받게 했습니다.</p>
         </div>
         <div class="step">
-          <p class="step-label"><span class="n">3단계</span> 펴봄 (2026.10~)</p>
-          <h3>규칙을 먼저 두고, 점검을 더했습니다</h3>
-          <p>첫날(2026.10.27)부터 .env는 Git에서 빼고 .env.example에는 이름만 적었으며, 비밀 값은 Claude 채팅창에 붙여 넣지 않고 제가 직접 입력했습니다. 2026.11.25에는 push 전에 키 모양 문자열 개수를 세어 0이 아니면 멈추는 점검을 더했습니다. 같은 날 AI가 키 형식을 확인하다 비밀 키 앞 12자를 도구 출력에 찍은 일도 AI 실수 기록에 남겼습니다.</p>
+          <p class="step-label"><span class="n">3단계</span> 펴봄, 2026.10~</p>
+          <h3>규칙을 먼저 두고 점검을 자동으로 돌렸습니다</h3>
+          <p>첫날인 2026.10.27부터 .env는 Git에서 빼고 .env.example에는 이름만 적었으며, 비밀 값은 Claude 채팅창에 붙여 넣지 않고 제가 직접 입력했습니다. 2026.11.25에는 push 전에 키 모양 문자열 개수를 세어 0이 아니면 멈추는 점검을 더했고, 같은 날 AI가 키 형식을 확인하다 비밀 키 앞 12자를 도구 출력에 찍은 일도 AI 실수 기록에 남겼습니다. 2차 평가에서 강사님께 자주 어기는 규칙을 자동 점검으로 옮기라는 지적을 받은 뒤, 2026.12.04부터는 키 값과 .env 파일, 메일 주소, 문서 주소가 새로 들어갔는지 세는 점검이 pre-push 훅과 PR마다 도는 GitHub Actions에서 돌아갑니다.</p>
         </div>
       </div>
-      <p class="footnote">펴봄 저장소의 커밋 888개 전체를 검사했을 때 실제 키 모양 문자열은 나오지 않았습니다(OpenAI·Supabase·Resend 키, DB 주소, 토큰 모양 기준, 2026.12.04).</p>
+      <p class="footnote">2026.12.04에 펴봄 저장소의 커밋 888개 전체를 OpenAI와 Supabase, Resend 키, DB 주소, 토큰 모양 기준으로 검사했을 때 실제 키 모양 문자열은 나오지 않았습니다.</p>
     </div>
   </section>
 
   <section id="education" class="band">
     <div class="wrap">
-      <span class="chip">교육과 기술</span>
-      <h2 class="title"><span class="dim">교육과 기술.</span> <span>배운 곳과 다룰 수 있는 것</span></h2>
+      <h2 class="title">교육과 기술</h2>
       <ul class="list">
-        <li><b>원티드랩 AI 네이티브 커리어 캠프 2기</b> 2026.10~2027.01 (진행 중) · <a class="ext" href="https://app.notion.com/p/7608ea8ed1008332a17d01b1bea4cf78" target="_blank" rel="noopener noreferrer" aria-label="원티드랩 캠프 데일리 리플렉션">데일리 리플렉션</a></li>
-        <li><b>이스트소프트 오르미 백엔드 과정 (Java, Spring, JPA)</b> 2025.11~2026.04 · 728시간 · 팀 프로젝트 2회 팀장 · <a class="ext" href="https://app.notion.com/p/2b18ea8ed100812f8282ef627f1c8beb" target="_blank" rel="noopener noreferrer" aria-label="이스트소프트 과정 데일리 리플렉션">데일리 리플렉션</a></li>
+        <li><b>원티드랩 AI 네이티브 커리어 캠프 2기</b> 2026.10~2027.01, 2027년 1월 수료 예정, <a class="ext" href="https://app.notion.com/p/7608ea8ed1008332a17d01b1bea4cf78" target="_blank" rel="noopener noreferrer" aria-label="원티드랩 캠프 데일리 리플렉션">데일리 리플렉션</a></li>
+        <li><b>이스트소프트 오르미 백엔드 과정</b> 2025.11~2026.04, 728시간, Java와 Spring, JPA 중심, 팀 프로젝트 2회 팀장, <a class="ext" href="https://app.notion.com/p/2b18ea8ed100812f8282ef627f1c8beb" target="_blank" rel="noopener noreferrer" aria-label="이스트소프트 과정 데일리 리플렉션">데일리 리플렉션</a></li>
         <li><b>경성대학교 컴퓨터공학과</b> 2024.02 졸업</li>
       </ul>
       <h3 class="sub">기술</h3>
       <dl class="skills">
         <dt>언어</dt>
         <dd><ul>
-          <li><b>Java</b> <span class="lv">초급</span> <span class="used">프린세스 메이커, BookGrow</span></li>
-          <li><b>Python</b> <span class="lv">입문</span> <span class="used">펴봄</span></li>
+          <li><b>Java</b> <span class="lv">중급</span> <span class="used">프린세스 메이커, BookGrow</span></li>
+          <li><b>Python</b> <span class="lv">초급</span> <span class="used">펴봄</span></li>
         </ul></dd>
         <dt>프레임워크</dt>
         <dd><ul>
-          <li><b>Spring Boot</b> <span class="lv">초급</span> <span class="used">BookGrow</span></li>
-          <li><b>MyBatis</b> <span class="lv">초급</span> <span class="used">현장실습 (사내 프로그램 개발)</span></li>
+          <li><b>Spring Boot</b> <span class="lv">중급</span> <span class="used">BookGrow</span></li>
+          <li><b>MyBatis</b> <span class="lv">초급</span> <span class="used">현장실습 사내 프로그램 개발</span></li>
         </ul></dd>
         <dt>DB</dt>
         <dd><ul>
-          <li><b>Oracle</b> <span class="lv">초급</span> <span class="used">프린세스 메이커, 현장실습</span></li>
-          <li><b>MySQL</b> <span class="lv">초급</span> <span class="used">BookGrow</span></li>
-          <li><b>PostgreSQL</b> <span class="lv">기초</span> <span class="used">펴봄 (검색용 DB 구축)</span></li>
-        </ul></dd>
-        <dt>인프라</dt>
-        <dd><ul>
-          <li><b>AWS</b> <span class="lv">기초</span> <span class="used">BookGrow (배포용 서버)</span></li>
+          <li><b>Oracle</b> <span class="lv">중급</span> <span class="used">프린세스 메이커, 현장실습</span></li>
+          <li><b>MySQL</b> <span class="lv">중급</span> <span class="used">BookGrow</span></li>
         </ul></dd>
       </dl>
     </div>

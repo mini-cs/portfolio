@@ -20,7 +20,7 @@ def test_small_headings_are_bolder_than_body(page):
     # 훑어볼 때 눈이 멈출 곳: 작은 소제목은 본문(400)보다 굵게
     page.set_viewport_size({"width": 1280, "height": 900})
     page.goto(PAGE.as_uri())
-    for sel in [".story h3", ".step h3", ".list b", ".name", ".sub"]:
+    for sel in [".story h3", ".step h3", ".facts dt", ".name", ".sub"]:
         w = page.eval_on_selector(sel, "el => getComputedStyle(el).fontWeight")
         assert int(w) >= 600, (sel, w)
     body = page.eval_on_selector(".story p", "el => getComputedStyle(el).fontWeight")
