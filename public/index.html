@@ -47,9 +47,6 @@ p { margin: 0; }
 .toc { padding: 20px max(5vw, 20px); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
 .toc a { display: inline-block; padding: 3px 0; text-decoration: none; color: var(--faint); }
 .toc a:hover { color: var(--ink); }
-body:has(#bookgrow:target) .toc a[href="#bookgrow"], body:has(#pyeobom:target) .toc a[href="#pyeobom"],
-body:has(#princessmaker:target) .toc a[href="#princessmaker"], body:has(#internship:target) .toc a[href="#internship"],
-body:has(#secrets:target) .toc a[href="#secrets"], body:has(#education:target) .toc a[href="#education"] { color: var(--ink); font-weight: 600; }
 .toc .me { color: var(--ink); }
 
 /* 띠와 내부 폭 */
@@ -131,10 +128,6 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 15px; color: var(--faint)
   #intro { padding-top: 72px; }
   .name { font-size: 32px; }
   .title { font-size: 28px; }
-}
-@media (min-width: 768px) {
-  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .step + .step { border-top: none; border-left: 1px solid #d6d3cd; }
 }
 @media (min-width: 900px) {
   .intro { font-size: 20px; }

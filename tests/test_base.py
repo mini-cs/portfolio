@@ -77,3 +77,8 @@ def test_old_template_pieces_are_gone():
     for gone in ['class="chip"', 'class="metric', 'class="card', 'class="dim"', 'class="status"', 'class="points',
                  "--band", "--mute", "--gray", "--ink-2", ".chip", ".metric", ".card", ".status"]:
         assert gone not in h, gone
+
+
+def test_toc_has_no_sticky_target_highlight():
+    # :target 강조는 누른 뒤 다른 구역으로 스크롤해도 남아 지금 구역을 틀리게 보여 준다(최종 리뷰 2026-12-11)
+    assert ":target)" not in html()
