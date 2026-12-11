@@ -82,5 +82,8 @@ def test_section_titles_carry_their_tile_color(page):
     for sec, color in SECTION_COLORS.items():
         bar = page.eval_on_selector(f"#{sec} .title", "el => { const s = getComputedStyle(el, '::before'); return [s.content, s.backgroundColor, s.height]; }")
         assert bar[0] != "none" and bar[1] == color and bar[2] == "6px", (sec, bar)
-    radius = page.eval_on_selector("#bookgrow-deploy .flow li", "el => getComputedStyle(el).borderTopLeftRadius")
-    assert radius == "6px"
+    # 모서리는 역할에 따라 나눈다: 큰 판(타일, 프로그램 판)은 각지게, 그림과 상자는 4px, 누르는 버튼만 6px(2026-12-11 AI 티 점검)
+    radius = lambda sel: page.eval_on_selector(sel, "el => getComputedStyle(el).borderTopLeftRadius")
+    assert radius(".tile") == "0px" and radius(".prog") == "0px"
+    assert radius("#bookgrow-deploy .flow li") == "4px" and radius(".shot img") == "4px" and radius(".tile .pic img") == "4px"
+    assert radius(".acts .pdf") == "6px"

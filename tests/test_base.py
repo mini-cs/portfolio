@@ -58,11 +58,11 @@ INTRO = ("효성전기 IT팀 현장실습에서 사내 조회 프로그램을 �
 
 def test_intro_is_name_role_two_sentences_and_actions():
     h = section_html("intro")
-    assert '<h1 class="name">임종찬</h1>' in h and '<p class="role">사내 시스템부터 AI 서비스까지 만들어 본 개발자</p>' in h
+    assert '<h1 class="name">임종찬</h1>' in h and '<p class="role">사내 시스템, 웹 서비스, AI 서비스를 만들어 본 개발자</p>' in h
     for gone in ['class="card', 'class="dim"', 'class="headline"', 'class="points"', 'class="links"']:
         assert gone not in h, gone
     t = section_text("intro")
-    assert t.startswith("임종찬 사내 시스템부터 AI 서비스까지 만들어 본 개발자 " + INTRO), t[:120]
+    assert t.startswith("임종찬 사내 시스템, 웹 서비스, AI 서비스를 만들어 본 개발자 " + INTRO), t[:120]
     assert "Java 백엔드" not in html()  # 지원 방향(ERP, 백엔드, AI)을 아직 정하지 않아 직무를 하나로 못박지 않는다(사용자 2026-12-11)
     assert not banned_in(t)
     acts = re.search(r'<div class="acts">(.*?)</div>', h, re.S).group(1)

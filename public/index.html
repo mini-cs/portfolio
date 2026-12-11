@@ -91,10 +91,10 @@ main > section + section { border-top: 1px solid var(--line); }
 .why li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.7; color: var(--body); }
 .why b { display: block; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
 figure { margin: 24px 0 0; }
-figure img { display: block; max-width: 100%; height: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+figure img { display: block; max-width: 100%; height: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 12px; }
 figcaption { margin-top: 8px; font-size: 15px; color: var(--faint); }
 .shot { margin: 48px 0 0; }
-.shot img { width: 680px; padding: 0; border-radius: 6px; }
+.shot img { width: 680px; padding: 0; border-radius: 4px; }
 .shot img.phone { width: 320px; }
 .shot figcaption { margin-top: 12px; max-width: 40em; }
 
@@ -149,9 +149,9 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 15px; color: var(--faint)
 
 /* 프로젝트 타일: 위 칸에 실제 화면, 아래 칸에 이름과 한 줄. 색은 프로젝트를 구분한다 */
 .tiles { max-width: 1000px; margin: 0 auto; padding: 0 max(5vw, 20px) 72px; box-sizing: content-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.tile { display: flex; flex-direction: column; min-height: 330px; border-radius: 6px; overflow: hidden; color: var(--paper); text-decoration: none; }
+.tile { display: flex; flex-direction: column; min-height: 330px; border-radius: 0; overflow: hidden; color: var(--paper); text-decoration: none; }
 .tile .pic { position: relative; display: block; height: 210px; overflow: hidden; }
-.tile .pic img { position: absolute; display: block; height: auto; border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, .28); }
+.tile .pic img { position: absolute; display: block; height: auto; border-radius: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, .28); }
 .tile .txt { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding: 14px 26px 24px; }
 .tile .txt b { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
 .tile .txt span { font-size: 15.5px; line-height: 1.55; }
@@ -165,7 +165,7 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 15px; color: var(--faint)
 .t-hyosung { background: #e9ecf1; color: var(--ink); }
 .t-hyosung .pic { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 26px; }
 .mini { display: flex; align-items: center; gap: 28px; }
-.mini span { position: relative; padding: 12px 16px; border: 1px solid #b9c0cc; border-radius: 6px; background: var(--paper); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.mini span { position: relative; padding: 12px 16px; border: 1px solid #b9c0cc; border-radius: 4px; background: var(--paper); font-weight: 700; color: var(--ink); white-space: nowrap; }
 .mini span + span::before { content: ""; position: absolute; left: -24px; top: 50%; width: 18px; height: 1px; background: #6b7383; }
 .mini span + span::after { content: ""; position: absolute; left: -9px; top: calc(50% - 4px); border-left: 6px solid #6b7383; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
 .mini .on { background: #2f3a4c; border-color: #2f3a4c; color: var(--paper); }
@@ -184,7 +184,7 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 15px; color: var(--faint)
 
 /* 효성전기 구역: 두 프로그램을 옅은 판 두 개에 나란히 */
 .story > .progs { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.prog { background: #f4f6fa; border-radius: 6px; padding: 24px 26px 18px; }
+.prog { background: #f4f6fa; border-radius: 0; padding: 24px 26px 18px; }
 .prog h3 { margin-top: 0; }
 .prog p { font-size: 16px; }
 .prog .list { margin-top: 12px; border-top: 1px solid #dde2ea; }
@@ -196,7 +196,7 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 15px; color: var(--faint)
 figure.diagram { margin: 24px 0 0; max-width: 680px; }
 figure.diagram:has(.flow.row) { max-width: 880px; }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
-.flow li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); font-size: 15px; }
+.flow li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--paper); font-size: 15px; }
 .flow li + li::before { content: ""; position: absolute; left: 24px; top: -21px; width: 1px; height: 20px; background: var(--faint); }
 .flow li + li::after { content: ""; position: absolute; left: 21px; top: -7px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--faint); }
 .flow b { font-weight: 600; color: var(--ink); }
@@ -243,7 +243,7 @@ footer p { margin: 0; }
   <section id="intro" class="band">
     <div class="wrap">
       <h1 class="name">임종찬</h1>
-      <p class="role">사내 시스템부터 AI 서비스까지 만들어 본 개발자</p>
+      <p class="role">사내 시스템, 웹 서비스, AI 서비스를 만들어 본 개발자</p>
       <div class="intro-row">
         <p class="intro">효성전기 IT팀 현장실습에서 사내 조회 프로그램을 운영 서버에 반영했고, BookGrow에서는 5명 팀의 팀장으로 DB 설계와 자동 배포를 맡았습니다. 지금은 가전 설명서 Q&amp;A 서비스 펴봄을 직접 운영하고 있습니다.</p>
         <div class="acts"><a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a><a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer" aria-label="임종찬 GitHub 프로필">GitHub</a><a href="mailto:blackmindy@naver.com">메일</a></div>

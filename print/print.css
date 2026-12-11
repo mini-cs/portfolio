@@ -42,7 +42,7 @@ main > section ~ section { break-before: page; }
 /* 화면 캡처와 그림 */
 figure { margin: 14px 0 0; break-inside: avoid; }
 figure > a { display: block; width: fit-content; max-width: 100%; }
-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
 figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--faint); }
 .shot img { width: 460px; }
 .shot:has(img.phone) { display: grid; grid-template-columns: 180px minmax(0, 1fr); column-gap: 18px; align-items: end; }
@@ -54,7 +54,7 @@ figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--fa
 /* 흐름 그림: 종이에서는 세로로 쌓는다 */
 figure.diagram { max-width: none; }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.flow li { display: grid; grid-template-columns: 9em minmax(0, 1fr); column-gap: 10px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 12.5px; break-inside: avoid; }
+.flow li { display: grid; grid-template-columns: 9em minmax(0, 1fr); column-gap: 10px; padding: 6px 10px; border-radius: 4px; border: 1px solid var(--line); font-size: 12.5px; break-inside: avoid; }
 .flow b { font-weight: 600; }
 .flow span { color: var(--body); }
 .flow li.pen { border: 2px solid var(--pen); }
