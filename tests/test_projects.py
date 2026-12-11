@@ -6,7 +6,7 @@ from PIL import Image
 
 from page import PAGE, banned_in, facts, flow_steps, section_html, section_text, story_headings
 
-MIGRATED = ["bookgrow"]
+MIGRATED = ["bookgrow", "pyeobom"]
 
 
 @pytest.mark.parametrize("sec", MIGRATED)
@@ -100,3 +100,82 @@ def test_bookgrow_team_lead():
     t = section_text(BG)
     for s in ["WBS", "마이페이지 컨트롤러", "서비스 계층", "병합 커밋을 빼면", "548개 중 168개"]:
         assert s in t, s
+
+
+PY = "pyeobom"
+DECISION = "https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/"
+DECISION_FILES = {
+    "004": "004-%EA%B8%B0%EC%88%A0-%EA%B5%AC%EC%A1%B0.md",
+    "005": "005-%EA%B2%80%EC%83%89-%EB%8D%B0%EC%9D%B4%ED%84%B0.md",
+    "016": "016-%EC%B6%94%EC%B6%9C-%EB%8F%84%EA%B5%AC-%EC%84%A0%ED%83%9D.md",
+    "018": "018-%EB%B0%B0%ED%8F%AC-%EC%A7%80%EC%97%AD.md",
+    "043": "043-2%EC%B0%A8-%EA%B5%AC%EC%A1%B0%EC%99%80-DB-%EC%97%B0%EA%B2%B0-%EA%B7%9C%EC%B9%99.md",
+}
+
+
+def test_pyeobom_head():
+    f = facts(PY)
+    assert f["기간"] == "2026.10.27~2026.12.01, 2차 개발까지 마치고 운영 중"
+    assert f["역할"] == "개인 프로젝트, 기획과 개발, 평가"
+    assert f["기술"] == "Python, FastAPI, OpenAI API, Neon Postgres, pgvector, Supabase, Vercel"
+    t = section_text(PY)
+    assert "가전 공식 설명서에서 근거를 찾아 답하고, 근거가 된 쪽수와 원문을 함께 보여 주는 서비스입니다." in t
+
+
+def test_pyeobom_story_order():
+    assert story_headings(PY) == [
+        "질문 하나가 답이 되기까지",
+        "기술마다 고른 이유와 포기한 점을 결정기록에 남겼습니다",
+        "응답 시간을 약 7.8초에서 2.7초로 줄였습니다",
+        "2차에서는 사용자가 원하는 모델을 요청하는 기능을 더했습니다",
+        "사람이 판정한 25문항 중 22문항을 맞혔습니다",
+        "설계와 판정은 제가 맡고 구현은 AI 코딩 도구와 함께 했습니다",
+    ]
+
+
+def test_pyeobom_flow_diagram():
+    assert flow_steps("pyeobom-flow") == [(False, "입력 검사"), (False, "질문 바꾸기"), (False, "임베딩"),
+                                          (False, "검색"), (False, "답변"), (True, "근거 검증")]
+    fig = re.search(r'<figure class="diagram" id="pyeobom-flow">(.*?)</figure>', section_html(PY), re.S).group(1)
+    assert '<ol class="flow">' in fig
+    assert re.findall(r'<em class="pen-note">(.*?)</em>', fig) == ["지어낸 답을 막는 단계"]
+    cap = re.search(r"<figcaption>(.*?)</figcaption>", fig, re.S).group(1)
+    assert "파란 테두리" in cap and "LangChain 없이" in cap
+
+
+def test_pyeobom_why_each_technology():
+    h = section_html(PY)
+    for num in ["004", "005", "043"]:
+        assert f'href="{DECISION}{DECISION_FILES[num]}"' in h, num
+    t = section_text(PY)
+    for s in ["FastAPI와 Vercel", "RAG에 필요한 설명서 전처리와 평가를 Python으로 하기 때문에", "API 키는 서버 환경 변수에만",
+              "Neon Postgres와 pgvector", "고른 모델의 설명서에서만", "영구 저장", "약 0.8초", "Supabase Auth", "RLS", "DB가 둘"]:
+        assert s in t, s
+
+
+def test_pyeobom_response_time():
+    t = section_text(PY)
+    for s in ["단계별 시간을 먼저 쟀습니다", "DB 연결에만 약 4초", "싱가포르 지역", "약 45ms", "약 7.8초에서 2.7초"]:
+        assert s in t, s
+    assert f'href="{DECISION}{DECISION_FILES["018"]}"' in section_html(PY)
+
+
+def test_pyeobom_phase2():
+    t = section_text(PY)
+    for s in ["메일 코드와 구글 계정", "RLS로 행 단위 보안", "유니크 제약", "DB 트리거", "Resend", "요청 #44", "FX21", "4개",
+              "403 권한 오류", "연결 테스트로 먼저 재현", "읽기 하나만"]:
+        assert s in t, s
+
+
+def test_pyeobom_evaluation():
+    t = section_text(PY)
+    for s in ["30문항 평가에서 답이 있는 25문항 중 22문항", "함정 5문항", "2026년 11월", "소수점", "pypdfium2", "4개"]:
+        assert s in t, s
+    assert "24곳" not in t
+    assert f'href="{DECISION}{DECISION_FILES["016"]}"' in section_html(PY)
+
+
+def test_pyeobom_ai_role():
+    t = section_text(PY)
+    assert "설계 결정과 운영 DB 변경 SQL 실행, 결과 판정은 제가 맡았고" in t
+    assert "Claude Code" in t and "작업 가이드라인" in t and "AI 실수 기록" in t

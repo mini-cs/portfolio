@@ -104,7 +104,9 @@ main > section + section { border-top: 1px solid var(--line); }
 .story h3:first-child { margin-top: 0; }
 .story h3 .k { color: var(--mute); font-weight: 400; margin-right: 6px; }
 .story p { margin-top: 10px; font-size: 17px; line-height: 1.75; color: var(--body); }
-.story .why-list { margin-top: 16px; }
+.why { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.why li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.7; color: var(--body); }
+.why b { display: block; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
 figure { margin: 24px 0 0; }
 figure img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 figcaption { margin-top: 8px; font-size: 13px; color: var(--mute); }
@@ -176,7 +178,8 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
 }
 
 /* 흐름 그림: 단계 상자를 선으로 잇는다. 강조 단계는 파란 펜 테두리와 글로 된 표시를 함께 둔다 */
-figure.diagram { margin: 24px 0 0; max-width: 880px; }
+figure.diagram { margin: 24px 0 0; max-width: 680px; }
+figure.diagram:has(.flow.row) { max-width: 880px; }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
 .flow li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); background: var(--paper); font-size: 15px; }
 .flow li + li::before { content: ""; position: absolute; left: 24px; top: -21px; width: 1px; height: 20px; background: var(--faint); }
@@ -295,54 +298,46 @@ footer p { margin: 0; }
 
   <section id="pyeobom" class="band">
     <div class="wrap">
-      <span class="chip">개인 프로젝트 · 2026.10~</span>
-      <div class="project-head">
-        <div>
-          <h2 class="title"><span class="dim">펴봄.</span> <span>가전 설명서 Q&amp;A 서비스</span></h2>
-          <p class="lede">가전 공식 설명서에서 근거를 찾아 답하고, 근거가 된 쪽수와 원문을 함께 보여 줍니다. 설명서에 없는 내용은 추측하지 않고 모른다고 답합니다.</p>
-        </div>
-        <dl class="meta">
-          <dt>기간</dt><dd>2026.10~ (진행 중)</dd>
-          <dt>역할</dt><dd>개인 프로젝트 (기획, 개발, 평가)</dd>
-          <dt>기술</dt><dd>Python(FastAPI), OpenAI API, Neon Postgres + pgvector, Supabase, Vercel</dd>
-          <dt>링크</dt><dd><a class="ext" href="https://pyeobom.help" target="_blank" rel="noopener noreferrer">pyeobom.help</a><br><a class="ext" href="https://github.com/mini-cs/pyeobom" target="_blank" rel="noopener noreferrer" aria-label="펴봄 GitHub 저장소">GitHub</a><br><a class="ext" href="https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c" target="_blank" rel="noopener noreferrer" aria-label="펴봄 Notion 페이지">Notion</a><br><a class="ext" href="https://docs.google.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view" target="_blank" rel="noopener noreferrer" aria-label="펴봄 시연 영상">시연 영상</a></dd>
-        </dl>
-      </div>
-      <div class="metrics">
-        <div class="metric"><p class="metric-value">22<small>/ 25</small></p><p class="metric-label">사람 판정 정답 (답이 있는 문항, 2026.11 측정, 함정 5문항은 지어낸 답 0)</p></div>
-        <div class="metric"><p class="metric-value">24<small>곳</small></p><p class="metric-label">정답을 원문과 대조하다 찾은, 추출 도구가 지운 kg 값의 소수점</p></div>
-      </div>
+      <h2 class="title">펴봄</h2>
+      <p class="desc">가전 공식 설명서에서 근거를 찾아 답하고, 근거가 된 쪽수와 원문을 함께 보여 주는 서비스입니다. 설명서에 없는 내용은 추측하지 않고 모른다고 답합니다.</p>
+      <dl class="facts">
+        <div><dt>기간</dt><dd>2026.10.27~2026.12.01, 2차 개발까지 마치고 운영 중</dd></div>
+        <div><dt>역할</dt><dd>개인 프로젝트, 기획과 개발, 평가</dd></div>
+        <div><dt>기술</dt><dd>Python, FastAPI, OpenAI API, Neon Postgres, pgvector, Supabase, Vercel</dd></div>
+        <div><dt>링크</dt><dd><a class="ext" href="https://pyeobom.help" target="_blank" rel="noopener noreferrer">pyeobom.help</a> <a class="ext" href="https://github.com/mini-cs/pyeobom" target="_blank" rel="noopener noreferrer" aria-label="펴봄 GitHub 저장소">GitHub</a> <a class="ext" href="https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c" target="_blank" rel="noopener noreferrer" aria-label="펴봄 Notion 페이지">Notion</a> <a class="ext" href="https://docs.google.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view" target="_blank" rel="noopener noreferrer" aria-label="펴봄 시연 영상">시연 영상</a></dd></div>
+      </dl>
       <figure class="shot">
         <a href="img/pyeobom-answer.jpg" target="_blank" rel="noopener noreferrer"><img class="phone" src="img/pyeobom-answer.jpg" alt="펴봄 모바일 답변 화면: 이불 코스 질문에 대한 답과 사용설명서 38쪽 근거 원문" width="375" height="652"></a>
-        <figcaption>실제 답변 화면 (2026.12.04, 모바일). '이불 코스는 어떻게 해요?'에 최대 용량 4.0 kg을 소수점까지 답하고, 근거로 사용설명서 38쪽 원문을 펼쳐 보여 줍니다.</figcaption>
+        <figcaption>2026.12.04에 찍은 실제 모바일 답변 화면입니다. 이불 코스를 묻자 최대 용량 4.0 kg을 소수점까지 답하고, 근거로 사용설명서 38쪽 원문을 펼쳐 보여 줍니다.</figcaption>
       </figure>
       <div class="story">
-        <h3><span class="k">구조</span> 질문 하나가 답이 되기까지</h3>
-        <ol class="flow">
-          <li><b>입력 검사</b><span>빈 질문·길이·모델을 확인하고 전화·이메일·주소를 가립니다</span></li>
-          <li><b>질문 바꾸기</b><span>앞 대화가 있을 때만, 앞 대화를 참고해 혼자 읽어도 되는 한 문장으로 바꿉니다</span></li>
-          <li><b>임베딩</b><span>OpenAI text-embedding-3-small</span></li>
-          <li><b>검색</b><span>Neon Postgres + pgvector에서 고른 모델의 설명서 조각만 찾습니다</span></li>
-          <li><b>답변</b><span>OpenAI가 근거 조각과 인용을 함께 냅니다</span></li>
-          <li class="key"><b>근거 검증</b><span>인용이 찾은 조각에 그대로 있는지 검사합니다. 어긋나면 한 번 더 묻고, 또 어긋나면 "찾지 못함"으로 답합니다</span></li>
-        </ol>
-        <p class="flow-out">→ 화면에는 답과 쪽 번호, 원문 인용이 함께 나갑니다. 설명서 PDF와 공식 가이드는 미리 조각으로 나눠 임베딩해 DB에 넣어 둡니다(로컬, LangChain 없이 직접 구성).</p>
-        <h3><span class="k">기술 선택</span> 기술마다 고른 이유와 포기한 점을 결정기록에 남겼습니다</h3>
-        <ul class="points why-list">
-          <li><b>FastAPI + Vercel</b> 설명서 전처리와 평가를 이미 파이썬으로 하고 있어서 서버도 같은 언어로 맞췄습니다. 화면과 서버를 나눠 API 키는 서버 환경 변수에만 둡니다. 대신 화면 프레임워크의 편의 기능은 쓰지 않습니다(<a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/004-%EA%B8%B0%EC%88%A0-%EA%B5%AC%EC%A1%B0.md" target="_blank" rel="noopener noreferrer">결정기록 004</a>).</li>
-          <li><b>Neon Postgres + pgvector</b> 설명서 조각, 임베딩, 모델 정보를 한 DB에 두면 "고른 모델의 설명서에서만" 찾는 조건을 SQL 한 줄로 걸 수 있습니다. 로컬 벡터 DB는 Vercel 함수에서 영구 저장이 되지 않아 뺐습니다. 무료 플랜은 쓰지 않으면 잠들어서, 첫 요청 때 깨어나는 데 약 0.8초가 걸리는 점은 감수했습니다(<a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/005-%EA%B2%80%EC%83%89-%EB%8D%B0%EC%9D%B4%ED%84%B0.md" target="_blank" rel="noopener noreferrer">결정기록 005</a>).</li>
-          <li><b>Supabase Auth</b> 인증 코드 만료나 시도 횟수 제한 같은 보안 코드를 직접 짜지 않고, 캠프에서 배운 Supabase와 RLS를 그대로 쓰려고 골랐습니다. 대신 DB가 둘(설명서는 Neon, 계정과 요청은 Supabase)이 됐습니다(<a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/043-2%EC%B0%A8-%EA%B5%AC%EC%A1%B0%EC%99%80-DB-%EC%97%B0%EA%B2%B0-%EA%B7%9C%EC%B9%99.md" target="_blank" rel="noopener noreferrer">결정기록 043</a>).</li>
+        <h3>질문 하나가 답이 되기까지</h3>
+        <figure class="diagram" id="pyeobom-flow">
+          <ol class="flow">
+            <li><b>입력 검사</b><span>빈 질문과 길이, 모델을 확인하고 전화번호와 이메일, 주소를 가립니다</span></li>
+            <li><b>질문 바꾸기</b><span>앞 대화가 있을 때만 앞 대화를 참고해 그 문장만 읽어도 뜻이 통하게 바꿉니다</span></li>
+            <li><b>임베딩</b><span>OpenAI text-embedding-3-small로 질문을 벡터로 바꿉니다</span></li>
+            <li><b>검색</b><span>Neon Postgres와 pgvector에서 고른 모델의 설명서 조각만 찾습니다</span></li>
+            <li><b>답변</b><span>OpenAI가 근거 조각과 인용을 함께 냅니다</span></li>
+            <li class="pen"><b>근거 검증</b><span>인용이 찾은 조각에 그대로 있는지 검사합니다. 어긋나면 한 번 더 묻고 또 어긋나면 찾지 못했다고 답합니다</span><em class="pen-note">지어낸 답을 막는 단계</em></li>
+          </ol>
+          <figcaption>질문 하나가 답이 되기까지의 흐름입니다. 파란 테두리는 지어낸 답을 막으려고 넣은 단계입니다. 설명서 PDF와 공식 가이드는 미리 조각으로 나눠 임베딩해 DB에 넣어 두었고, LangChain 없이 직접 구성했습니다.</figcaption>
+        </figure>
+        <h3>기술마다 고른 이유와 포기한 점을 결정기록에 남겼습니다</h3>
+        <ul class="why">
+          <li><b>FastAPI와 Vercel</b> RAG에 필요한 설명서 전처리와 평가를 Python으로 하기 때문에 서버도 같은 언어인 FastAPI로 만들었습니다. 화면과 서버를 나눠 API 키는 서버 환경 변수에만 둡니다. 대신 화면 프레임워크의 편의 기능은 쓰지 않습니다. 근거는 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/004-%EA%B8%B0%EC%88%A0-%EA%B5%AC%EC%A1%B0.md" target="_blank" rel="noopener noreferrer">결정기록 004</a>에 있습니다.</li>
+          <li><b>Neon Postgres와 pgvector</b> 설명서 조각, 임베딩, 모델 정보를 한 DB에 두면 고른 모델의 설명서에서만 찾는 조건을 SQL 한 줄로 걸 수 있습니다. 로컬 벡터 DB는 Vercel 함수에서 영구 저장이 되지 않아 뺐습니다. 무료 플랜은 쓰지 않으면 잠들어서 첫 요청 때 깨어나는 데 약 0.8초가 걸리는 점은 감수했습니다. 근거는 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/005-%EA%B2%80%EC%83%89-%EB%8D%B0%EC%9D%B4%ED%84%B0.md" target="_blank" rel="noopener noreferrer">결정기록 005</a>에 있습니다.</li>
+          <li><b>Supabase Auth</b> 인증 코드 만료나 시도 횟수 제한 같은 보안 코드를 직접 짜지 않고 캠프에서 배운 Supabase와 RLS를 그대로 쓰려고 골랐습니다. 대신 설명서는 Neon에, 계정과 요청은 Supabase에 두어 DB가 둘이 됐습니다. 근거는 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/043-2%EC%B0%A8-%EA%B5%AC%EC%A1%B0%EC%99%80-DB-%EC%97%B0%EA%B2%B0-%EA%B7%9C%EC%B9%99.md" target="_blank" rel="noopener noreferrer">결정기록 043</a>에 있습니다.</li>
         </ul>
-        <h3><span class="k">문제</span> 설명서 PDF를 글자로 바꾸는 단계에서 소수점이 사라졌습니다</h3>
-        <p>테스트 질문의 정답을 원문과 대조하다가, 처음 쓴 도구(pdfplumber)가 "4.0 kg"을 "4 0 kg"으로 바꾼 것을 찾았습니다. 다시 세어 보니 삼성 설명서의 kg 값 24곳에서 소수점이 지워져 있었습니다.</p>
-        <h3><span class="k">결정</span> 소수점 유지를 기준에 넣고 추출 도구 4개를 다시 비교했습니다</h3>
-        <p>처음 비교(pdfplumber, MarkItDown)에서는 MarkItDown도 안에서 pdfplumber를 써서 차이가 드러나지 않았습니다. pdfplumber, pypdf, pdftotext, pypdfium2를 다시 비교하니 pdftotext와 pypdfium2가 점을 지켰습니다. 그중 pypdfium2를 골라 제 컴퓨터에서 pdfplumber와 같은 기준으로 다시 쟀고(삼성 설명서 추출 6.9초 → 0.2초), 과정을 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/016-%EC%B6%94%EC%B6%9C-%EB%8F%84%EA%B5%AC-%EC%84%A0%ED%83%9D.md" target="_blank" rel="noopener noreferrer">결정기록 016</a>에 남겼습니다.</p>
-        <h3><span class="k">결과</span> 30문항 평가에서 답이 있는 25문항 중 22문항을 맞혔습니다</h3>
-        <p>사람이 직접 판정한 결과입니다. 답이 없어야 하는 함정 5문항에서는 지어낸 답이 한 번도 나오지 않았습니다.</p>
-        <h3><span class="k">2차</span> 없는 모델은 요청받고, 추가되면 메일로 알렸습니다</h3>
-        <p>지원하지 않는 모델은 로그인(메일 코드·구글)한 뒤 요청할 수 있게 했습니다. 요청은 Supabase 표에 저장되고 RLS로 본인 요청만 읽히며, 요청이 들어오거나 상태가 바뀌면 데이터베이스 웹훅이 메일(Resend)을 보냅니다. 요청 #44로 LG 드럼세탁기 FX21을 더해 운영 모델이 4개가 됐습니다.</p>
-        <h3><span class="k">AI와 일한 방식</span> 구현은 AI가, 문제 정의와 판단·검증은 제가 맡았습니다</h3>
-        <p>구현과 테스트는 Claude Code가 맡았고, 저는 문제를 정의하고 무엇을 채택할지 판단하고 결과를 검증했습니다. 소수점 버그도 정답을 원문과 대조하다 제가 찾았고, 정답률은 제가 직접 판정했습니다. Claude와 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EC%9E%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.md" target="_blank" rel="noopener noreferrer">작업 가이드라인</a>을 정해 두고 개발했습니다. AI가 틀린 곳은 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/AI-%EC%8B%A4%EC%88%98-%EA%B8%B0%EB%A1%9D.md" target="_blank" rel="noopener noreferrer">AI 실수 기록</a>에 날짜와 함께 남겼습니다.</p>
+        <h3>응답 시간을 약 7.8초에서 2.7초로 줄였습니다</h3>
+        <p>배포한 뒤 응답이 느렸을 때는 무엇을 바꿀지 정하기 전에 단계별 시간을 먼저 쟀습니다. 서버 함수와 DB가 서로 다른 지역에 있어 DB 연결에만 약 4초가 걸리고 있었습니다. 함수를 DB와 같은 싱가포르 지역으로 옮겨 DB 연결을 약 45ms로 줄였고, 평균 응답 시간은 약 7.8초에서 2.7초가 됐습니다. 근거는 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/018-%EB%B0%B0%ED%8F%AC-%EC%A7%80%EC%97%AD.md" target="_blank" rel="noopener noreferrer">결정기록 018</a>에 있습니다.</p>
+        <h3>2차에서는 사용자가 원하는 모델을 요청하는 기능을 더했습니다</h3>
+        <p>로그인은 메일 코드와 구글 계정으로 합니다. 요청 테이블에는 RLS로 행 단위 보안을 걸어 로그인한 사용자가 자기 요청만 읽게 했고 같은 모델을 두 번 요청하지 못하도록 유니크 제약을 걸었습니다. 최근 24시간 요청 개수 제한은 요청이 동시에 들어와도 넘지 않도록 DB 트리거로 막았습니다. 요청이 들어오거나 상태가 바뀌면 데이터베이스 웹훅이 Resend로 메일을 보내고, 요청 #44로 LG 드럼세탁기 FX21을 더해 운영 모델이 4개가 됐습니다.</p>
+        <p>배포 뒤 정기 작업이 403 권한 오류로 실패했을 때는 같은 실패를 연결 테스트로 먼저 재현했습니다. 서버 계정에 테이블 읽기 권한이 없던 것이 원인이었고 권한은 꼭 필요한 읽기 하나만 주기로 정해 반영했습니다. 다음 정기 실행은 모두 성공했습니다.</p>
+        <h3>사람이 판정한 25문항 중 22문항을 맞혔습니다</h3>
+        <p>30문항 평가에서 답이 있는 25문항 중 22문항을 맞혔고 답이 없어야 하는 함정 5문항에서는 지어낸 답이 한 번도 나오지 않았습니다. 2026년 11월에 제가 직접 판정한 결과입니다. 정답을 원문과 대조하다가 PDF를 글자로 바꾸는 도구가 kg 값의 소수점을 지운 것을 찾았고, 추출 도구 4개를 다시 비교해 소수점을 지키는 pypdfium2로 바꿨습니다. 과정은 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/016-%EC%B6%94%EC%B6%9C-%EB%8F%84%EA%B5%AC-%EC%84%A0%ED%83%9D.md" target="_blank" rel="noopener noreferrer">결정기록 016</a>에 남겼습니다.</p>
+        <h3>설계와 판정은 제가 맡고 구현은 AI 코딩 도구와 함께 했습니다</h3>
+        <p>설계 결정과 운영 DB 변경 SQL 실행, 결과 판정은 제가 맡았고 구현과 테스트는 AI 코딩 도구인 Claude Code와 함께 했습니다. 기능마다 브랜치를 나눠 PR로 합쳤고 Claude와 정한 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EC%9E%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.md" target="_blank" rel="noopener noreferrer">작업 가이드라인</a>에 따라 개발했습니다. AI가 틀린 곳은 날짜와 함께 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/AI-%EC%8B%A4%EC%88%98-%EA%B8%B0%EB%A1%9D.md" target="_blank" rel="noopener noreferrer">AI 실수 기록</a>에 남겼습니다.</p>
       </div>
     </div>
   </section>

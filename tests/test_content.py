@@ -6,19 +6,6 @@ PUBLIC_REPOS = {"mini-cs/pyeobom", "2025-EST-BE-13/OMG", "mini-cs/EST_Miniprojec
 BOOKGROW_SITE_UP = False  # notes/facts.md: AWS 프리 티어 만료로 사이트 작동 안 함
 
 
-def test_pyeobom_facts():
-    t = section_text("pyeobom")
-    for s in ["30문항", "25문항 중 22문항", "24곳", "pyeobom.help", "Claude"]:
-        assert s in t
-    # 결정기록 016: 1차 pdfplumber·MarkItDown, 재비교 pdfplumber·pypdf·pdftotext·pypdfium2
-    for s in ["MarkItDown", "pypdf", "pdftotext", "pypdfium2", "4개"]:
-        assert s in t
-    assert "3개" not in t and "세 가지" not in t
-    assert "pdftotext와 pypdfium2" in t      # 둘 다 소수점을 지켰다(결정기록 016 부록)
-    assert "2026.11 측정" in t and "kg" in t
-    assert "Claude Code" in t and "검증" in t  # 누가 코드를 썼는지 밝힌다(펴봄 노션 역할 분담)
-
-
 def test_princessmaker_facts():
     t = section_text("princessmaker")
     # 커밋 수는 GitHub 기여 그래프처럼 병합 커밋을 뺀 값으로 쓴다(전체 178/115는 병합 포함)
@@ -33,7 +20,7 @@ def test_princessmaker_facts():
 
 
 def test_project_heads_have_two_metrics():
-    for sec in ["pyeobom", "princessmaker"]:
+    for sec in ["princessmaker"]:
         assert section_html(sec).count('class="metric"') == 2, sec
 
 
@@ -133,42 +120,3 @@ def test_pyeobom_links_its_v2_demo_video():
     assert links.index("pyeobom.help") < links.index("시연 영상")
 
 
-FLOW_STEPS = ["입력 검사", "질문 바꾸기", "임베딩", "검색", "답변", "근거 검증"]
-
-
-def test_pyeobom_shows_how_a_question_becomes_an_answer():
-    # 리뷰어의 첫 질문 "어떻게 돌아가요?"에 답하는 그림: README·코드에 있는 순서 그대로, 근거 검증만 강조
-    h = section_html("pyeobom")
-    flow = re.search(r'<ol class="flow">(.*?)</ol>', h, re.S)
-    assert flow, "구조 그림 없음"
-    steps = re.findall(r"<li(?: class=\"(\w+)\")?><b>(.*?)</b>", flow.group(1))
-    assert [s for _, s in steps] == FLOW_STEPS
-    assert [s for cls, s in steps if cls == "key"] == ["근거 검증"]
-    assert h.index('<ol class="flow">') < h.index('<span class="k">문제</span>')
-    assert "LangChain 없이" in h
-
-
-def test_pyeobom_mentions_phase2_backend_features():
-    t = section_text("pyeobom")
-    for s in ["2차", "로그인", "RLS", "Resend", "FX21", "4개"]:
-        assert s in t, s
-
-
-DECISION_LINKS = {
-    "004": "004-%EA%B8%B0%EC%88%A0-%EA%B5%AC%EC%A1%B0.md",
-    "005": "005-%EA%B2%80%EC%83%89-%EB%8D%B0%EC%9D%B4%ED%84%B0.md",
-    "043": "043-2%EC%B0%A8-%EA%B5%AC%EC%A1%B0%EC%99%80-DB-%EC%97%B0%EA%B2%B0-%EA%B7%9C%EC%B9%99.md",
-}
-
-
-def test_pyeobom_explains_why_each_technology():
-    # 멘토 공통 수정 사항(2026-12-09): 기술을 나열만 하지 말고 고른 이유를 쓴다. 이유는 결정기록 004·005·043에 있는 것만
-    h = section_html("pyeobom")
-    assert h.index('<ol class="flow">') < h.index('<span class="k">기술 선택</span>') < h.index('<span class="k">문제</span>')
-    why = re.search(r'<span class="k">기술 선택</span>(.*?)<h3>', h, re.S).group(1)
-    for num, path in DECISION_LINKS.items():
-        assert f'href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/{path}"' in why, num
-    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", why))
-    for s in ["FastAPI + Vercel", "API 키는 서버 환경 변수에만", "Neon Postgres + pgvector", "고른 모델의 설명서에서만",
-              "영구 저장", "약 0.8초", "Supabase Auth", "RLS", "DB가 둘"]:
-        assert s in text, s
