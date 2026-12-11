@@ -10,7 +10,7 @@ TILES = [
     ("bookgrow", "t-bookgrow", "BookGrow", "Spring Boot 독서 관리 서비스, 5명 팀 팀장", "2026.02~2026.04", "img/bookgrow-search.jpg"),
     ("pyeobom", "t-pyeobom", "펴봄", "설명서 Q&amp;A 서비스, 개인 운영", "2026.10~2026.12", "img/pyeobom-answer.jpg"),
     ("princessmaker", "t-princess", "프린세스 메이커", "Java와 Oracle 콘솔 게임, 4명 팀 팀장", "2026.01", "img/princessmaker-console.png"),
-    ("internship", "t-hyosung", "효성전기 IT팀", "장기현장실습", "2023.09~2023.12", None),
+    ("internship", "t-hyosung", "효성전기 IT팀", "협력업체 조회 프로그램 개발, 운영 서버 반영", "2023.09~2023.12", None),
 ]
 COLORS = {"t-bookgrow": "#1e5a46", "t-pyeobom": "#2b4ea8", "t-princess": "#16181d", "t-hyosung": "#e9ecf1"}
 
@@ -37,7 +37,10 @@ def test_four_tiles_link_to_their_sections_in_order():
             assert abs(int(attrs["width"]) / int(attrs["height"]) - w / h) < 0.01
         else:
             assert "<img" not in body
-            assert "협력업체 조회 프로그램을 운영 서버에 반영" in body
+            mini = re.findall(r'<span(?: class="on")?>(.*?)</span>', re.search(r'<span class="mini">(.*?)</span></span>', body, re.S).group(1) + "</span>")
+            assert mini[:3] == ["로컬", "테스트 서버", "운영 서버"], mini
+            assert '<span class="on">운영 서버</span>' in body
+            assert '<span class="stack">전자정부프레임워크, MyBatis, Oracle</span>' in body
 
 
 def test_tile_colors():

@@ -72,7 +72,7 @@ def test_top_bar_links_do_not_overlap_on_phones(page, width):
         assert r1 <= l2, (r1, l2)
 
 
-SECTION_COLORS = {"bookgrow": "rgb(30, 90, 70)", "pyeobom": "rgb(43, 78, 168)", "princessmaker": "rgb(22, 24, 29)", "internship": "rgb(233, 236, 241)"}
+SECTION_COLORS = {"bookgrow": "rgb(30, 90, 70)", "pyeobom": "rgb(43, 78, 168)", "princessmaker": "rgb(22, 24, 29)", "internship": "rgb(47, 58, 76)"}
 
 
 def test_section_titles_carry_their_tile_color(page):

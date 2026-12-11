@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>임종찬 Java 백엔드 개발자 포트폴리오</title>
+<title>임종찬 개발자 포트폴리오</title>
 <link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
-<meta name="description" content="Java 백엔드 개발자 임종찬의 포트폴리오, BookGrow와 펴봄, 프린세스 메이커, 효성전기 IT팀 현장실습">
+<meta name="description" content="개발자 임종찬의 포트폴리오, BookGrow와 펴봄, 프린세스 메이커, 효성전기 IT팀 현장실습">
 <style>
 /*
   2026-12-11 다시 다듬음(notes/2026-12-11-redesign-design.md)
@@ -59,7 +59,7 @@ main > section + section { border-top: 1px solid var(--line); }
 #bookgrow .title::before { background: #1e5a46; }
 #pyeobom .title::before { background: #2b4ea8; }
 #princessmaker .title::before { background: #16181d; }
-#internship .title::before { background: #e9ecf1; }
+#internship .title::before { background: #2f3a4c; }
 
 /* 첫 화면: 이름, 직무, 두 문장 소개와 버튼 줄. 왼쪽 끝을 타일과 맞춘다 */
 #intro { padding-top: 56px; padding-bottom: 44px; }
@@ -163,14 +163,34 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 15px; color: var(--faint)
 .t-princess { background: #16181d; }
 .t-princess .pic img { width: 86%; left: 7%; top: 16px; box-shadow: none; }
 .t-hyosung { background: #e9ecf1; color: var(--ink); }
-.t-hyosung .pic { padding: 26px 26px 0; font-size: 26px; font-weight: 800; line-height: 1.38; color: #2b3445; }
+.t-hyosung .pic { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 26px; }
+.mini { display: flex; align-items: center; gap: 28px; }
+.mini span { position: relative; padding: 12px 16px; border: 1px solid #b9c0cc; border-radius: 6px; background: var(--paper); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.mini span + span::before { content: ""; position: absolute; left: -24px; top: 50%; width: 18px; height: 1px; background: #6b7383; }
+.mini span + span::after { content: ""; position: absolute; left: -9px; top: calc(50% - 4px); border-left: 6px solid #6b7383; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.mini .on { background: #2f3a4c; border-color: #2f3a4c; color: var(--paper); }
+.stack { font-size: 15px; color: var(--body); }
 .t-hyosung .txt span { color: var(--body); }
 @media (max-width: 599px) {
   .tiles { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 48px; }
   .tile { min-height: 0; }
   .tile .pic { height: 180px; }
-  .t-hyosung .pic { height: auto; padding-bottom: 8px; font-size: 22px; }
+  .t-hyosung .pic { height: auto; padding: 24px 22px 4px; }
+  .mini { gap: 20px; }
+  .mini span { padding: 10px; font-size: 14px; }
+  .mini span + span::before { left: -18px; width: 14px; }
+  .mini span + span::after { left: -8px; }
 }
+
+/* 효성전기 구역: 두 프로그램을 옅은 판 두 개에 나란히 */
+.story > .progs { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.prog { background: #f4f6fa; border-radius: 6px; padding: 24px 26px 18px; }
+.prog h3 { margin-top: 0; }
+.prog p { font-size: 16px; }
+.prog .list { margin-top: 12px; border-top: 1px solid #dde2ea; }
+.prog .list li { padding: 10px 0; border-bottom: 1px solid #dde2ea; font-size: 15px; }
+.prog .list li:last-child { border-bottom: none; }
+@media (max-width: 760px) { .story > .progs { grid-template-columns: minmax(0, 1fr); } }
 
 /* 흐름 그림: 단계 상자를 선으로 잇는다. 강조 단계는 파란 펜 테두리와 글로 된 표시를 함께 둔다 */
 figure.diagram { margin: 24px 0 0; max-width: 680px; }
@@ -184,6 +204,9 @@ figure.diagram:has(.flow.row) { max-width: 880px; }
 .flow li.pen { border: 2px solid var(--pen); }
 .flow .pen-note { font-style: normal; font-size: 15px; font-weight: 600; color: var(--ink); }
 @media (min-width: 900px) {
+  .flow.row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow.row3 li + li::before { left: -21px; top: 28px; width: 20px; height: 1px; }
+  .flow.row3 li + li::after { left: -7px; top: 25px; border-left: 6px solid var(--faint); border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-right: none; }
   .flow.row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .flow.row li + li::before { left: -21px; top: 28px; width: 20px; height: 1px; }
   .flow.row li + li::after { left: -7px; top: 25px; border-left: 6px solid var(--faint); border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-right: none; }
@@ -220,7 +243,7 @@ footer p { margin: 0; }
   <section id="intro" class="band">
     <div class="wrap">
       <h1 class="name">임종찬</h1>
-      <p class="role">Java 백엔드 개발자</p>
+      <p class="role">사내 시스템부터 AI 서비스까지 만들어 본 개발자</p>
       <div class="intro-row">
         <p class="intro">효성전기 IT팀 현장실습에서 사내 조회 프로그램을 운영 서버에 반영했고, BookGrow에서는 5명 팀의 팀장으로 DB 설계와 자동 배포를 맡았습니다. 지금은 가전 설명서 Q&amp;A 서비스 펴봄을 직접 운영하고 있습니다.</p>
         <div class="acts"><a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a><a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer" aria-label="임종찬 GitHub 프로필">GitHub</a><a href="mailto:blackmindy@naver.com">메일</a></div>
@@ -232,7 +255,7 @@ footer p { margin: 0; }
     <a class="tile t-bookgrow" href="#bookgrow"><span class="pic"><img src="img/bookgrow-search.jpg" alt="BookGrow 도서 검색 화면" width="858" height="660"></span><span class="txt"><b>BookGrow</b><span>Spring Boot 독서 관리 서비스, 5명 팀 팀장</span><span class="when">2026.02~2026.04</span></span></a>
     <a class="tile t-pyeobom" href="#pyeobom"><span class="pic"><img src="img/pyeobom-answer.jpg" alt="펴봄 모바일 답변 화면" width="375" height="652"></span><span class="txt"><b>펴봄</b><span>설명서 Q&amp;A 서비스, 개인 운영</span><span class="when">2026.10~2026.12</span></span></a>
     <a class="tile t-princess" href="#princessmaker"><span class="pic"><img src="img/princessmaker-console.png" alt="프린세스 메이커 콘솔 시작 화면" width="829" height="671"></span><span class="txt"><b>프린세스 메이커</b><span>Java와 Oracle 콘솔 게임, 4명 팀 팀장</span><span class="when">2026.01</span></span></a>
-    <a class="tile t-hyosung" href="#internship"><span class="pic">협력업체 조회 프로그램을 운영 서버에 반영</span><span class="txt"><b>효성전기 IT팀</b><span>장기현장실습</span><span class="when">2023.09~2023.12</span></span></a>
+    <a class="tile t-hyosung" href="#internship"><span class="pic"><span class="mini"><span>로컬</span><span>테스트 서버</span><span class="on">운영 서버</span></span><span class="stack">전자정부프레임워크, MyBatis, Oracle</span></span><span class="txt"><b>효성전기 IT팀</b><span>협력업체 조회 프로그램 개발, 운영 서버 반영</span><span class="when">2023.09~2023.12</span></span></a>
   </nav>
   <section id="bookgrow" class="band">
     <div class="wrap">
@@ -358,24 +381,38 @@ footer p { margin: 0; }
       <dl class="facts">
         <div><dt>기간</dt><dd>2023.09~2023.12</dd></div>
         <div><dt>역할</dt><dd>IT팀 실습생</dd></div>
+        <div><dt>기술</dt><dd>전자정부프레임워크, MyBatis, Oracle, 다우오피스 Works 앱 제작 기능</dd></div>
       </dl>
+      <figure class="diagram" id="hyosung-release">
+        <ol class="flow row3">
+          <li><b>로컬</b><span>조회 화면과 SQL을 개발하고 확인</span></li>
+          <li><b>테스트 서버</b><span>테스트 서버에서 다시 확인</span></li>
+          <li><b>운영 서버</b><span>현업 부서가 쓰는 시스템에 반영</span></li>
+        </ol>
+        <figcaption>협력업체 조회 프로그램이 운영 서버까지 간 순서입니다.</figcaption>
+      </figure>
       <div class="story">
-        <h3>협력업체 조회 프로그램을 개발해 운영 서버에 반영했습니다</h3>
-        <p>현업 부서가 협력업체 정보를 찾아볼 때 쓰는 사내 조회 프로그램입니다. 전자정부프레임워크와 MyBatis, Oracle로 된 사내 시스템에 들어갔습니다.</p>
-        <ul class="list">
-          <li>로컬과 테스트 서버에서 확인한 뒤 운영 서버에 반영했습니다.</li>
+        <div class="progs">
+          <div class="prog">
+            <h3>협력업체 조회 프로그램을 개발해 운영 서버에 반영했습니다</h3>
+            <p>현업 부서가 협력업체 정보를 찾아볼 때 쓰는 사내 조회 프로그램입니다. 전자정부프레임워크와 MyBatis, Oracle로 된 사내 시스템에 들어갔습니다.</p>
+            <ul class="list">
           <li>사내 시스템에 맞추려고 기존 쿼리 구조를 파악해 조회 SQL을 MyBatis 매퍼에 직접 작성했습니다.</li>
           <li>현업 담당자 테스트로 화면을 다듬었고 반영 뒤에는 출력 화면 가독성을 스스로 한 번 더 개선했습니다.</li>
           <li>사내 e-Pro 시스템의 협력업체 정보 변경 건을 UPDATE 쿼리로 처리하고 반영 결과를 확인했습니다.</li>
           <li>수정한 프로그램에서 데이터가 나오지 않는 원인을 SQL 누락으로 찾아 보완했습니다.</li>
         </ul>
-        <h3>전산기기 관리 앱을 만들어 기기 400대 이상을 등록했습니다</h3>
-        <p>그룹웨어 다우오피스 Works의 앱 제작 기능으로 만든 사내 PC와 전자기기 관리 앱입니다. 기기 관리 담당인 제가 직접 쓸 앱이었습니다.</p>
-        <ul class="list">
+          </div>
+          <div class="prog">
+            <h3>전산기기 관리 앱을 만들어 기기 400대 이상을 등록했습니다</h3>
+            <p>그룹웨어 다우오피스 Works의 앱 제작 기능으로 만든 사내 PC와 전자기기 관리 앱입니다. 기기 관리 담당인 제가 직접 쓸 앱이었습니다.</p>
+            <ul class="list">
           <li>사내 PC와 전자기기 400대 이상의 데이터를 엑셀로 정리해 한 번에 등록했습니다.</li>
           <li>차트와 캘린더 뷰, 필터, 권한을 설정하고 보안을 위해 목록 화면에서 IP와 시리얼 번호를 뺐습니다.</li>
           <li>필요한 기능을 검색해도 정보가 없자 그룹웨어 고객센터에 직접 확인했고, 통계 프로그램 미니탭의 현황 앱과 데이터를 연동했습니다.</li>
         </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>

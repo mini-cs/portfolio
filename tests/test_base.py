@@ -36,8 +36,8 @@ def test_no_alternating_bands_or_link_arrows():
 
 def test_title_and_description():
     h = html()
-    assert "<title>임종찬 Java 백엔드 개발자 포트폴리오</title>" in h
-    assert ('<meta name="description" content="Java 백엔드 개발자 임종찬의 포트폴리오, '
+    assert "<title>임종찬 개발자 포트폴리오</title>" in h
+    assert ('<meta name="description" content="개발자 임종찬의 포트폴리오, '
             'BookGrow와 펴봄, 프린세스 메이커, 효성전기 IT팀 현장실습">') in h
     assert not banned_in(re.search(r"<title>(.*?)</title>", h).group(1))
 
@@ -58,11 +58,12 @@ INTRO = ("효성전기 IT팀 현장실습에서 사내 조회 프로그램을 �
 
 def test_intro_is_name_role_two_sentences_and_actions():
     h = section_html("intro")
-    assert '<h1 class="name">임종찬</h1>' in h and '<p class="role">Java 백엔드 개발자</p>' in h
+    assert '<h1 class="name">임종찬</h1>' in h and '<p class="role">사내 시스템부터 AI 서비스까지 만들어 본 개발자</p>' in h
     for gone in ['class="card', 'class="dim"', 'class="headline"', 'class="points"', 'class="links"']:
         assert gone not in h, gone
     t = section_text("intro")
-    assert t.startswith("임종찬 Java 백엔드 개발자 " + INTRO), t[:120]
+    assert t.startswith("임종찬 사내 시스템부터 AI 서비스까지 만들어 본 개발자 " + INTRO), t[:120]
+    assert "Java 백엔드" not in html()  # 지원 방향(ERP, 백엔드, AI)을 아직 정하지 않아 직무를 하나로 못박지 않는다(사용자 2026-12-11)
     assert not banned_in(t)
     acts = re.search(r'<div class="acts">(.*?)</div>', h, re.S).group(1)
     assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a>' in acts

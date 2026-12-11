@@ -203,13 +203,20 @@ def test_internship_matches_the_records():
     assert section_html("internship").count('<h2 class="title">효성전기 IT팀 장기현장실습</h2>') == 1
     f = facts("internship")
     assert f["기간"] == "2023.09~2023.12" and f["역할"] == "IT팀 실습생"
+    assert f["기술"] == "전자정부프레임워크, MyBatis, Oracle, 다우오피스 Works 앱 제작 기능"
+    assert flow_steps("hyosung-release") == [(False, "로컬"), (False, "테스트 서버"), (False, "운영 서버")]
+    fig = re.search(r'<figure class="diagram" id="hyosung-release">(.*?)</figure>', section_html("internship"), re.S).group(1)
+    for step in ["조회 화면과 SQL을 개발하고 확인", "테스트 서버에서 다시 확인", "현업 부서가 쓰는 시스템에 반영"]:
+        assert step in fig, step
+    assert "올려" not in fig  # 기록상 직접 올렸다고 쓰지 않는다
+    assert section_html("internship").count('<div class="prog">') == 2
     assert story_headings("internship") == [
         "협력업체 조회 프로그램을 개발해 운영 서버에 반영했습니다",
         "전산기기 관리 앱을 만들어 기기 400대 이상을 등록했습니다",
     ]
     t = section_text("internship")
     for s in ["현업 부서가 협력업체 정보를 찾아볼 때 쓰는 사내 조회 프로그램", "전자정부프레임워크와 MyBatis, Oracle",
-              "로컬과 테스트 서버에서 확인한 뒤 운영 서버에 반영", "조회 SQL을 MyBatis 매퍼에 직접 작성", "e-Pro", "UPDATE 쿼리",
+              "조회 SQL을 MyBatis 매퍼에 직접 작성", "e-Pro", "UPDATE 쿼리",
               "SQL 누락", "다우오피스 Works의 앱 제작 기능", "400대 이상", "IP와 시리얼 번호", "고객센터", "미니탭"]:
         assert s in t, s
     for s in ["HR", "등록·조회", "등록과 조회", "삭제", "계속 쓰였", "단독", "IT 지원", "오류 원인을 코드로", "직접 운영 서버에 올", "업무 전체가 멈"]:
