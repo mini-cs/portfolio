@@ -91,9 +91,14 @@ def test_bookgrow_deploy_diagram():
 
 def test_bookgrow_deploy_story():
     t = section_text(BG)
-    for s in ["하위 폴더", "폴더 구조를 출력", "315번", "2026.03.23", "GitHub Secrets"]:
+    for s in ["하위 폴더", "폴더 구조를 출력", "프로젝트가 끝날 때까지 이 자동 배포로 서버에 반영했습니다", "2026.03.23", "GitHub Secrets"]:
         assert s in t, s
     assert ".github/workflows/deploy.yml" in section_html(BG)
+
+
+def test_bookgrow_has_no_deploy_count():
+    # 배포 횟수는 일한 양으로 읽혀 서류에서 뺌(2026-12-11 본인 결정). 숫자는 면접 대비로만 씀
+    assert "315" not in section_text(BG)
 
 
 def test_bookgrow_team_lead():
