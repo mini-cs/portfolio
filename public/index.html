@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>임종찬 · 신입 개발자 포트폴리오</title>
+<title>임종찬 Java 백엔드 개발자 포트폴리오</title>
 <link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
-<meta name="description" content="신입 개발자 임종찬의 포트폴리오: 펴봄, BookGrow, 프린세스 메이커, 효성전기 IT팀 현장실습">
+<meta name="description" content="Java 백엔드 개발자 임종찬의 포트폴리오, BookGrow와 펴봄, 프린세스 메이커, 효성전기 IT팀 현장실습">
 <style>
 /*
-  틀: Will Beeching — 흰 바탕과 옅은 회색 띠가 번갈아, 왼쪽에 작은 목차, 두 톤(회색+검정) 제목, 굵기 400
-  프로젝트 머리: Zion 케이스 스터디 — 작은 테두리 칩, 큰 제목, 가는 선 사이의 큰 숫자 두 개
-  본문: Wayflyer — 문장으로 된 소제목
-  비밀 값: Francisc Toth — 가는 선으로 나눈 세 칸
+  2026-12-11 다시 다듬음(notes/2026-12-11-redesign-design.md)
+  흰 바탕 하나, 포인트 색은 파란 펜(--pen) 하나만 그림 강조 단계와 키보드 포커스에 쓴다
+  제목은 한 가지 굵기(700), 소제목 600, 본문 400. 칩, 숫자 칸, 명함 카드, 두 톤 제목은 쓰지 않는다
   글꼴: Pretendard 공식 동적 서브셋 파일을 fonts/에 함께 둔다(설치 안 된 Windows에서 맑은 고딕으로 바뀌지 않게)
 */
 :root {
-  --ink: #111;
+  --paper: #ffffff;
+  --ink: #000000;
+  --body: #333333;
+  --faint: #666666;
+  --pen: #1f3fbf;
   --ink-2: #3f3f3f;
   --gray: #5c5c5c;
   --mute: #6b6863;
-  --line: #e4e2de;
+  --line: #e2e2e2;
   --band: #f7f6f5;
   --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "D2Coding", monospace;
@@ -31,17 +34,17 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
 }
 body {
-  margin: 0; background: #fff; color: var(--ink);
+  margin: 0; background: var(--paper); color: var(--ink);
   font: 400 17px/1.7 var(--sans);
   word-break: keep-all; overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: underline; text-decoration-color: #b9b6b0; text-underline-offset: 4px; }
 a:hover { text-decoration-color: currentColor; }
-.ext::after { content: "↗"; margin-left: 2px; font-size: .8em; }
-.card-links a, .meta a { display: inline-block; padding: 5px 0; }
+a:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+.links a, .meta a, .facts a { display: inline-block; padding: 5px 0; }
 figure a { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
-h1, h2, h3 { font-weight: 400; margin: 0; }
+h1, h2, h3 { font-weight: 700; margin: 0; }
 p { margin: 0; }
 .dim { color: var(--gray); }
 
@@ -49,31 +52,33 @@ p { margin: 0; }
 .toc { padding: 20px max(5vw, 20px); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
 .toc a { display: inline-block; padding: 3px 0; text-decoration: none; color: var(--gray); }
 .toc a:hover { color: var(--ink); }
+body:has(#bookgrow:target) .toc a[href="#bookgrow"], body:has(#pyeobom:target) .toc a[href="#pyeobom"],
+body:has(#princessmaker:target) .toc a[href="#princessmaker"], body:has(#internship:target) .toc a[href="#internship"],
+body:has(#secrets:target) .toc a[href="#secrets"], body:has(#education:target) .toc a[href="#education"] { color: var(--ink); font-weight: 600; }
 .toc .me { color: var(--ink); }
 
 /* 띠와 내부 폭 */
 .band { padding: 88px max(5vw, 20px); }
-.band.alt { background: var(--band); }
+main > section + section { border-top: 1px solid var(--line); }
 .wrap { max-width: var(--wrap); margin: 0 auto; }
-.title { font-size: clamp(30px, 4.2vw, 44px); line-height: 1.22; letter-spacing: -.02em; }
+.title { font-size: 34px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
 .title span { display: block; }
 
 /* 첫 화면 */
 #intro { padding-top: 120px; padding-bottom: 72px; }
-.headline { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.18; letter-spacing: -.025em; }
-.hero-row { display: grid; gap: 40px; margin-top: 56px; align-items: start; }
-.headline span { display: block; }
-.card {
-  width: 100%; max-width: 360px; aspect-ratio: 1.75 / 1;
-  border: 1px solid var(--line); border-radius: 14px; background: #fff;
-  padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between;
-}
-.card-name { font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
-.card-role { color: var(--gray); font-size: 14px; margin-top: 2px; }
-.card-links { display: flex; gap: 20px; list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); font-size: 15px; }
-.points { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.points li { padding: 20px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
-.points b { display: block; font-weight: 400; color: var(--mute); font-size: 13px; margin-bottom: 4px; }
+.name { font-size: 42px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+.intro { margin-top: 28px; max-width: 680px; font-size: 20px; line-height: 1.7; color: var(--body); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; margin: 28px 0 0; padding: 0; font-size: 17px; }
+.links a { min-height: 28px; }
+
+/* 프로젝트 머리: 제목, 한 줄 설명, 기간과 역할 같은 정보, 안내 한 줄 */
+.desc { margin-top: 14px; max-width: 680px; color: var(--body); }
+.facts { margin: 20px 0 0; max-width: 760px; font-size: 15px; }
+.facts div { display: flex; gap: 12px; padding: 2px 0; }
+.facts dt { flex: none; width: 2.6em; font-weight: 600; color: var(--ink); }
+.facts dd { margin: 0; color: var(--body); }
+.facts dd a { margin-right: 16px; color: var(--ink); }
+.note { margin-top: 14px; font-size: 15px; color: var(--faint); }
 
 /* 프로젝트 머리 */
 .chip { display: inline-block; border: 1px solid #cfccc6; border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--gray); margin-bottom: 20px; }
@@ -94,10 +99,10 @@ p { margin: 0; }
 
 /* 프로젝트 본문 */
 .story { margin-top: 56px; max-width: 680px; }
-.story h3 { font-size: 21px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; margin-top: 40px; }
+.story h3 { font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; margin-top: 40px; }
 .story h3:first-child { margin-top: 0; }
 .story h3 .k { color: var(--mute); font-weight: 400; margin-right: 6px; }
-.story p { margin-top: 10px; color: var(--ink-2); }
+.story p { margin-top: 10px; font-size: 17px; line-height: 1.75; color: var(--body); }
 .story .why-list { margin-top: 16px; }
 figure { margin: 24px 0 0; }
 figure img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
@@ -143,6 +148,8 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
 @media (max-width: 599px) {
   .band { padding-top: 64px; padding-bottom: 64px; }
   #intro { padding-top: 72px; }
+  .name { font-size: 32px; }
+  .title { font-size: 28px; }
   .metrics { grid-template-columns: minmax(0, 1fr); }
   .metric { padding: 22px 0; }
   .metric + .metric { padding-left: 0; border-left: none; border-top: 1px solid var(--line); }
@@ -153,7 +160,7 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
   .project-head { grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; align-items: start; }
 }
 @media (min-width: 900px) {
-  .hero-row { grid-template-columns: 340px minmax(0, 1fr); gap: 56px; }
+  .intro { font-size: 20px; }
 }
 @media (min-width: 1200px) {
   .band { padding-top: 128px; padding-bottom: 128px; }
@@ -163,10 +170,7 @@ footer { padding: 40px max(5vw, 20px) 56px; font-size: 13px; color: var(--mute);
     flex-direction: column; flex-wrap: nowrap; gap: 10px;
     padding: 0; border: none; font-size: 13px; width: 150px;
   }
-  .toc a { display: flex; align-items: center; gap: 8px; }
-  .toc a::before { content: ""; width: 6px; height: 1px; background: currentColor; opacity: .6; }
-  .toc .me { margin-bottom: 10px; }
-  .toc .me::before { width: 18px; opacity: 1; }
+  .toc .me { margin-bottom: 10px; font-weight: 600; }
   .band, footer { padding-left: 220px; }
 }
 
@@ -187,7 +191,7 @@ footer p { margin: 0; }
   @page { size: A4; margin: 14mm 14mm 16mm; }
   .toc, .pdf { display: none !important; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .band, .band.alt { background: #fff; padding: 36px 0 !important; border-top: 1px solid var(--line); }
+  .band { background: #fff; padding: 36px 0 !important; border-top: 1px solid var(--line); }
   #intro { padding-top: 0 !important; border-top: none; }
   .metrics, .metric, figure, .step, .list li, .skills li, .points li, .meta { break-inside: avoid; }
   .story h3, .title, .sub, .chip { break-after: avoid; }
@@ -221,39 +225,62 @@ footer p { margin: 0; }
 <body>
 <nav class="toc" aria-label="목차">
   <a class="me" href="#intro">임종찬</a>
-  <a href="#pyeobom">펴봄</a>
   <a href="#bookgrow">BookGrow</a>
+  <a href="#pyeobom">펴봄</a>
   <a href="#princessmaker">프린세스 메이커</a>
+  <a href="#internship">효성전기</a>
   <a href="#secrets">비밀 값 관리</a>
-  <a href="#internship">현장실습</a>
   <a href="#education">교육과 기술</a>
 </nav>
 <main>
   <section id="intro" class="band">
     <div class="wrap">
-      <h1 class="headline"><span class="dim">운영 서버 반영부터</span> <span>AI 서비스 평가까지.</span></h1>
-      <div class="hero-row">
-        <div class="card">
-          <div>
-            <p class="card-name">임종찬</p>
-            <p class="card-role">신입 개발자</p>
-          </div>
-          <ul class="card-links">
-            <li><a href="mailto:blackmindy@naver.com" title="blackmindy@naver.com">Email</a></li>
-            <li><a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer" aria-label="임종찬 GitHub 프로필">GitHub</a></li>
-            <li><a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF</a></li>
-          </ul>
-        </div><!-- /card -->
-        <ul class="points">
-        <li><b>실무</b> 효성전기 IT팀 현장실습에서 현업이 요청한 프로그램 두 개를 개발해 운영 서버에 반영했고, 실습이 끝난 뒤에도 그대로 쓰였습니다.</li>
-        <li><b>팀 프로젝트</b> 교육과정 팀 프로젝트 두 번 모두 팀장을 맡아 DB 설계와 백엔드를 담당했습니다.</li>
-        <li><b>개인 프로젝트</b> 가전 설명서에 있는 내용만 근거로 답하는 서비스 펴봄을 만들어 30문항으로 평가하고 운영하고 있습니다.</li>
-        </ul>
+      <h1 class="name">임종찬</h1>
+      <p class="intro">Java와 Spring Boot를 주력으로 하는 백엔드 개발자입니다. 효성전기 IT팀 현장실습에서 전자정부프레임워크와 MyBatis, Oracle로 된 사내 시스템에 협력업체 조회 프로그램을 개발해 운영 서버에 반영했습니다. 이스트소프트 백엔드 과정에서는 5명 팀의 팀장으로 Spring Boot와 JPA를 써서 BookGrow를 만들고 AWS EC2에 배포했습니다. 최근에는 가전 설명서 Q&amp;A 서비스 펴봄을 운영하며 DB 권한 설계와 응답 시간 개선을 다뤘습니다.</p>
+      <ul class="links">
+        <li><a href="mailto:blackmindy@naver.com">메일</a></li>
+        <li><a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer" aria-label="임종찬 GitHub 프로필">GitHub</a></li>
+        <li><a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="bookgrow" class="band">
+    <div class="wrap">
+      <span class="chip">팀 프로젝트 · 2026.02~2026.04</span>
+      <div class="project-head">
+        <div>
+          <h2 class="title"><span class="dim">BookGrow.</span> <span>어린이·청소년 독서 관리 서비스</span></h2>
+          <p class="lede">국립중앙도서관 사서 추천 도서 공공데이터를 바탕으로 한 어린이·청소년 독서 관리 서비스입니다. 이스트소프트 백엔드 과정에서 배운 Java·Spring Boot·JPA를 활용한 5명 팀 프로젝트였고, 팀장을 맡아 백엔드와 DB 설계를 담당했습니다.</p>
+          <p class="status">현재 서버 종료 · AWS 프리 티어 기간이 끝나 서비스 주소는 열리지 않습니다. 동작은 시연 영상으로 볼 수 있습니다</p>
+        </div>
+        <dl class="meta">
+          <dt>기간</dt><dd>2026.02~2026.04</dd>
+          <dt>역할</dt><dd>팀장, 백엔드, DB 설계 (팀 5명)</dd>
+          <dt>기술</dt><dd>Java, Spring Boot, JPA, MySQL, AWS EC2, GitHub Actions</dd>
+          <dt>링크</dt><dd><a class="ext" href="https://github.com/2025-EST-BE-13/OMG" target="_blank" rel="noopener noreferrer" aria-label="BookGrow GitHub 저장소">GitHub</a><br><a class="ext" href="https://app.notion.com/p/BookGrow-2f898ed17e8881c0bac0c173b9f7293a" target="_blank" rel="noopener noreferrer" aria-label="BookGrow Notion 페이지">Notion</a><br><a class="ext" href="https://drive.google.com/file/d/1jdhhAwa8tlz5ZpeWbXC9OHKVh-jLbGBO/view" target="_blank" rel="noopener noreferrer" aria-label="BookGrow 시연 영상">시연 영상</a></dd>
+        </dl>
+      </div>
+      <div class="metrics">
+        <div class="metric"><p class="metric-value">14<small>개</small></p><p class="metric-label">MySQL 테이블 (설계 ERD 12개, 이후 게시판 테이블 2개 추가)</p></div>
+        <div class="metric"><p class="metric-value">3<small>단계</small></p><p class="metric-label">도서 검색: 로컬 DB → 국립중앙도서관 API → 네이버 API</p></div>
+      </div>
+      <figure class="shot">
+        <a href="img/bookgrow-search.jpg" target="_blank" rel="noopener noreferrer"><img src="img/bookgrow-search.jpg" alt="BookGrow 도서 검색 화면: '바다'로 검색한 결과 18권 목록" width="858" height="660"></a>
+        <figcaption>도서 검색 화면 (팀 포트폴리오 자료에 있던 개발 중 캡처). 로컬 DB에 없는 책은 국립중앙도서관 API, 네이버 API 순서로 찾습니다.</figcaption>
+      </figure>
+      <div class="story">
+        <h3><span class="k">문제</span> 로컬 DB에 없는 책도 찾을 수 있어야 했습니다</h3>
+        <p>도서 데이터는 공공데이터 JSON을 파싱해 DB에 넣었지만, 그 안에 없는 책은 검색되지 않았습니다. DB에 있는 책도 표지 이미지 같은 정보가 빈 경우가 있었습니다.</p>
+        <h3><span class="k">결정</span> 로컬 DB → 국립중앙도서관 API → 네이버 API 순서로 찾고, 빈 정보는 다음 단계에서 채웠습니다</h3>
+        <p>로컬 DB에서 먼저 찾고, 없을 때만 국립중앙도서관 API를 부르고, 그래도 없으면 네이버 API를 부릅니다. 외부에서 찾은 책은 로컬 DB에 저장하고, 같은 책인지는 ISBN으로 먼저 보고 없으면 제목과 저자로 판단합니다. DB에 있는 책이라도 표지 이미지나 소개 글이 비어 있으면 같은 순서로 채웁니다. 검색 흐름(<a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/BookSearchService.java" target="_blank" rel="noopener noreferrer">BookSearchService</a>)과 두 API 연동(<a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NLService.java" target="_blank" rel="noopener noreferrer">NLService</a>, <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NaverService.java" target="_blank" rel="noopener noreferrer">NaverService</a>)은 제가 처음 작성했습니다.</p>
+        <h3><span class="k">결과</span> 엔티티 14개와 배포 설정을 직접 만들었습니다</h3>
+        <p><a class="ext" href="https://github.com/2025-EST-BE-13/OMG/tree/main/BookGrow/src/main/java/estcamp/site/bookgrow/entity" target="_blank" rel="noopener noreferrer">엔티티 14개</a>를 모두 처음 작성했고, <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">배포 설정(deploy.yml)</a>으로 EC2에 올렸습니다. 병합 커밋을 뺀 프로젝트 기간 커밋 548개 중 168개(약 31%)가 제 계정 커밋입니다.</p>
       </div>
     </div>
   </section>
 
-  <section id="pyeobom" class="band alt">
+  <section id="pyeobom" class="band">
     <div class="wrap">
       <span class="chip">개인 프로젝트 · 2026.10~</span>
       <div class="project-head">
@@ -307,42 +334,7 @@ footer p { margin: 0; }
     </div>
   </section>
 
-  <section id="bookgrow" class="band">
-    <div class="wrap">
-      <span class="chip">팀 프로젝트 · 2026.02~2026.04</span>
-      <div class="project-head">
-        <div>
-          <h2 class="title"><span class="dim">BookGrow.</span> <span>어린이·청소년 독서 관리 서비스</span></h2>
-          <p class="lede">국립중앙도서관 사서 추천 도서 공공데이터를 바탕으로 한 어린이·청소년 독서 관리 서비스입니다. 이스트소프트 백엔드 과정에서 배운 Java·Spring Boot·JPA를 활용한 5명 팀 프로젝트였고, 팀장을 맡아 백엔드와 DB 설계를 담당했습니다.</p>
-          <p class="status">현재 서버 종료 · AWS 프리 티어 기간이 끝나 서비스 주소는 열리지 않습니다. 동작은 시연 영상으로 볼 수 있습니다</p>
-        </div>
-        <dl class="meta">
-          <dt>기간</dt><dd>2026.02~2026.04</dd>
-          <dt>역할</dt><dd>팀장, 백엔드, DB 설계 (팀 5명)</dd>
-          <dt>기술</dt><dd>Java, Spring Boot, JPA, MySQL, AWS EC2, GitHub Actions</dd>
-          <dt>링크</dt><dd><a class="ext" href="https://github.com/2025-EST-BE-13/OMG" target="_blank" rel="noopener noreferrer" aria-label="BookGrow GitHub 저장소">GitHub</a><br><a class="ext" href="https://app.notion.com/p/BookGrow-2f898ed17e8881c0bac0c173b9f7293a" target="_blank" rel="noopener noreferrer" aria-label="BookGrow Notion 페이지">Notion</a><br><a class="ext" href="https://drive.google.com/file/d/1jdhhAwa8tlz5ZpeWbXC9OHKVh-jLbGBO/view" target="_blank" rel="noopener noreferrer" aria-label="BookGrow 시연 영상">시연 영상</a></dd>
-        </dl>
-      </div>
-      <div class="metrics">
-        <div class="metric"><p class="metric-value">14<small>개</small></p><p class="metric-label">MySQL 테이블 (설계 ERD 12개, 이후 게시판 테이블 2개 추가)</p></div>
-        <div class="metric"><p class="metric-value">3<small>단계</small></p><p class="metric-label">도서 검색: 로컬 DB → 국립중앙도서관 API → 네이버 API</p></div>
-      </div>
-      <figure class="shot">
-        <a href="img/bookgrow-search.jpg" target="_blank" rel="noopener noreferrer"><img src="img/bookgrow-search.jpg" alt="BookGrow 도서 검색 화면: '바다'로 검색한 결과 18권 목록" width="858" height="660"></a>
-        <figcaption>도서 검색 화면 (팀 포트폴리오 자료에 있던 개발 중 캡처). 로컬 DB에 없는 책은 국립중앙도서관 API, 네이버 API 순서로 찾습니다.</figcaption>
-      </figure>
-      <div class="story">
-        <h3><span class="k">문제</span> 로컬 DB에 없는 책도 찾을 수 있어야 했습니다</h3>
-        <p>도서 데이터는 공공데이터 JSON을 파싱해 DB에 넣었지만, 그 안에 없는 책은 검색되지 않았습니다. DB에 있는 책도 표지 이미지 같은 정보가 빈 경우가 있었습니다.</p>
-        <h3><span class="k">결정</span> 로컬 DB → 국립중앙도서관 API → 네이버 API 순서로 찾고, 빈 정보는 다음 단계에서 채웠습니다</h3>
-        <p>로컬 DB에서 먼저 찾고, 없을 때만 국립중앙도서관 API를 부르고, 그래도 없으면 네이버 API를 부릅니다. 외부에서 찾은 책은 로컬 DB에 저장하고, 같은 책인지는 ISBN으로 먼저 보고 없으면 제목과 저자로 판단합니다. DB에 있는 책이라도 표지 이미지나 소개 글이 비어 있으면 같은 순서로 채웁니다. 검색 흐름(<a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/BookSearchService.java" target="_blank" rel="noopener noreferrer">BookSearchService</a>)과 두 API 연동(<a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NLService.java" target="_blank" rel="noopener noreferrer">NLService</a>, <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NaverService.java" target="_blank" rel="noopener noreferrer">NaverService</a>)은 제가 처음 작성했습니다.</p>
-        <h3><span class="k">결과</span> 엔티티 14개와 배포 설정을 직접 만들었습니다</h3>
-        <p><a class="ext" href="https://github.com/2025-EST-BE-13/OMG/tree/main/BookGrow/src/main/java/estcamp/site/bookgrow/entity" target="_blank" rel="noopener noreferrer">엔티티 14개</a>를 모두 처음 작성했고, <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">배포 설정(deploy.yml)</a>으로 EC2에 올렸습니다. 병합 커밋을 뺀 프로젝트 기간 커밋 548개 중 168개(약 31%)가 제 계정 커밋입니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="princessmaker" class="band alt">
+  <section id="princessmaker" class="band">
     <div class="wrap">
       <span class="chip">팀 프로젝트 · 2026.01</span>
       <div class="project-head">
@@ -380,6 +372,29 @@ footer p { margin: 0; }
     </div>
   </section>
 
+  <section id="internship" class="band">
+    <div class="wrap">
+      <span class="chip">실무 경험 · 2023.09~2023.12</span>
+      <div class="project-head">
+        <div>
+          <h2 class="title"><span class="dim">효성전기 IT팀.</span> <span>장기현장실습 4개월</span></h2>
+          <p class="lede">대학 4학년 때 IT팀 실습생으로 사내 프로그램 개발과 IT 지원을 맡았습니다.</p>
+        </div>
+        <dl class="meta">
+          <dt>기간</dt><dd>2023.09~2023.12</dd>
+          <dt>기술</dt><dd>전자정부프레임워크, MyBatis, Oracle</dd>
+        </dl>
+      </div>
+      <ul class="list">
+        <li><b>HR 시스템 협력업체정보관리 프로그램 신규 개발</b> 다른 부서가 요청한 프로그램을 요구사항에 맞춰 등록·조회·수정·삭제 기능으로 만들고, 현업 담당자 테스트 뒤 화면을 고쳐 팀장 승인을 받아 운영 서버에 반영했습니다.</li>
+        <li><b>그룹웨어 전산기기관리 프로그램</b> 사내 PC·전자기기 현황을 조회하고 관리하는 기능을 단독으로 개발해 운영 서버에 반영했습니다.</li>
+        <li><b>실습 뒤에도 사용</b> 두 프로그램 모두 실습이 끝난 뒤에도 계속 쓰였습니다.</li>
+        <li><b>운영 프로그램 오류 수정</b> 운영 중인 HR 프로그램의 오류 원인을 코드로 분석해 고쳤습니다(시험·개발·운영 서버가 나뉜 환경).</li>
+        <li><b>IT 지원</b> 입·퇴사자 기기 세팅과 회수, 공장 PC 장애 처리를 맡았습니다.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="secrets" class="band">
     <div class="wrap">
       <span class="chip">세 프로젝트를 이어 본 기록</span>
@@ -403,29 +418,6 @@ footer p { margin: 0; }
         </div>
       </div>
       <p class="footnote">펴봄 저장소의 커밋 888개 전체를 검사했을 때 실제 키 모양 문자열은 나오지 않았습니다(OpenAI·Supabase·Resend 키, DB 주소, 토큰 모양 기준, 2026.12.04).</p>
-    </div>
-  </section>
-
-  <section id="internship" class="band alt">
-    <div class="wrap">
-      <span class="chip">실무 경험 · 2023.09~2023.12</span>
-      <div class="project-head">
-        <div>
-          <h2 class="title"><span class="dim">효성전기 IT팀.</span> <span>장기현장실습 4개월</span></h2>
-          <p class="lede">대학 4학년 때 IT팀 실습생으로 사내 프로그램 개발과 IT 지원을 맡았습니다.</p>
-        </div>
-        <dl class="meta">
-          <dt>기간</dt><dd>2023.09~2023.12</dd>
-          <dt>기술</dt><dd>전자정부프레임워크, MyBatis, Oracle</dd>
-        </dl>
-      </div>
-      <ul class="list">
-        <li><b>HR 시스템 협력업체정보관리 프로그램 신규 개발</b> 다른 부서가 요청한 프로그램을 요구사항에 맞춰 등록·조회·수정·삭제 기능으로 만들고, 현업 담당자 테스트 뒤 화면을 고쳐 팀장 승인을 받아 운영 서버에 반영했습니다.</li>
-        <li><b>그룹웨어 전산기기관리 프로그램</b> 사내 PC·전자기기 현황을 조회하고 관리하는 기능을 단독으로 개발해 운영 서버에 반영했습니다.</li>
-        <li><b>실습 뒤에도 사용</b> 두 프로그램 모두 실습이 끝난 뒤에도 계속 쓰였습니다.</li>
-        <li><b>운영 프로그램 오류 수정</b> 운영 중인 HR 프로그램의 오류 원인을 코드로 분석해 고쳤습니다(시험·개발·운영 서버가 나뉜 환경).</li>
-        <li><b>IT 지원</b> 입·퇴사자 기기 세팅과 회수, 공장 PC 장애 처리를 맡았습니다.</li>
-      </ul>
     </div>
   </section>
 

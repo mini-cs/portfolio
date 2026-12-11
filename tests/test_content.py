@@ -6,24 +6,6 @@ PUBLIC_REPOS = {"mini-cs/pyeobom", "2025-EST-BE-13/OMG", "mini-cs/EST_Miniprojec
 BOOKGROW_SITE_UP = False  # notes/facts.md: AWS 프리 티어 만료로 사이트 작동 안 함
 
 
-def test_intro_headline():
-    h1 = re.search(r'<h1 class="headline">(.*?)</h1>', section_html("intro"), re.S).group(1)
-    text = re.sub(r"<[^>]+>", "", h1)
-    assert "운영 서버 반영부터" in text and "AI 서비스 평가까지" in text
-    assert "신입" not in text and "개발자" not in text  # 직무는 바로 아래 명함에 있으므로 제목에서 되풀이하지 않는다
-
-
-def test_intro_business_card():
-    card = re.search(r'<div class="card[^"]*">(.*?)</div>\s*<!-- /card -->', section_html("intro"), re.S)
-    assert card, "이름 칸이 명함(.card)으로 따로 묶여 있어야 함"
-    body = card.group(1)
-    assert "임종찬" in body
-    # 지원 분야가 백엔드·사내 IT·SI·AI 서비스로 넓어서 직무는 넓게 쓴다(사용자 결정 2026-12-04)
-    assert '<p class="card-role">신입 개발자</p>' in body
-    assert re.search(r'<a [^>]*href="mailto:blackmindy@naver\.com"[^>]*>Email</a>', body)
-    assert re.search(r'<a [^>]*href="https://github\.com/mini-cs"[^>]*>GitHub</a>', body)
-
-
 def test_pyeobom_facts():
     t = section_text("pyeobom")
     for s in ["30문항", "25문항 중 22문항", "24곳", "pyeobom.help", "Claude"]:
@@ -135,13 +117,6 @@ def test_skills_are_grouped_with_where_they_were_used():
             r'<li><b>(.*?)</b> <span class="lv">(.*?)</span> <span class="used">(.*?)</span></li>', items_html)
         assert items == expected, name
     assert 'class="why"' not in h
-
-
-def test_page_title_and_description_use_the_same_role_as_the_card():
-    h = html()
-    assert "<title>임종찬 · 신입 개발자 포트폴리오</title>" in h
-    assert 'content="신입 개발자 임종찬의 포트폴리오' in h
-    assert "신입 백엔드 개발자" not in h
 
 
 def test_princessmaker_says_it_does_not_run_now():

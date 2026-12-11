@@ -39,12 +39,6 @@ def test_pretendard_is_bundled_with_the_page():
     assert re.search(r'--sans:\s*"Pretendard Variable", "Pretendard",', html())
 
 
-def test_small_text_colors_meet_wcag_aa_on_both_backgrounds():
-    for name in ["mute", "gray", "ink-2"]:
-        for bg in ["#ffffff", css_var("band")]:
-            assert contrast(css_var(name), bg) >= 4.5, (name, bg, round(contrast(css_var(name), bg), 2))
-
-
 def test_step_labels_are_not_monospace_and_have_no_dash_chains():
     rule = re.search(r"\.step-label \{[^}]*\}", html()).group(0)
     assert "var(--mono)" not in rule

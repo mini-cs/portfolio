@@ -102,3 +102,30 @@ def anchors() -> list[dict[str, str]]:
 
 def imgs() -> list[dict[str, str]]:
     return _parse().imgs
+
+
+BANNED = ["·", "(", ")", "→", "↗", "—", "–", "“", "”", '"', "‘", "’", "'", "혼자", "신입"]
+
+
+def banned_in(text: str) -> list[str]:
+    return [b for b in BANNED if b in text]
+
+
+def facts(sec: str) -> dict[str, str]:
+    m = re.search(r'<dl class="facts">(.*?)</dl>', section_html(sec), re.S)
+    assert m, f"{sec}에 dl.facts 없음"
+    return {re.sub(r"<[^>]+>", "", k).strip(): v.strip()
+            for k, v in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", m.group(1), re.S)}
+
+
+def story_headings(sec: str) -> list[str]:
+    story = re.search(r'<div class="story">(.*)', section_html(sec), re.S).group(1)
+    return [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h)).strip() for h in re.findall(r"<h3>(.*?)</h3>", story, re.S)]
+
+
+def flow_steps(fig_id: str) -> list[tuple[bool, str]]:
+    m = re.search(rf'<figure class="diagram" id="{re.escape(fig_id)}">(.*?)</figure>', html(), re.S)
+    assert m, f"figure#{fig_id} 없음"
+    ol = re.search(r'<ol class="flow[^"]*">(.*?)</ol>', m.group(1), re.S)
+    assert ol, f"{fig_id}에 ol.flow 없음"
+    return [(cls == "pen", name) for cls, name in re.findall(r'<li(?: class="(\w+)")?><b>(.*?)</b>', ol.group(1))]

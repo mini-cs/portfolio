@@ -45,7 +45,7 @@ def test_standalone_links_are_easy_to_tap(width):
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": width, "height": 800})
         pg.goto(PAGE.as_uri())
-        small = pg.evaluate("""() => [...document.querySelectorAll('.toc a, .card-links a, .meta a')]
+        small = pg.evaluate("""() => [...document.querySelectorAll('.toc a, .links a, .meta a, .facts a')]
             .map(a => [a.innerText.trim(), a.getBoundingClientRect().height])
             .filter(([t, h]) => h < 28)""")
         b.close()
