@@ -128,6 +128,11 @@ figcaption { margin-top: 8px; font-size: 15px; color: var(--faint); }
   .feats > .feat .feat-pic > a, .feats > .shot > a { height: 420px; }
   .feats > .feat .feat-pic img, .feats > .shot img { width: 62%; }
 }
+/* 그림 크게 보기 창(멘토 12/14 13:14): ESC, 바깥 누르기, 닫기 버튼으로 닫힘. 그림은 원래 크기보다 키우지 않는다 */
+.viewer { padding: 0; border: 0; background: transparent; max-width: 92vw; max-height: 92vh; overflow: visible; }
+.viewer::backdrop { background: rgba(0, 0, 0, .72); }
+.viewer img { display: block; max-width: 92vw; max-height: 86vh; width: auto; height: auto; border-radius: 4px; background: var(--paper); }
+.viewer button { position: fixed; top: 16px; right: 16px; padding: 10px 16px; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); font: 600 15px/1.4 var(--sans); cursor: pointer; }
 .totop { display: inline-block; margin-top: 56px; padding: 6px 0; font-size: 15px; color: var(--faint); }
 
 /* 현장실습, 교육과 기술 */
@@ -504,5 +509,28 @@ footer p { margin: 0; }
   </section>
 </main>
 <footer><div class="wrap foot"><p class="contact"><a href="mailto:blackmindy@naver.com">blackmindy@naver.com</a> <a class="ext" href="https://github.com/mini-cs">github.com/mini-cs</a></p><p>2026.12.14 업데이트</p></div><p class="wrap marks">GitHub 로고와 Notion 로고는 각 회사의 상표입니다.</p></footer>
+<dialog class="viewer" aria-label="그림 크게 보기"><button type="button">닫기</button></dialog>
+<script>
+(() => {
+  const dlg = document.querySelector('dialog.viewer');
+  if (!dlg || !dlg.showModal) return;
+  const big = document.createElement('img');
+  dlg.prepend(big);
+  let from = null;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('figure > a[href^="img/"]');
+    if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const pic = a.querySelector('img');
+    big.src = a.getAttribute('href');
+    big.alt = pic ? pic.alt : '';
+    from = a;
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector('button').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => { if (from) from.focus(); });
+})();
+</script>
 </body>
 </html>

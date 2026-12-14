@@ -22,7 +22,8 @@ def test_nav_anchors_resolve():
 
 def test_no_external_resources():
     h = html()
-    assert "<script" not in h and "@import" not in h
+    # 그림 크게 보기 창(멘토 12/14 13:14)의 짧은 인라인 스크립트만 둔다. 바깥 스크립트 파일은 쓰지 않는다
+    assert not re.search(r"<script[^>]*\bsrc=", h) and "@import" not in h
     assert not re.search(r'<link[^>]+href="https?://', h)
     assert not re.search(r'src="https?://', h)
 
@@ -40,5 +41,8 @@ def test_smooth_scroll_respects_reduced_motion():
 
 
 def test_no_wheel_scroll_takeover():
-    # 마우스 휠 속도·방향을 바꾸는 스크립트(스크롤 하이재킹)는 넣지 않는다
-    assert "<script" not in html()
+    # 마우스 휠 속도·방향을 바꾸는 스크립트(스크롤 하이재킹)는 넣지 않는다.
+    # 스크립트는 그림 크게 보기 창 하나뿐이고 휠과 스크롤을 다루지 않는다(2026-12-14 A안)
+    scripts = re.findall(r"<script>(.*?)</script>", html(), re.S)
+    assert len(scripts) == 1 and "dialog.viewer" in scripts[0]
+    assert "wheel" not in scripts[0] and "scroll" not in scripts[0].lower()
