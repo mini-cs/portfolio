@@ -5,6 +5,7 @@
 - 프로젝트마다 새 쪽에서 시작하고, 차례의 쪽 번호가 실제 쪽과 맞는다
 """
 import re
+import subprocess
 import sys
 
 import pytest
@@ -114,10 +115,12 @@ def test_projects_start_on_their_own_page(pages):
 
 
 def test_table_of_contents_page_numbers_are_right(pages):
-    cover = pages[0]
+    # 차례는 줄 모양을 살려 읽는다. 기본 pdftotext는 번호가 모두 한 자리일 때 번호 열과 이름 열을 따로 묶어 읽는다(2026-12-14 8쪽 PDF에서 발견)
+    cover = subprocess.run(["pdftotext", "-layout", "-f", "1", "-l", "1", str(PDF), "-"],
+                           capture_output=True, text=True, check=True).stdout
     for sec_id, name, title, _new in make_pdf.TOC:
         actual = first_page_with(pages, title) + 1
-        m = re.search(rf"(\d+) {re.escape(name)} ", cover)
+        m = re.search(rf"^\s*(\d+)\s+{re.escape(name)}\s*$", cover, re.M)
         assert m, (name, cover[:300])
         assert int(m.group(1)) == actual, (name, m.group(1), actual)
 

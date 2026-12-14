@@ -177,3 +177,9 @@ def test_internship_matches_resume():
     # 멘토 12/11 07:46 구매팀원 피드백과 가독성 줄, 15:34 Works 표기, 12/10 고객센터 줄
     for s in ["Works", "다우오피스", "고객센터", "구매팀원이 직접 보고", "글자 크기", "HR", "업무 전체가 멈", "직접 운영 서버에 올", "현업"]:
         assert s not in t, s
+
+
+def test_bookgrow_secrets_sentence_keeps_its_date():
+    # 최종 검토 2026-12-14: 키는 2026.02.19~03.18에 커밋됐다가 2026.03.23에 분리됨(notes/facts.md). 날짜가 없으면 처음부터 분리한 것처럼 읽힘
+    t = section_text(BG)
+    assert "2026.03.23부터" in t and "GitHub Secrets" in t

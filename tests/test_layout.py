@@ -129,3 +129,25 @@ def test_vertical_flow_arrow_is_centered(page):
         return [Math.abs(line - r.width / 2), Math.abs(head - r.width / 2)];
     }""")
     assert off[0] <= 2 and off[1] <= 2, off
+
+
+@pytest.mark.parametrize("width", [1280])
+def test_feature_pictures_are_not_much_taller_than_needed(page, width):
+    # 최종 검토 2026-12-14: 세로로 긴 휴대폰 캡처가 글 옆에 600~800px로 서 있어 빈 칸이 컸다
+    page.set_viewport_size({"width": width, "height": 900})
+    page.goto(PAGE.as_uri())
+    heights = page.eval_on_selector_all(".feat-pic img", "els => els.map(e => [e.getAttribute('src'), e.getBoundingClientRect().height])")
+    assert heights
+    for src, h in heights:
+        assert h <= 480, (src, h)
+
+
+@pytest.mark.parametrize("width", [320, 375])
+def test_feature_heading_comes_before_picture_on_phones(page, width):
+    # 최종 검토 2026-12-14: 휴대폰에서 그림이 한 화면 넘게 먼저 나와 무슨 기능인지 늦게 알았다
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto(PAGE.as_uri())
+    tops = page.eval_on_selector_all(".feat", "els => els.map(e => [e.querySelector('h3').getBoundingClientRect().top, e.querySelector('img').getBoundingClientRect().top])")
+    assert tops
+    for h3_top, img_top in tops:
+        assert h3_top < img_top, (h3_top, img_top)

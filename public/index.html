@@ -100,11 +100,14 @@ figcaption { margin-top: 8px; font-size: 15px; color: var(--faint); }
 .story > .feat:first-child { margin-top: 0; }
 .story > .feat + h3 { margin-top: 72px; }
 .feat-pic { margin: 0; }
-.feat-pic img { width: 100%; max-width: 280px; padding: 0; }
+.feat-pic img { width: 100%; max-width: 240px; padding: 0; }
 .feat.wide .feat-pic img { max-width: 100%; }
 .feat-txt p:first-of-type { margin-top: 12px; }
+@media (max-width: 767px) {
+  .story > .feat { display: flex; flex-direction: column-reverse; }
+}
 @media (min-width: 768px) {
-  .story > .feat { grid-template-columns: 280px minmax(0, 1fr); }
+  .story > .feat { grid-template-columns: 240px minmax(0, 1fr); }
   .story > .feat.wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
 .totop { display: inline-block; margin-top: 56px; padding: 6px 0; font-size: 15px; color: var(--faint); }
@@ -263,7 +266,7 @@ footer p { margin: 0; }
 
   <nav class="tiles" aria-label="프로젝트 바로가기">
     <a class="tile t-bookgrow" href="#bookgrow"><span class="pic"><img src="img/bookgrow-search.jpg" alt="BookGrow 도서 검색 화면" width="858" height="660"></span><span class="txt"><b>BookGrow</b><span>Spring Boot 독서 관리 서비스, 5명 팀 팀장</span><span class="when">2026.02~2026.04</span></span></a>
-    <a class="tile t-pyeobom" href="#pyeobom"><span class="pic"><img src="img/pyeobom-answer-1214.jpg" alt="펴봄 모바일 답변 화면" width="390" height="844"></span><span class="txt"><b>펴봄</b><span>설명서 Q&amp;A 서비스, 개인 운영</span><span class="when">2026.10~2026.12, 운영 중</span></span></a>
+    <a class="tile t-pyeobom" href="#pyeobom"><span class="pic"><img src="img/pyeobom-answer-1214.jpg" alt="펴봄 모바일 답변 화면" width="390" height="620"></span><span class="txt"><b>펴봄</b><span>설명서 Q&amp;A 서비스, 개인 운영</span><span class="when">2026.10~2026.12, 운영 중</span></span></a>
     <a class="tile t-princess" href="#princessmaker"><span class="pic"><img src="img/princessmaker-console.png" alt="프린세스 메이커 콘솔 시작 화면" width="829" height="671"></span><span class="txt"><b>프린세스 메이커</b><span>Java와 Oracle 콘솔 게임, 4명 팀 팀장</span><span class="when">2026.01</span></span></a>
     <a class="tile t-hyosung" href="#internship"><span class="pic"><span class="mini"><span>로컬</span><span>테스트 서버</span><span class="on">운영 서버</span></span><span class="stack">전자정부프레임워크, MyBatis, Oracle</span></span><span class="txt"><b>효성전기 IT팀</b><span>협력사 조회 프로그램 개발, 운영 서버 반영</span><span class="when">2023.09~2023.12</span></span></a>
   </nav>
@@ -291,14 +294,14 @@ footer p { margin: 0; }
           </div>
         </div>
         <div class="feat">
-          <figure class="feat-pic"><a href="img/bookgrow-ai-recommend.jpg"><img src="img/bookgrow-ai-recommend.jpg" alt="BookGrow AI 독서 도우미의 취향 기반 추천 화면, 책장을 분석해 추천한 도서 목록" width="390" height="1150"></a></figure>
+          <figure class="feat-pic"><a href="img/bookgrow-ai-recommend.jpg"><img src="img/bookgrow-ai-recommend.jpg" alt="BookGrow AI 독서 도우미의 취향 기반 추천 화면, 책장을 분석해 추천한 도서 목록" width="358" height="610"></a></figure>
           <div class="feat-txt">
             <h3>책장을 바탕으로 한 개인화 도서 추천</h3>
             <p>사용자가 책장에 담은 책 가운데 최대 10권의 제목과 저자, 장르, 완독 여부를 AI가 읽을 수 있는 문장으로 가공해 앨런 AI에 넘겼습니다. AI가 없는 책을 지어내지 않도록 실존 도서만 정해진 JSON 형식으로 돌려받게 프롬프트를 다듬었습니다.</p>
           </div>
         </div>
         <div class="feat">
-          <figure class="feat-pic"><a href="img/bookgrow-ai-summary.jpg"><img src="img/bookgrow-ai-summary.jpg" alt="BookGrow AI 독서 도우미의 줄거리 요약 화면, 검색해 고른 책의 줄거리를 요약한 답" width="454" height="1150"></a></figure>
+          <figure class="feat-pic"><a href="img/bookgrow-ai-summary.jpg"><img src="img/bookgrow-ai-summary.jpg" alt="BookGrow AI 독서 도우미의 줄거리 요약 화면, 검색해 고른 책의 줄거리를 요약한 답" width="396" height="615"></a></figure>
           <div class="feat-txt">
             <h3>앨런 AI로 책 줄거리를 요약해 보여 줍니다</h3>
             <p>같은 AI 독서 도우미에서 책을 검색해 고르면 앨런 AI가 그 책의 줄거리를 요약해 보여 줍니다. 줄거리 요약과 책장 기반 추천은 제가 구현했습니다.</p>
@@ -314,7 +317,7 @@ footer p { margin: 0; }
           </ol>
           <figcaption>자동 배포 흐름입니다. 파란 테두리는 하위 폴더 때문에 어긋났던 경로를 맞춘 두 단계입니다.</figcaption>
         </figure>
-        <p>각자 만든 기능이 바로 서버에 반영되도록 GitHub Actions를 통해 EC2에 자동으로 배포하는 CI/CD를 구현했습니다. Spring Boot 프로젝트가 저장소 하위 폴더에 있어 처음에는 빌드 위치와 jar 경로가 어긋났는데 Actions 러너의 폴더 구조를 출력해 확인하며 두 경로를 맞췄습니다. API 키와 DB 접속 정보는 코드에서 분리해 GitHub Secrets로 관리했고, 프로젝트가 끝날 때까지 팀원 누구든 main에 push하면 서버에 자동으로 반영되었습니다.</p>
+        <p>각자 만든 기능이 바로 서버에 반영되도록 GitHub Actions를 통해 EC2에 자동으로 배포하는 CI/CD를 구현했습니다. Spring Boot 프로젝트가 저장소 하위 폴더에 있어 처음에는 빌드 위치와 jar 경로가 어긋났는데 Actions 러너의 폴더 구조를 출력해 확인하며 두 경로를 맞췄습니다. API 키와 DB 접속 정보는 2026.03.23부터 코드에서 분리해 GitHub Secrets로 관리했고, 프로젝트가 끝날 때까지 팀원 누구든 main에 push하면 서버에 자동으로 반영되었습니다.</p>
         <h3>팀장으로 일정과 코드 구조를 챙겼습니다</h3>
         <p>WBS로 일정과 역할을 나누고 DB를 설계했습니다. 한 팀원의 마이페이지 컨트롤러가 Repository를 직접 호출하고 서비스가 맡아야 할 로직까지 담고 있어 회의에서 계층 구조의 문제를 짚었고, 팀원은 검색과 목표 수정, 완독 상태 변경 로직을 서비스 계층으로 옮겼습니다.</p>
       </div>
@@ -333,12 +336,12 @@ footer p { margin: 0; }
         <div><dt>링크</dt><dd><a class="ext" href="https://pyeobom.help">pyeobom.help</a> <a class="ext" href="https://github.com/mini-cs/pyeobom" aria-label="펴봄 GitHub 저장소">GitHub</a> <a class="ext" href="https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c" aria-label="펴봄 Notion 페이지">Notion</a> <a class="ext" href="https://docs.google.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view" aria-label="펴봄 시연 영상">시연 영상</a></dd></div>
       </dl>
       <figure class="shot">
-        <a href="img/pyeobom-answer-1214.jpg"><img class="phone" src="img/pyeobom-answer-1214.jpg" alt="펴봄 운영 화면, 이불 코스의 최대 용량을 묻자 4 kg이라고 답하고 사용설명서 22쪽 원문을 펼친 모습" width="390" height="844"></a>
+        <a href="img/pyeobom-answer-1214.jpg"><img class="phone" src="img/pyeobom-answer-1214.jpg" alt="펴봄 운영 화면, 이불 코스의 최대 용량을 묻자 4 kg이라고 답하고 사용설명서 22쪽 원문을 펼친 모습" width="390" height="620"></a>
         <figcaption>2026.12.14에 찍은 운영 화면입니다. LG 드럼세탁기에서 이불 코스의 최대 용량을 묻자 4 kg이라고 답하고, 근거로 사용설명서 22쪽 원문을 펼쳐 보여 줍니다.</figcaption>
       </figure>
       <div class="story">
         <div class="feat">
-          <figure class="feat-pic"><a href="img/pyeobom-models.jpg"><img src="img/pyeobom-models.jpg" alt="펴봄 세탁기 모델 고르기 화면, 삼성과 LG 세탁기 모델 목록" width="390" height="844"></a></figure>
+          <figure class="feat-pic"><a href="img/pyeobom-models.jpg"><img src="img/pyeobom-models.jpg" alt="펴봄 세탁기 모델 고르기 화면, 삼성과 LG 세탁기 모델 목록" width="390" height="620"></a></figure>
           <div class="feat-txt">
             <h3>고른 모델의 설명서에서만 근거를 찾습니다</h3>
             <p>설명서는 제조사 약관을 확인해 자동 수집 대신 공식 사이트에서 직접 받아 넣었고 원본은 공개하지 않습니다. 답마다 근거 쪽을 보여 주도록 설명서 PDF를 쪽을 넘지 않는 800자 조각으로 나누고 100자씩 겹쳐 OpenAI text-embedding-3-small로 벡터화한 뒤 Neon Postgres의 pgvector에 원문과 함께 저장했습니다.</p>
@@ -346,14 +349,14 @@ footer p { margin: 0; }
           </div>
         </div>
         <div class="feat">
-          <figure class="feat-pic"><a href="img/pyeobom-notfound.jpg"><img src="img/pyeobom-notfound.jpg" alt="펴봄 찾지 못함 화면, 설명서에 없는 중고 판매 가격 질문에 공식 고객센터를 안내한 답" width="390" height="844"></a></figure>
+          <figure class="feat-pic"><a href="img/pyeobom-notfound.jpg"><img src="img/pyeobom-notfound.jpg" alt="펴봄 찾지 못함 화면, 설명서에 없는 중고 판매 가격 질문에 공식 고객센터를 안내한 답" width="390" height="440"></a></figure>
           <div class="feat-txt">
             <h3>설명서에 없으면 지어내지 않고 모른다고 답합니다</h3>
             <p>짧은 답과 인용만 고르면 되는 답변은 상위 AI 모델보다 가격이 20분의 1인 gpt-6-luna로 만들고, 인용문이 실제로 찾은 조각에 있는지 코드로 검사합니다. 어긋나면 한 번 더 묻고 또 어긋나면 찾지 못했다고 답하며 공식 고객센터를 안내합니다.</p>
           </div>
         </div>
         <div class="feat">
-          <figure class="feat-pic"><a href="img/pyeobom-request.jpg"><img src="img/pyeobom-request.jpg" alt="펴봄 모델 요청 로그인 화면, 이메일 코드와 Google 계정으로 로그인하는 창" width="390" height="844"></a></figure>
+          <figure class="feat-pic"><a href="img/pyeobom-request.jpg"><img src="img/pyeobom-request.jpg" alt="펴봄 모델 요청 로그인 화면, 이메일 코드와 Google 계정으로 로그인하는 창" width="390" height="544"></a></figure>
           <div class="feat-txt">
             <h3>없는 모델은 로그인해서 요청합니다</h3>
             <p>2차 개발에서 더한 기능입니다. 모델 추가 요청이 무분별하게 들어오지 않도록 Supabase 인증으로 로그인한 사용자만 요청하게 했습니다. 요청 테이블에는 RLS를 걸어 자기 요청만 보게 하고, 최근 24시간 요청 개수 제한은 요청이 동시에 들어와도 넘지 않도록 DB 트리거로 막았습니다. 요청이 들어오거나 상태가 바뀌면 메일로 알려 줍니다.</p>
