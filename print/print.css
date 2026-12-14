@@ -91,7 +91,7 @@ footer { margin-top: 24px; padding-top: 8px; border-top: 1px solid var(--line); 
 footer .foot { display: flex; justify-content: space-between; gap: 8px 24px; }
 footer .contact a { margin-right: 14px; }
 footer .marks { margin-top: 6px; }
-.logo { display: inline-block; width: auto; height: 1em; margin-right: 5px; vertical-align: -0.125em; }
+.logo, .icon { display: inline-block; width: auto; height: 1em; margin-right: 5px; vertical-align: -0.125em; }
 
 /* 표지: 웹 첫 화면 + 차례 + 연락처 */
 #intro .wrap { display: flex; flex-direction: column; min-height: 255mm; }

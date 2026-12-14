@@ -29,7 +29,7 @@ def test_images_exist_with_alt():
     assert found
     for i in found:
         # 링크 앞 로고는 글자와 aria-label이 이름을 말하므로 꾸밈 그림(alt="")으로 둔다
-        if i.get("class") != "logo":
+        if i.get("class") not in ("logo", "icon"):
             assert i.get("alt")
         assert (PAGE.parent / i["src"]).is_file(), i["src"]
 
@@ -81,7 +81,7 @@ def test_princessmaker_links_its_demo_video_because_it_cannot_run():
     h = section_html("princessmaker")
     assert re.search(
         r'<a class="ext" href="https://drive\.google\.com/file/d/1lNuPwulXkdzGljxSCBKSNlnScTQvGTa2/view"'
-        r'[^>]*>시연 영상</a>', h)
+        r'[^>]*><img class="icon" src="img/icon-video\.svg"[^>]*>시연 영상</a>', h)
     assert "종료되어" not in h
 
 
@@ -90,7 +90,7 @@ def test_pyeobom_links_its_v2_demo_video():
     h = section_html("pyeobom")
     assert re.search(
         r'<a class="ext" href="https://docs\.google\.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view"'
-        r' aria-label="펴봄 시연 영상">시연 영상</a>', h)
+        r' aria-label="펴봄 시연 영상"><img class="icon" src="img/icon-video\.svg"[^>]*>시연 영상</a>', h)
     links = re.search(r"<dt>링크</dt><dd>(.*?)</dd>", h).group(1)
     assert links.index("pyeobom.help") < links.index("시연 영상")
 
