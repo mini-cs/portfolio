@@ -18,19 +18,18 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p { margin: 0; }
-.bar, .tiles, .acts { display: none !important; }
+.bar, .tiles, .acts, .totop { display: none !important; }
 
 /* 구역: 프로젝트마다 새 쪽 */
 .band { padding: 0; }
 .wrap { max-width: none; margin: 0; }
 main > section ~ section { break-before: page; }
-#secrets, #education { break-before: auto; break-inside: avoid; margin-top: 10mm; padding-top: 8mm; border-top: 1px solid var(--line); }
+#education { break-before: auto; break-inside: avoid; margin-top: 10mm; padding-top: 8mm; border-top: 1px solid var(--line); }
 .title { font-size: 26px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; break-after: avoid; }
 .desc { margin-top: 8px; color: var(--body); }
 #bookgrow .title::before, #pyeobom .title::before, #princessmaker .title::before, #internship .title::before { content: ""; display: block; width: 36px; height: 5px; margin-bottom: 10px; border-radius: 3px; }
 #bookgrow .title::before { background: #1e5a46; } #pyeobom .title::before { background: #2b4ea8; }
 #princessmaker .title::before { background: #16181d; } #internship .title::before { background: #2f3a4c; }
-.note { margin-top: 8px; font-size: 12.5px; color: var(--faint); }
 
 /* 정보 묶음: 이름표와 값 한 줄씩 */
 .facts { margin: 12px 0 0; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12.5px; break-inside: avoid; }
@@ -65,23 +64,17 @@ figure.diagram { max-width: none; }
 .story h3 { font-size: 15px; font-weight: 600; line-height: 1.5; margin-top: 14px; break-after: avoid; }
 .story h3:first-child { margin-top: 0; }
 .story p { margin-top: 4px; font-size: 14px; color: var(--body); }
-.why { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.why li { padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--body); font-size: 13px; break-inside: avoid; }
-.why b { display: block; font-weight: 600; color: var(--ink); }
 .list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .list li { padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--body); font-size: 13px; break-inside: avoid; }
 .list b { display: block; font-weight: 600; color: var(--ink); }
 
-/* 비밀 값 관리 세 칸 */
-.steps { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 14px; border: 1px solid var(--line); }
-.step { padding: 10px 12px 12px; }
-.step { break-inside: avoid; }
-.step + .step { border-top: 1px solid var(--line); }
-.step-label { font-size: 12px; color: var(--faint); }
-.step-label .n { color: var(--ink); font-weight: 600; margin-right: 4px; }
-.step h3 { font-size: 14px; font-weight: 600; line-height: 1.45; margin-top: 4px; }
-.step p { margin-top: 4px; font-size: 12px; line-height: 1.6; color: var(--body); }
-.footnote { margin-top: 8px; font-size: 12px; color: var(--faint); }
+/* 기능 줄: 화면과 글을 나란히, 쪽 사이에서 자르지 않는다(2026-12-14) */
+.story > .feat { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 16px; align-items: start; margin-top: 14px; break-inside: avoid; }
+.story > .feat.wide { grid-template-columns: 250px minmax(0, 1fr); }
+.story > .feat:first-child { margin-top: 0; }
+.feat-pic { margin: 0; }
+.story .feat-pic img { width: 100%; }
+.feat-txt h3 { margin-top: 0; }
 
 /* 교육과 기술 */
 .sub { font-size: 15px; font-weight: 600; margin-top: 18px; break-after: avoid; }

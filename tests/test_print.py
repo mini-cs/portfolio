@@ -132,3 +132,19 @@ def test_print_toc_has_no_subtitles(printed):
     # 차례는 쪽 번호와 이름만: 한 줄 설명을 잘라 붙이지 않는다
     assert printed.locator(".print-toc li").count() == len(make_pdf.TOC)
     assert printed.locator(".print-toc .sb").count() == 0
+
+
+def test_print_hides_top_links(printed):
+    # 맨 위로 링크는 웹에서만 쓴다(2026-12-14)
+    assert printed.locator(".totop").count() >= 1
+    shown = printed.eval_on_selector_all(".totop", "els => els.map(e => getComputedStyle(e).display !== 'none')")
+    assert not any(shown), shown
+
+
+def test_toc_has_no_secrets_section():
+    assert "secrets" not in [t[0] for t in make_pdf.TOC]
+
+
+def test_feature_rows_keep_picture_and_text_together(printed):
+    rows = printed.eval_on_selector_all(".feat", "els => els.map(e => getComputedStyle(e).breakInside)")
+    assert rows and all(r == "avoid" for r in rows), rows

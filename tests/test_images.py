@@ -6,7 +6,7 @@ from page import ROOT, html, imgs
 IMG = ROOT / "public" / "img"
 NEW = [
     "bookgrow-home.jpg", "bookgrow-ai-summary.jpg", "bookgrow-ai-recommend.jpg",
-    "pyeobom-start.jpg", "pyeobom-models.jpg", "pyeobom-answer-1214.jpg",
+    "pyeobom-models.jpg", "pyeobom-answer-1214.jpg",
     "pyeobom-notfound.jpg", "pyeobom-request.jpg",
 ]
 

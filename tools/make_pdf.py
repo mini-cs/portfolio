@@ -23,13 +23,12 @@ OUT = PUBLIC / "portfolio.pdf"
 SITE = "https://portfolio.mini-cs.workers.dev"
 
 # (구역 id, 차례에 쓸 이름, 구역 제목, 새 쪽에서 시작하는지) — 제목은 웹 페이지 h2 글 그대로
-# 프로젝트와 실무 경험은 새 쪽에서 시작하고, 비밀 값 관리와 교육과 기술은 앞 구역에 이어 붙인다
+# 프로젝트와 실무 경험은 새 쪽에서 시작하고, 교육과 기술은 앞 구역에 이어 붙인다
 TOC = [
     ("bookgrow", "BookGrow", "BookGrow", True),
     ("pyeobom", "펴봄", "펴봄", True),
     ("princessmaker", "프린세스 메이커", "프린세스 메이커", True),
     ("internship", "효성전기 IT팀", "효성전기 IT팀 장기현장실습", True),
-    ("secrets", "비밀 값 관리", "비밀 값 관리", False),
     ("education", "교육과 기술", "교육과 기술", False),
 ]
 
