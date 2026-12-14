@@ -20,7 +20,7 @@ def test_small_headings_are_bolder_than_body(page):
     # 훑어볼 때 눈이 멈출 곳: 작은 소제목은 본문(400)보다 굵게
     page.set_viewport_size({"width": 1280, "height": 900})
     page.goto(PAGE.as_uri())
-    for sel in [".story h3", ".step h3", ".facts dt", ".name", ".sub"]:
+    for sel in [".story h3", ".facts dt", ".name", ".sub"]:
         w = page.eval_on_selector(sel, "el => getComputedStyle(el).fontWeight")
         assert int(w) >= 600, (sel, w)
     body = page.eval_on_selector(".story p", "el => getComputedStyle(el).fontWeight")
@@ -50,14 +50,6 @@ def test_no_horizontal_overflow(page, width):
     page.screenshot(path=str(SCREENS / f"{width}.png"), full_page=True)
 
 
-@pytest.mark.parametrize("width", [768, 1280])
-def test_secrets_steps_stack_in_one_column(page, width):
-    # 3단계 글이 1, 2단계보다 두 배 넘게 길어 세 칸으로 나누면 두 칸 절반이 비었다(최종 리뷰 2026-12-11)
-    page.set_viewport_size({"width": width, "height": 900})
-    page.goto(PAGE.as_uri())
-    cols = page.eval_on_selector(".steps", "el => getComputedStyle(el).gridTemplateColumns")
-    assert len(cols.split()) == 1, cols
-
 
 @pytest.mark.parametrize("width", [320, 375])
 def test_top_bar_links_do_not_overlap_on_phones(page, width):
@@ -65,7 +57,7 @@ def test_top_bar_links_do_not_overlap_on_phones(page, width):
     page.set_viewport_size({"width": width, "height": 800})
     page.goto(PAGE.as_uri())
     links = page.eval_on_selector_all(".bar nav a", "els => els.map(e => { const r = e.getBoundingClientRect(); return [e.innerText, r.left, r.right, e.scrollWidth, e.clientWidth]; })")
-    assert len(links) == 6
+    assert len(links) == 5
     for text, _l, _r, scroll_w, client_w in links:
         assert scroll_w <= client_w, (text, scroll_w, client_w)  # 글자가 제 상자 밖으로 넘치지 않는다
     for (_t1, _l1, r1, *_), (_t2, l2, *_rest) in zip(links, links[1:]):
@@ -122,3 +114,18 @@ def test_bar_name_stays_on_one_line_and_links_fit(page):
         )
         if nav[0] == "visible":
             assert nav[1] <= nav[2], (w, nav)
+
+
+def test_vertical_flow_arrow_is_centered(page):
+    # 멘토 12/11 41:54 "화살표 왼쪽에 있어요": 세로 흐름의 선과 화살촉을 상자 가운데로
+    page.set_viewport_size({"width": 375, "height": 900})
+    page.goto(PAGE.as_uri())
+    off = page.eval_on_selector("#pyeobom-flow li:nth-child(2)", """li => {
+        const r = li.getBoundingClientRect();
+        const s = getComputedStyle(li, '::before');
+        const a = getComputedStyle(li, '::after');
+        const line = parseFloat(s.left) + parseFloat(s.width) / 2;
+        const head = parseFloat(a.left) + (parseFloat(a.borderLeftWidth) + parseFloat(a.borderRightWidth)) / 2;
+        return [Math.abs(line - r.width / 2), Math.abs(head - r.width / 2)];
+    }""")
+    assert off[0] <= 2 and off[1] <= 2, off

@@ -4,7 +4,7 @@ from page import anchors, banned_in, html, imgs, page_text, section_html, sectio
 from test_typography import contrast
 
 TOKENS = {"paper": "#ffffff", "ink": "#000000", "body": "#333333", "faint": "#666666", "line": "#e2e2e2", "pen": "#1f3fbf"}
-NAV = ["BookGrow", "펴봄", "프린세스 메이커", "효성전기", "비밀 값 관리", "교육과 기술"]
+NAV = ["BookGrow", "펴봄", "프린세스 메이커", "효성전기", "교육과 기술"]
 
 
 def root_block():
@@ -67,7 +67,7 @@ def test_intro_is_name_role_two_sentences_and_actions():
     assert not banned_in(t)
     acts = re.search(r'<div class="acts">(.*?)</div>', h, re.S).group(1)
     assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a>' in acts
-    assert ('<a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer" '
+    assert ('<a class="ext" href="https://github.com/mini-cs" '
             'aria-label="임종찬 GitHub 프로필">GitHub</a>') in acts
     assert '<a href="mailto:blackmindy@naver.com">메일</a>' in acts
 

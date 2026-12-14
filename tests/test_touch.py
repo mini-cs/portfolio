@@ -11,9 +11,9 @@ sync_api = pytest.importorskip("playwright.sync_api")
 
 def test_every_figure_image_opens_full_size():
     figs = [f for f in re.findall(r"<figure[^>]*>(.*?)</figure>", html(), re.S) if "<img" in f]
-    assert len(figs) == 5
+    assert len(figs) == 9
     for f in figs:
-        m = re.search(r'<a href="(img/[^"]+)" target="_blank" rel="noopener noreferrer">\s*<img [^>]*src="([^"]+)"', f)
+        m = re.search(r'<a href="(img/[^"]+)">\s*<img [^>]*src="([^"]+)"', f)
         assert m, f[:80]
         assert m.group(1) == m.group(2)
 

@@ -37,12 +37,3 @@ def test_pretendard_is_bundled_with_the_page():
         assert (FONT_CSS.parent / u).exists(), u
     assert (PUBLIC / "fonts" / "LICENSE.txt").exists()
     assert re.search(r'--sans:\s*"Pretendard Variable", "Pretendard",', html())
-
-
-def test_step_labels_are_not_monospace_and_have_no_dash_chains():
-    rule = re.search(r"\.step-label \{[^}]*\}", html()).group(0)
-    assert "var(--mono)" not in rule
-    labels = re.findall(r'<p class="step-label">(.*?)</p>', html())
-    assert len(labels) == 3
-    for label in labels:
-        assert " — " not in label

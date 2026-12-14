@@ -10,8 +10,8 @@ PUBLIC = PAGE.parent
 
 SHOTS = {
     # 섹션: (그림 파일, 캡션에 꼭 들어갈 말)
-    "pyeobom": ("img/pyeobom-answer.jpg", ["2026.12.04", "4.0 kg", "38쪽"]),
-    "bookgrow": ("img/bookgrow-search.jpg", ["개발 중", "국립중앙도서관 API", "네이버 API"]),
+    "pyeobom": ("img/pyeobom-answer-1214.jpg", ["2026.12.14", "4 kg", "22쪽"]),
+    "bookgrow": ("img/bookgrow-home.jpg", ["개발 중", "팀 포트폴리오"]),
     "princessmaker": ("img/princessmaker-console.png", ["2026.12.04", "DB 없이", "예시"]),
 }
 

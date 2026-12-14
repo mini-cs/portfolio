@@ -9,6 +9,7 @@
 <style>
 /*
   2026-12-11 다시 다듬음(notes/2026-12-11-redesign-design.md)
+  2026-12-14 서비스 소개서 모양: 프로젝트마다 화면과 한두 문장으로 된 기능 줄(notes/2026-12-14-service-intro-design.md)
   흰 바탕 하나, 포인트 색은 파란 펜(--pen) 하나만 그림 강조 단계와 키보드 포커스에 쓴다
   제목은 한 가지 굵기(700), 소제목 600, 본문 400. 칩, 숫자 칸, 명함 카드, 두 톤 제목은 쓰지 않는다
   글꼴: Pretendard 공식 동적 서브셋 파일을 fonts/에 함께 둔다(설치 안 된 Windows에서 맑은 고딕으로 바뀌지 않게)
@@ -78,7 +79,6 @@ main > section + section { border-top: 1px solid var(--line); }
 .facts dt { flex: none; width: 2.6em; font-weight: 600; color: var(--ink); }
 .facts dd { margin: 0; color: var(--body); }
 .facts dd a { margin-right: 16px; color: var(--ink); }
-.note { margin-top: 14px; font-size: 15px; color: var(--faint); }
 
 
 /* 프로젝트 본문 */
@@ -87,9 +87,6 @@ main > section + section { border-top: 1px solid var(--line); }
 .story h3 { font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; margin-top: 40px; }
 .story h3:first-child { margin-top: 0; }
 .story p { margin-top: 10px; font-size: 17px; line-height: 1.75; color: var(--body); }
-.why { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.why li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.7; color: var(--body); }
-.why b { display: block; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
 figure { margin: 24px 0 0; }
 figure img { display: block; max-width: 100%; height: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 12px; }
 figcaption { margin-top: 8px; font-size: 15px; color: var(--faint); }
@@ -98,15 +95,19 @@ figcaption { margin-top: 8px; font-size: 15px; color: var(--faint); }
 .shot img.phone { width: 320px; }
 .shot figcaption { margin-top: 12px; max-width: 40em; }
 
-/* 비밀 값 관리 */
-.steps { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 48px; border: 1px solid #d6d3cd; }
-.step { padding: 24px 24px 28px; background: #fff; }
-.step + .step { border-top: 1px solid #d6d3cd; }
-.step-label { font-size: 15px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.step-label .n { color: var(--ink); font-weight: 600; margin-right: 6px; }
-.step h3 { font-size: 19px; font-weight: 600; margin-top: 14px; }
-.step p { margin-top: 10px; font-size: 15px; color: var(--body); }
-.footnote { margin-top: 16px; font-size: 15px; color: var(--faint); max-width: 52em; }
+/* 기능 줄: 화면 한 장과 한두 문장(2026-12-14). 넓은 화면에서는 나란히, 좁은 화면에서는 위아래 */
+.story > .feat { max-width: 920px; display: grid; gap: 18px 40px; align-items: start; margin-top: 64px; }
+.story > .feat:first-child { margin-top: 0; }
+.story > .feat + h3 { margin-top: 72px; }
+.feat-pic { margin: 0; }
+.feat-pic img { width: 100%; max-width: 280px; padding: 0; }
+.feat.wide .feat-pic img { max-width: 100%; }
+.feat-txt p:first-of-type { margin-top: 12px; }
+@media (min-width: 768px) {
+  .story > .feat { grid-template-columns: 280px minmax(0, 1fr); }
+  .story > .feat.wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+.totop { display: inline-block; margin-top: 56px; padding: 6px 0; font-size: 15px; color: var(--faint); }
 
 /* 현장실습, 교육과 기술 */
 .list { margin: 40px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); max-width: 760px; }
@@ -207,8 +208,8 @@ figure.diagram { margin: 24px 0 0; max-width: 680px; }
 figure.diagram:has(.flow.row) { max-width: 880px; }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
 .flow li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--paper); font-size: 15px; }
-.flow li + li::before { content: ""; position: absolute; left: 24px; top: -21px; width: 1px; height: 20px; background: var(--faint); }
-.flow li + li::after { content: ""; position: absolute; left: 21px; top: -7px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--faint); }
+.flow li + li::before { content: ""; position: absolute; left: calc(50% - .5px); top: -21px; width: 1px; height: 20px; background: var(--faint); }
+.flow li + li::after { content: ""; position: absolute; left: calc(50% - 4px); top: -7px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--faint); }
 .flow b { font-weight: 600; color: var(--ink); }
 .flow span { color: var(--body); line-height: 1.6; }
 .flow li.pen { border: 2px solid var(--pen); }
@@ -226,11 +227,11 @@ footer p { margin: 0; }
 .contact a { margin-right: 16px; color: var(--body); }
 @media print {
   @page { size: A4; margin: 14mm 14mm 16mm; }
-  .bar, .tiles, .acts { display: none !important; }
+  .bar, .tiles, .acts, .totop { display: none !important; }
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .band { padding: 36px 0 !important; }
   #intro { padding-top: 0 !important; }
-  figure, .step, .list li, .skills li, .flow li, .why li { break-inside: avoid; }
+  figure, .feat, .list li, .skills li, .flow li { break-inside: avoid; }
   .story h3, .title, .sub { break-after: avoid; }
   #bookgrow, #pyeobom, #princessmaker, #internship { break-before: page; }
   a { text-decoration: none; }
@@ -245,7 +246,6 @@ footer p { margin: 0; }
     <a href="#pyeobom">펴봄</a>
     <a href="#princessmaker">프린세스 메이커</a>
     <a href="#internship">효성전기</a>
-    <a href="#secrets">비밀 값 관리</a>
     <a href="#education">교육과 기술</a>
   </nav>
 </header>
@@ -256,16 +256,16 @@ footer p { margin: 0; }
       <p class="role">사내 시스템, 웹 서비스, AI 서비스를 만들어 본 개발자</p>
       <div class="intro-row">
         <p class="intro">효성전기 IT팀 현장실습에서 사내 조회 프로그램을 운영 서버에 반영했고, BookGrow에서는 5명 팀의 팀장으로 DB 설계와 자동 배포를 맡았습니다. 지금은 가전 설명서 Q&amp;A 서비스 펴봄을 직접 운영하고 있습니다.</p>
-        <div class="acts"><a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a><a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer" aria-label="임종찬 GitHub 프로필">GitHub</a><a href="mailto:blackmindy@naver.com">메일</a></div>
+        <div class="acts"><a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a><a class="ext" href="https://github.com/mini-cs" aria-label="임종찬 GitHub 프로필">GitHub</a><a href="mailto:blackmindy@naver.com">메일</a></div>
       </div>
     </div>
   </section>
 
   <nav class="tiles" aria-label="프로젝트 바로가기">
     <a class="tile t-bookgrow" href="#bookgrow"><span class="pic"><img src="img/bookgrow-search.jpg" alt="BookGrow 도서 검색 화면" width="858" height="660"></span><span class="txt"><b>BookGrow</b><span>Spring Boot 독서 관리 서비스, 5명 팀 팀장</span><span class="when">2026.02~2026.04</span></span></a>
-    <a class="tile t-pyeobom" href="#pyeobom"><span class="pic"><img src="img/pyeobom-answer.jpg" alt="펴봄 모바일 답변 화면" width="375" height="652"></span><span class="txt"><b>펴봄</b><span>설명서 Q&amp;A 서비스, 개인 운영</span><span class="when">2026.10~2026.12, 운영 중</span></span></a>
+    <a class="tile t-pyeobom" href="#pyeobom"><span class="pic"><img src="img/pyeobom-answer-1214.jpg" alt="펴봄 모바일 답변 화면" width="390" height="844"></span><span class="txt"><b>펴봄</b><span>설명서 Q&amp;A 서비스, 개인 운영</span><span class="when">2026.10~2026.12, 운영 중</span></span></a>
     <a class="tile t-princess" href="#princessmaker"><span class="pic"><img src="img/princessmaker-console.png" alt="프린세스 메이커 콘솔 시작 화면" width="829" height="671"></span><span class="txt"><b>프린세스 메이커</b><span>Java와 Oracle 콘솔 게임, 4명 팀 팀장</span><span class="when">2026.01</span></span></a>
-    <a class="tile t-hyosung" href="#internship"><span class="pic"><span class="mini"><span>로컬</span><span>테스트 서버</span><span class="on">운영 서버</span></span><span class="stack">전자정부프레임워크, MyBatis, Oracle</span></span><span class="txt"><b>효성전기 IT팀</b><span>협력업체 조회 프로그램 개발, 운영 서버 반영</span><span class="when">2023.09~2023.12</span></span></a>
+    <a class="tile t-hyosung" href="#internship"><span class="pic"><span class="mini"><span>로컬</span><span>테스트 서버</span><span class="on">운영 서버</span></span><span class="stack">전자정부프레임워크, MyBatis, Oracle</span></span><span class="txt"><b>효성전기 IT팀</b><span>협력사 조회 프로그램 개발, 운영 서버 반영</span><span class="when">2023.09~2023.12</span></span></a>
   </nav>
   <section id="bookgrow" class="band">
     <div class="wrap">
@@ -275,24 +275,36 @@ footer p { margin: 0; }
         <div><dt>기간</dt><dd>2026.02~2026.04</dd></div>
         <div><dt>역할</dt><dd>팀장, 백엔드 개발과 DB 설계, 팀 5명</dd></div>
         <div><dt>기술</dt><dd>Java, Spring Boot, JPA, Spring Security, MySQL, AWS EC2, AWS S3, GitHub Actions</dd></div>
-        <div><dt>링크</dt><dd><a class="ext" href="https://github.com/2025-EST-BE-13/OMG" target="_blank" rel="noopener noreferrer" aria-label="BookGrow GitHub 저장소">GitHub</a> <a class="ext" href="https://app.notion.com/p/BookGrow-2f898ed17e8881c0bac0c173b9f7293a" target="_blank" rel="noopener noreferrer" aria-label="BookGrow Notion 페이지">Notion</a> <a class="ext" href="https://drive.google.com/file/d/1jdhhAwa8tlz5ZpeWbXC9OHKVh-jLbGBO/view" target="_blank" rel="noopener noreferrer" aria-label="BookGrow 시연 영상">시연 영상</a></dd></div>
+        <div><dt>링크</dt><dd><a class="ext" href="https://github.com/2025-EST-BE-13/OMG" aria-label="BookGrow GitHub 저장소">GitHub</a> <a class="ext" href="https://app.notion.com/p/BookGrow-2f898ed17e8881c0bac0c173b9f7293a" aria-label="BookGrow Notion 페이지">Notion</a> <a class="ext" href="https://drive.google.com/file/d/1jdhhAwa8tlz5ZpeWbXC9OHKVh-jLbGBO/view" aria-label="BookGrow 시연 영상">시연 영상</a></dd></div>
       </dl>
-      <p class="note">지금은 AWS 프리 티어 기간이 끝나 서비스 주소가 열리지 않습니다. 동작은 시연 영상으로 볼 수 있습니다.</p>
       <figure class="shot">
-        <a href="img/bookgrow-search.jpg" target="_blank" rel="noopener noreferrer"><img src="img/bookgrow-search.jpg" alt="BookGrow 도서 검색 화면, 바다로 검색한 결과 18권 목록" width="858" height="660"></a>
-        <figcaption>도서 검색 화면입니다. 팀 포트폴리오 자료에 있던 개발 중 캡처이고, 로컬 DB에 없는 책은 국립중앙도서관 API와 네이버 API 순서로 찾습니다.</figcaption>
+        <a href="img/bookgrow-home.jpg"><img src="img/bookgrow-home.jpg" alt="BookGrow 메인 화면, 오늘의 추천 도서와 좋아요 순 인기 도서 순위, 완독이 많은 책 차트" width="1400" height="532"></a>
+        <figcaption>메인 화면입니다. 오늘의 추천 도서와 좋아요 순 인기 도서, 완독이 많은 책을 한 화면에 보여 줍니다. 이 구역의 화면은 팀 포트폴리오 자료에 있던 개발 중 캡처입니다.</figcaption>
       </figure>
       <div class="story">
-        <h3>도서명을 직접 입력하던 독서기록에 검색 목록을 붙였습니다</h3>
-        <p>도서 검색은 회의에서 나온 불편에서 시작했습니다. 독서기록을 쓸 때 도서명을 정확히 입력해야 했고 DB에 있는 책도 표지 이미지 같은 정보가 빈 경우가 있었습니다. 저는 정확한 책을 고를 수 있도록 자동완성 대신 DB에서 비슷한 제목을 목록으로 보여 주자고 제안했고, 이틀 동안 DB 검색을 만들어 DB에 없거나 빈 정보는 네이버 API로 채워 저장하게 했습니다.</p>
-        <p>2차에서는 국립중앙도서관 API를 더해 로컬 DB와 국립중앙도서관 API, 네이버 API 순서로 찾는 3단계 흐름을 설계했고 구현은 팀원과 나눴습니다. 외부에서 찾은 책은 로컬 DB에 저장하고, 같은 책인지는 ISBN으로 먼저 보고 없으면 제목과 저자로 판단합니다. DB에 있는 책이라도 표지 이미지나 소개 글이 비어 있으면 같은 순서로 채웁니다. 검색 흐름은 <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/BookSearchService.java" target="_blank" rel="noopener noreferrer">BookSearchService</a>에, 두 API 연동은 <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NLService.java" target="_blank" rel="noopener noreferrer">NLService</a>와 <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/BookGrow/src/main/java/estcamp/site/bookgrow/service/NaverService.java" target="_blank" rel="noopener noreferrer">NaverService</a>에 있습니다. 앨런 AI를 연동한 줄거리 요약과 독서 이력에 따른 도서 3권 추천도 제가 구현했습니다.</p>
-        <h3>MySQL 테이블 14개를 설계하고 공공데이터를 옮겼습니다</h3>
-        <p>DB 설계를 맡아 처음 ERD에서 12개 테이블을 설계했고, 이후 게시판 테이블 2개를 더해 14개가 됐습니다. <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/tree/main/BookGrow/src/main/java/estcamp/site/bookgrow/entity" target="_blank" rel="noopener noreferrer">엔티티 14개</a>를 모두 처음 작성했고 도서 데이터는 공공데이터 JSON을 파싱해 DB로 옮겼습니다.</p>
-        <figure>
-          <a href="img/bookgrow-erd.jpg" target="_blank" rel="noopener noreferrer"><img src="img/bookgrow-erd.jpg" alt="BookGrow 설계 단계 ERD, USERS 테이블을 가운데 두고 도서 정보와 독서 기록, 서재, 소셜 계정 테이블이 이어진 12개 테이블" width="1200" height="908"></a>
-          <figcaption>설계 단계 ERD입니다. 이후 게시판 테이블 2개를 더해 14개가 됐습니다.</figcaption>
-        </figure>
-        <h3>push하면 서버까지 자동으로 배포되게 연결했습니다</h3>
+        <div class="feat wide">
+          <figure class="feat-pic"><a href="img/bookgrow-search.jpg"><img src="img/bookgrow-search.jpg" alt="BookGrow 도서 검색 화면, 바다로 검색한 결과 목록" width="858" height="660"></a></figure>
+          <div class="feat-txt">
+            <h3>키워드만 입력해도 후보 도서를 먼저 보여 주는 3단계 검색</h3>
+            <p>독서기록을 쓰려면 도서명을 정확히 입력해야 했고 DB에 있는 책도 표지나 소개가 비어 있는 경우가 있었습니다. 그래서 키워드만 입력해도 DB에서 후보 도서를 먼저 제시하는 검색을 제안하고 로컬 DB와 국립중앙도서관 API, 네이버 API 순서로 찾는 3단계 검색 흐름을 설계하고 구현했습니다.</p>
+            <p>앞 단계에서 찾지 못한 책과 비어 있는 표지와 소개는 다음 단계에서 채웁니다. API로 찾은 책은 ISBN이나 정규화한 제목과 저자로 같은 책인지 확인해 DB에 저장하므로 검색이 쌓일수록 도서 DB도 함께 채워집니다.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <figure class="feat-pic"><a href="img/bookgrow-ai-recommend.jpg"><img src="img/bookgrow-ai-recommend.jpg" alt="BookGrow AI 독서 도우미의 취향 기반 추천 화면, 책장을 분석해 추천한 도서 목록" width="390" height="1150"></a></figure>
+          <div class="feat-txt">
+            <h3>책장을 바탕으로 한 개인화 도서 추천</h3>
+            <p>사용자가 책장에 담은 책 가운데 최대 10권의 제목과 저자, 장르, 완독 여부를 AI가 읽을 수 있는 문장으로 가공해 앨런 AI에 넘겼습니다. AI가 없는 책을 지어내지 않도록 실존 도서만 정해진 JSON 형식으로 돌려받게 프롬프트를 다듬었습니다.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <figure class="feat-pic"><a href="img/bookgrow-ai-summary.jpg"><img src="img/bookgrow-ai-summary.jpg" alt="BookGrow AI 독서 도우미의 줄거리 요약 화면, 검색해 고른 책의 줄거리를 요약한 답" width="454" height="1150"></a></figure>
+          <div class="feat-txt">
+            <h3>앨런 AI로 책 줄거리를 요약해 보여 줍니다</h3>
+            <p>같은 AI 독서 도우미에서 책을 검색해 고르면 앨런 AI가 그 책의 줄거리를 요약해 보여 줍니다. 줄거리 요약과 책장 기반 추천은 제가 구현했습니다.</p>
+          </div>
+        </div>
+        <h3>push하면 EC2까지 자동으로 배포되는 CI/CD</h3>
         <figure class="diagram" id="bookgrow-deploy">
           <ol class="flow row">
             <li><b>push</b><span>코드를 저장소에 올리면 배포가 시작됩니다</span></li>
@@ -300,12 +312,13 @@ footer p { margin: 0; }
             <li class="pen"><b>EC2로 jar 복사</b><span>BookGrow/target 아래 jar를 SCP로 서버에 보냅니다</span><em class="pen-note">복사 경로를 BookGrow/target으로 맞춤</em></li>
             <li><b>서버에서 다시 실행</b><span>SSH로 GitHub Secrets 값을 서버 환경 변수로 넘기고 쉘 스크립트로 애플리케이션을 다시 띄웁니다</span></li>
           </ol>
-          <figcaption>자동 배포 흐름입니다. 파란 테두리는 하위 폴더 때문에 어긋났던 경로를 맞춘 두 단계이고, 단계는 저장소의 <a class="ext" href="https://github.com/2025-EST-BE-13/OMG/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">deploy.yml</a>을 따랐습니다.</figcaption>
+          <figcaption>자동 배포 흐름입니다. 파란 테두리는 하위 폴더 때문에 어긋났던 경로를 맞춘 두 단계입니다.</figcaption>
         </figure>
-        <p>Spring Boot 프로젝트가 저장소 하위 폴더에 있어서 처음에는 빌드 위치와 jar 복사 경로가 맞지 않았습니다. Actions 러너에서 폴더 구조를 출력해 보고 두 경로를 맞췄고, 프로젝트가 끝날 때까지 이 자동 배포로 서버에 반영했습니다. DB 비밀번호와 API 키는 2026.03.23부터 GitHub Secrets에 두고 배포 때 서버 환경 변수로 넘겼습니다.</p>
+        <p>각자 만든 기능이 바로 서버에 반영되도록 GitHub Actions를 통해 EC2에 자동으로 배포하는 CI/CD를 구현했습니다. Spring Boot 프로젝트가 저장소 하위 폴더에 있어 처음에는 빌드 위치와 jar 경로가 어긋났는데 Actions 러너의 폴더 구조를 출력해 확인하며 두 경로를 맞췄습니다. API 키와 DB 접속 정보는 코드에서 분리해 GitHub Secrets로 관리했고, 프로젝트가 끝날 때까지 팀원 누구든 main에 push하면 서버에 자동으로 반영되었습니다.</p>
         <h3>팀장으로 일정과 코드 구조를 챙겼습니다</h3>
-        <p>일정은 제가 만든 WBS로 관리했고 2차 개발에서는 팀원들에게 그날 진행할 업무를 WBS에 갱신하도록 요청했습니다. 팀원 작업물 검토도 제 몫이었습니다. 마이페이지 컨트롤러가 Repository를 직접 호출하고 서비스에서 처리할 로직까지 맡고 있어 회의에서 지적했고, 팀원이 검색과 목표, 완독 상태를 바꾸는 로직을 서비스 계층으로 옮겼습니다.</p>
+        <p>WBS로 일정과 역할을 나누고 DB를 설계했습니다. 한 팀원의 마이페이지 컨트롤러가 Repository를 직접 호출하고 서비스가 맡아야 할 로직까지 담고 있어 회의에서 계층 구조의 문제를 짚었고, 팀원은 검색과 목표 수정, 완독 상태 변경 로직을 서비스 계층으로 옮겼습니다.</p>
       </div>
+      <a class="totop" href="#intro">맨 위로</a>
     </div>
   </section>
 
@@ -317,13 +330,35 @@ footer p { margin: 0; }
         <div><dt>기간</dt><dd>2026.10.27~2026.12.01, 2차 개발까지 마치고 운영 중</dd></div>
         <div><dt>역할</dt><dd>개인 프로젝트, 기획과 개발, 평가</dd></div>
         <div><dt>기술</dt><dd>Python, FastAPI, OpenAI API, Neon Postgres, pgvector, Supabase, Vercel</dd></div>
-        <div><dt>링크</dt><dd><a class="ext" href="https://pyeobom.help" target="_blank" rel="noopener noreferrer">pyeobom.help</a> <a class="ext" href="https://github.com/mini-cs/pyeobom" target="_blank" rel="noopener noreferrer" aria-label="펴봄 GitHub 저장소">GitHub</a> <a class="ext" href="https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c" target="_blank" rel="noopener noreferrer" aria-label="펴봄 Notion 페이지">Notion</a> <a class="ext" href="https://docs.google.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view" target="_blank" rel="noopener noreferrer" aria-label="펴봄 시연 영상">시연 영상</a></dd></div>
+        <div><dt>링크</dt><dd><a class="ext" href="https://pyeobom.help">pyeobom.help</a> <a class="ext" href="https://github.com/mini-cs/pyeobom" aria-label="펴봄 GitHub 저장소">GitHub</a> <a class="ext" href="https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c" aria-label="펴봄 Notion 페이지">Notion</a> <a class="ext" href="https://docs.google.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view" aria-label="펴봄 시연 영상">시연 영상</a></dd></div>
       </dl>
       <figure class="shot">
-        <a href="img/pyeobom-answer.jpg" target="_blank" rel="noopener noreferrer"><img class="phone" src="img/pyeobom-answer.jpg" alt="펴봄 모바일 답변 화면: 이불 코스 질문에 대한 답과 사용설명서 38쪽 근거 원문" width="375" height="652"></a>
-        <figcaption>2026.12.04에 찍은 실제 모바일 답변 화면입니다. 이불 코스를 묻자 최대 용량 4.0 kg을 소수점까지 답하고, 근거로 사용설명서 38쪽 원문을 펼쳐 보여 줍니다.</figcaption>
+        <a href="img/pyeobom-answer-1214.jpg"><img class="phone" src="img/pyeobom-answer-1214.jpg" alt="펴봄 운영 화면, 이불 코스의 최대 용량을 묻자 4 kg이라고 답하고 사용설명서 22쪽 원문을 펼친 모습" width="390" height="844"></a>
+        <figcaption>2026.12.14에 찍은 운영 화면입니다. LG 드럼세탁기에서 이불 코스의 최대 용량을 묻자 4 kg이라고 답하고, 근거로 사용설명서 22쪽 원문을 펼쳐 보여 줍니다.</figcaption>
       </figure>
       <div class="story">
+        <div class="feat">
+          <figure class="feat-pic"><a href="img/pyeobom-models.jpg"><img src="img/pyeobom-models.jpg" alt="펴봄 세탁기 모델 고르기 화면, 삼성과 LG 세탁기 모델 목록" width="390" height="844"></a></figure>
+          <div class="feat-txt">
+            <h3>고른 모델의 설명서에서만 근거를 찾습니다</h3>
+            <p>설명서는 제조사 약관을 확인해 자동 수집 대신 공식 사이트에서 직접 받아 넣었고 원본은 공개하지 않습니다. 답마다 근거 쪽을 보여 주도록 설명서 PDF를 쪽을 넘지 않는 800자 조각으로 나누고 100자씩 겹쳐 OpenAI text-embedding-3-small로 벡터화한 뒤 Neon Postgres의 pgvector에 원문과 함께 저장했습니다.</p>
+            <p>질문도 같은 임베딩 모델로 벡터화해 사용자가 고른 제품의 설명서 조각 가운데 코사인 거리가 가장 가까운 5개를 찾습니다.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <figure class="feat-pic"><a href="img/pyeobom-notfound.jpg"><img src="img/pyeobom-notfound.jpg" alt="펴봄 찾지 못함 화면, 설명서에 없는 중고 판매 가격 질문에 공식 고객센터를 안내한 답" width="390" height="844"></a></figure>
+          <div class="feat-txt">
+            <h3>설명서에 없으면 지어내지 않고 모른다고 답합니다</h3>
+            <p>짧은 답과 인용만 고르면 되는 답변은 상위 AI 모델보다 가격이 20분의 1인 gpt-6-luna로 만들고, 인용문이 실제로 찾은 조각에 있는지 코드로 검사합니다. 어긋나면 한 번 더 묻고 또 어긋나면 찾지 못했다고 답하며 공식 고객센터를 안내합니다.</p>
+          </div>
+        </div>
+        <div class="feat">
+          <figure class="feat-pic"><a href="img/pyeobom-request.jpg"><img src="img/pyeobom-request.jpg" alt="펴봄 모델 요청 로그인 화면, 이메일 코드와 Google 계정으로 로그인하는 창" width="390" height="844"></a></figure>
+          <div class="feat-txt">
+            <h3>없는 모델은 로그인해서 요청합니다</h3>
+            <p>2차 개발에서 더한 기능입니다. 모델 추가 요청이 무분별하게 들어오지 않도록 Supabase 인증으로 로그인한 사용자만 요청하게 했습니다. 요청 테이블에는 RLS를 걸어 자기 요청만 보게 하고, 최근 24시간 요청 개수 제한은 요청이 동시에 들어와도 넘지 않도록 DB 트리거로 막았습니다. 요청이 들어오거나 상태가 바뀌면 메일로 알려 줍니다.</p>
+          </div>
+        </div>
         <h3>질문 하나가 답이 되기까지</h3>
         <figure class="diagram" id="pyeobom-flow">
           <ol class="flow">
@@ -334,24 +369,15 @@ footer p { margin: 0; }
             <li><b>답변</b><span>OpenAI가 근거 조각과 인용을 함께 냅니다</span></li>
             <li class="pen"><b>근거 검증</b><span>인용이 찾은 조각에 그대로 있는지 검사합니다. 어긋나면 한 번 더 묻고 또 어긋나면 찾지 못했다고 답합니다</span><em class="pen-note">지어낸 답을 막는 단계</em></li>
           </ol>
-          <figcaption>질문 하나가 답이 되기까지의 흐름입니다. 파란 테두리는 지어낸 답을 막으려고 넣은 단계입니다. 설명서 PDF와 공식 가이드는 미리 조각으로 나눠 임베딩해 DB에 넣어 두었고, LangChain 없이 직접 구성했습니다.</figcaption>
+          <figcaption>질문 하나가 답이 되기까지의 흐름입니다. 파란 테두리는 지어낸 답을 막으려고 넣은 단계입니다.</figcaption>
         </figure>
-        <h3>기술마다 고른 이유와 포기한 점을 결정기록에 남겼습니다</h3>
-        <ul class="why">
-          <li><b>FastAPI와 Vercel</b> RAG에 필요한 설명서 전처리와 평가를 Python으로 하기 때문에 서버도 같은 언어인 FastAPI로 만들었습니다. 화면과 서버를 나눠 API 키는 서버 환경 변수에만 둡니다. 대신 화면 프레임워크의 편의 기능은 쓰지 않습니다. 근거는 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/004-%EA%B8%B0%EC%88%A0-%EA%B5%AC%EC%A1%B0.md" target="_blank" rel="noopener noreferrer">결정기록 004</a>에 있습니다.</li>
-          <li><b>Neon Postgres와 pgvector</b> 설명서 조각, 임베딩, 모델 정보를 한 DB에 두면 고른 모델의 설명서에서만 찾는 조건을 SQL 한 줄로 걸 수 있습니다. 로컬 벡터 DB는 Vercel 함수에서 영구 저장이 되지 않아 뺐습니다. 무료 플랜은 쓰지 않으면 잠들어서 첫 요청 때 깨어나는 데 약 0.8초가 걸리는 점은 감수했습니다. 근거는 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/005-%EA%B2%80%EC%83%89-%EB%8D%B0%EC%9D%B4%ED%84%B0.md" target="_blank" rel="noopener noreferrer">결정기록 005</a>에 있습니다.</li>
-          <li><b>Supabase Auth</b> 인증 코드 만료나 시도 횟수 제한 같은 보안 코드를 직접 짜지 않고 캠프에서 배운 Supabase와 RLS를 그대로 쓰려고 골랐습니다. 대신 설명서는 Neon에, 계정과 요청은 Supabase에 두어 DB가 둘이 됐습니다. 근거는 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/043-2%EC%B0%A8-%EA%B5%AC%EC%A1%B0%EC%99%80-DB-%EC%97%B0%EA%B2%B0-%EA%B7%9C%EC%B9%99.md" target="_blank" rel="noopener noreferrer">결정기록 043</a>에 있습니다.</li>
-        </ul>
         <h3>응답 시간을 약 7.8초에서 2.7초로 줄였습니다</h3>
-        <p>배포한 뒤 응답이 느렸을 때는 무엇을 바꿀지 정하기 전에 단계별 시간을 먼저 쟀습니다. 서버 함수와 DB가 서로 다른 지역에 있어 DB 연결에만 약 4초가 걸리고 있었습니다. 함수를 DB와 같은 싱가포르 지역으로 옮겨 DB 연결을 약 45ms로 줄였고, 평균 응답 시간은 약 7.8초에서 2.7초가 됐습니다. 근거는 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/018-%EB%B0%B0%ED%8F%AC-%EC%A7%80%EC%97%AD.md" target="_blank" rel="noopener noreferrer">결정기록 018</a>에 있습니다.</p>
-        <h3>2차에서는 사용자가 원하는 모델을 요청하는 기능을 더했습니다</h3>
-        <p>로그인은 메일 코드와 구글 계정으로 합니다. 요청 테이블에는 RLS로 행 단위 보안을 걸어 로그인한 사용자가 자기 요청만 읽게 했고 같은 모델을 두 번 요청하지 못하도록 유니크 제약을 걸었습니다. 최근 24시간 요청 개수 제한은 요청이 동시에 들어와도 넘지 않도록 DB 트리거로 막았습니다. 요청이 들어오거나 상태가 바뀌면 데이터베이스 웹훅이 Resend로 메일을 보내고, 요청 #44로 LG 드럼세탁기 FX21을 더해 운영 모델이 4개가 됐습니다.</p>
-        <p>배포 뒤 정기 작업이 403 권한 오류로 실패했을 때는 같은 실패를 연결 테스트로 먼저 재현했습니다. 서버 계정에 테이블 읽기 권한이 없던 것이 원인이었고 권한은 꼭 필요한 읽기 하나만 주기로 정해 반영했습니다. 다음 정기 실행은 모두 성공했습니다.</p>
-        <h3>사람이 판정한 25문항 중 22문항을 맞혔습니다</h3>
-        <p>30문항 평가에서 답이 있는 25문항 중 22문항을 맞혔고 답이 없어야 하는 함정 5문항에서는 지어낸 답이 한 번도 나오지 않았습니다. 2026년 11월에 제가 직접 판정한 결과입니다. 정답을 원문과 대조하다가 PDF를 글자로 바꾸는 도구가 kg 값의 소수점을 지운 것을 찾았고, 추출 도구 4개를 다시 비교해 소수점을 지키는 pypdfium2로 바꿨습니다. 과정은 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EA%B2%B0%EC%A0%95%EA%B8%B0%EB%A1%9D/016-%EC%B6%94%EC%B6%9C-%EB%8F%84%EA%B5%AC-%EC%84%A0%ED%83%9D.md" target="_blank" rel="noopener noreferrer">결정기록 016</a>에 남겼습니다.</p>
-        <h3>설계와 판정은 제가 맡고 구현은 AI 코딩 도구와 함께 했습니다</h3>
-        <p>설계 결정과 운영 DB 변경 SQL 실행, 결과 판정은 제가 맡았고 구현과 테스트는 AI 코딩 도구인 Claude Code와 함께 했습니다. 기능마다 브랜치를 나눠 PR로 합쳤고 Claude와 정한 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/%EC%9E%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.md" target="_blank" rel="noopener noreferrer">작업 가이드라인</a>에 따라 개발했습니다. AI가 틀린 곳은 날짜와 함께 <a class="ext" href="https://github.com/mini-cs/pyeobom/blob/main/docs/AI-%EC%8B%A4%EC%88%98-%EA%B8%B0%EB%A1%9D.md" target="_blank" rel="noopener noreferrer">AI 실수 기록</a>에 남겼습니다.</p>
+        <p>구간별 소요 시간을 계측해 서버 함수와 DB의 리전 불일치로 DB 연결에만 약 4초가 걸리던 병목을 찾았고, 리전을 맞춰 평균 응답 시간을 약 7.8초에서 2.7초로 줄였습니다.</p>
+        <h3>AI가 만든 변경은 테스트와 미리보기, 승인을 거쳐 운영에 나갑니다</h3>
+        <p>계획과 검토는 채팅 Claude와 함께 하고 구현은 Claude Code에 맡겼습니다. AI가 짠 코드를 검증할 수 있도록 실패하는 테스트를 먼저 커밋한 뒤 구현하게 했고, 코드는 main에 직접 커밋하지 않고 기능마다 PR을 따로 열어 화면이 바뀐 변경은 Vercel 미리보기 배포에서 먼저 확인한 뒤 제가 승인한 것만 병합했습니다.</p>
+        <p>키 값과 .env 파일, 메일 주소가 새로 들어가면 push를 막는 점검은 Claude Code의 push 직전 훅과 GitHub PR의 CI에서 똑같이 돕니다. 설계 결정과 결과 판정, 되돌리기 어려운 운영 DB 변경 SQL 실행은 제가 맡았습니다.</p>
       </div>
+      <a class="totop" href="#intro">맨 위로</a>
     </div>
   </section>
 
@@ -363,24 +389,19 @@ footer p { margin: 0; }
         <div><dt>기간</dt><dd>2026.01</dd></div>
         <div><dt>역할</dt><dd>팀장, 총괄과 화면 코드와 DB 접근 코드 개발, DB 설계와 기획, 팀 4명</dd></div>
         <div><dt>기술</dt><dd>Java, Oracle, JDBC, MVC 구조</dd></div>
-        <div><dt>링크</dt><dd><a class="ext" href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java" target="_blank" rel="noopener noreferrer" aria-label="프린세스 메이커 GitHub 저장소">GitHub</a> <a class="ext" href="https://drive.google.com/file/d/1lNuPwulXkdzGljxSCBKSNlnScTQvGTa2/view" target="_blank" rel="noopener noreferrer" aria-label="프린세스 메이커 시연 영상">시연 영상</a></dd></div>
+        <div><dt>링크</dt><dd><a class="ext" href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java" aria-label="프린세스 메이커 GitHub 저장소">GitHub</a> <a class="ext" href="https://drive.google.com/file/d/1lNuPwulXkdzGljxSCBKSNlnScTQvGTa2/view" aria-label="프린세스 메이커 시연 영상">시연 영상</a></dd></div>
       </dl>
-      <p class="note">지금은 교육 과정용 DB가 종료되어 회원가입과 로그인, 저장이 동작하지 않습니다. 동작은 시연 영상으로 볼 수 있습니다.</p>
       <figure class="shot">
-        <a href="img/princessmaker-console.png" target="_blank" rel="noopener noreferrer"><img src="img/princessmaker-console.png" alt="프린세스 메이커 콘솔 화면: PRINCESS 아스키아트 시작 화면과 체력, 지능, 부담, 자금이 나온 상태창" width="829" height="671"></a>
+        <a href="img/princessmaker-console.png"><img src="img/princessmaker-console.png" alt="프린세스 메이커 콘솔 화면: PRINCESS 아스키아트 시작 화면과 체력, 지능, 부담, 자금이 나온 상태창" width="829" height="671"></a>
         <figcaption>시작 화면과 첫 달 상태창입니다. 저장소 코드를 2026.12.04에 DB 없이 실행한 출력을 터미널 모양으로 옮겼고, 캐릭터 이름 프린세스는 예시로 넣은 값입니다.</figcaption>
       </figure>
       <div class="story">
         <h3>게임 진행 상황을 DB에 저장하고 다시 불러오게 했습니다</h3>
-        <p>한 달씩 교육과 아르바이트, 휴식을 고르며 스탯이 바뀌는 게임이라 캐릭터 상태를 저장하고 이어서 할 수 있어야 했습니다. MVC로 화면 코드와 DB 접근 코드를 나누고 Oracle 테이블 4개를 설계했습니다.</p>
-        <figure>
-          <a href="img/princessmaker-erd.png" target="_blank" rel="noopener noreferrer"><img src="img/princessmaker-erd.png" alt="프린세스 메이커 ERD: 회원 USER, 딸 Daughter, 엔딩 Ending, 엔딩목록 EndingList 테이블 4개와 관계" width="562" height="382"></a>
-          <figcaption>회원, 딸 캐릭터, 엔딩, 엔딩목록 테이블 4개입니다.</figcaption>
-        </figure>
+        <p>한 달씩 교육과 아르바이트, 휴식을 고르며 스탯이 바뀌는 게임이라 캐릭터 상태를 저장하고 이어서 할 수 있어야 했습니다. MVC로 화면 코드와 DB 접근 코드를 나누고 회원과 캐릭터, 엔딩을 담는 Oracle 테이블을 설계했습니다.</p>
         <h3>회원가입부터 엔딩까지 DB와 이어지는 게임을 완성해 발표했습니다</h3>
-        <p>회원가입과 로그인, 캐릭터 저장과 불러오기, 스탯에 따라 달라지는 엔딩이 동작했습니다. 엔딩 화면은 DB에 저장한 아스키아트를 출력했고 결과는 시연 영상으로 발표했습니다.</p>
-        <p>DB 접근 코드인 <a class="ext" href="https://github.com/mini-cs/EST_Miniproject_PrincessMaker_w_Java/tree/main/princessMaker/src/DAO" target="_blank" rel="noopener noreferrer">DAO 파일 5개</a>는 제가 작성하고 고쳤습니다.</p>
+        <p>회원가입과 로그인, 캐릭터 저장과 불러오기, 스탯에 따라 달라지는 엔딩이 동작했습니다. 엔딩 화면은 DB에 저장한 아스키아트를 출력했고 결과는 시연 영상으로 발표했습니다. DB 접근 코드인 DAO는 제가 작성하고 고쳤습니다.</p>
       </div>
+      <a class="totop" href="#intro">맨 위로</a>
     </div>
   </section>
 
@@ -391,7 +412,7 @@ footer p { margin: 0; }
       <dl class="facts">
         <div><dt>기간</dt><dd>2023.09~2023.12</dd></div>
         <div><dt>역할</dt><dd>IT팀 실습생</dd></div>
-        <div><dt>기술</dt><dd>전자정부프레임워크, MyBatis, Oracle, 다우오피스 Works 앱 제작 기능</dd></div>
+        <div><dt>기술</dt><dd>전자정부프레임워크, MyBatis, Oracle</dd></div>
       </dl>
       <figure class="diagram" id="hyosung-release">
         <ol class="flow row3">
@@ -399,56 +420,31 @@ footer p { margin: 0; }
           <li><b>테스트 서버</b><span>테스트 서버에서 다시 확인</span></li>
           <li><b>운영 서버</b><span>구매팀이 쓰는 시스템에 반영</span></li>
         </ol>
-        <figcaption>협력업체 조회 프로그램이 운영 서버까지 간 순서입니다.</figcaption>
+        <figcaption>협력사 조회 프로그램이 운영 서버까지 간 순서입니다.</figcaption>
       </figure>
       <div class="story">
         <div class="progs">
           <div class="prog">
-            <h3>협력업체 조회 프로그램을 개발해 운영 서버에 반영했습니다</h3>
-            <p>구매팀이 협력업체 정보를 찾아볼 때 쓰는 사내 조회 프로그램입니다. 전자정부프레임워크와 MyBatis, Oracle로 된 사내 시스템에 들어갔습니다.</p>
+            <h3>협력사 정보를 통합 조회하는 프로그램을 운영 서버에 반영했습니다</h3>
+            <p>구매팀이 협력사 정보를 찾아볼 때 쓰는 사내 프로그램입니다. 전자정부프레임워크와 MyBatis, Oracle로 된 기존 시스템의 구조를 따랐습니다.</p>
             <ul class="list">
-          <li>사내 시스템에 맞추려고 기존 쿼리 구조를 파악해 조회 SQL을 MyBatis 매퍼에 직접 작성했습니다.</li>
-          <li>구매팀원이 직접 보고 준 피드백으로 화면을 다듬었고 반영 뒤에는 출력 화면의 글자 크기와 간격, 박스 크기, 보여 주는 순서를 스스로 다시 조정했습니다.</li>
-          <li>사내 e-Pro 시스템의 협력업체 정보 변경 건을 UPDATE 쿼리로 처리하고 반영 결과를 확인했습니다.</li>
-          <li>수정한 프로그램에서 데이터가 나오지 않는 원인을 SQL 누락으로 찾아 보완했습니다.</li>
-        </ul>
+              <li>여러 테이블에 분산된 협력사 정보를 스칼라 서브쿼리로 결합해 하나의 쿼리로 통합 조회하고 다양한 검색 조건을 지원하도록 MyBatis 매퍼에 SQL을 직접 작성했습니다.</li>
+              <li>반영 뒤 프로그램을 다시 다듬고 테스트 서버에서 검증하던 중 조회 결과가 누락되는 결함을 발견해 쿼리를 추적하고 MyBatis 매퍼를 보완한 뒤 재검증을 거쳐 반영했습니다.</li>
+              <li>협력사 정보 변경 요청에 맞춰 e-Pro 시스템의 협력사 테이블에서 변경 대상을 특정하고 UPDATE 쿼리로 반영한 뒤 결과를 확인했습니다.</li>
+            </ul>
           </div>
           <div class="prog">
-            <h3>전산기기 관리 앱을 만들어 기기 400대 이상을 등록했습니다</h3>
-            <p>그룹웨어 다우오피스 Works의 앱 제작 기능으로 만든 사내 PC와 전자기기 관리 앱입니다. 기기 관리 담당인 제가 직접 쓸 앱이었습니다.</p>
+            <h3>흩어진 IT 자산 관리를 앱 하나로 모았습니다</h3>
+            <p>사내 PC와 전자기기 400대 이상의 정보가 여러 엑셀 관리대장에 흩어져 있어 기기 관리 담당으로서 IT 자산 관리 앱을 직접 만들었습니다.</p>
             <ul class="list">
-          <li>사내 PC와 전자기기 400대 이상의 데이터를 엑셀로 정리해 한 번에 등록했습니다.</li>
-          <li>차트와 캘린더 뷰, 필터, 권한을 설정하고 보안을 위해 목록 화면에서 IP와 시리얼 번호를 뺐습니다.</li>
-          <li>필요한 기능을 검색해도 정보가 없자 그룹웨어 고객센터에 직접 확인했고, 통계 프로그램 미니탭의 현황 앱과 데이터를 연동했습니다.</li>
-        </ul>
+              <li>엑셀 데이터를 단일 양식으로 정제해 일괄 이관하고 자유롭게 적던 입력 칸은 드롭다운과 날짜 형식으로 표준화했습니다.</li>
+              <li>사용자 권한별 접근 통제를 적용하고 IP와 시리얼 번호 같은 민감 정보는 목록 화면에서 뺐습니다.</li>
+              <li>통계 프로그램 미니탭의 부서와 위치별 사용 현황 대시보드를 만들어 연동했습니다.</li>
+            </ul>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="secrets" class="band">
-    <div class="wrap">
-      <h2 class="title">비밀 값 관리</h2>
-      <p class="desc">DB 비밀번호나 API 키 같은 비밀 값을 세 프로젝트에서 어떻게 다뤘는지 시간 순서로 적었습니다.</p>
-      <div class="steps">
-        <div class="step">
-          <p class="step-label"><span class="n">1단계</span> 프린세스 메이커, 2026.01</p>
-          <h3>코드에 직접 썼습니다</h3>
-          <p>DB 접속 비밀번호를 DAO 코드에 그대로 적었습니다. 2026.12.04에 저장소를 공개하면서 커밋 기록에서 비밀번호를 지웠습니다.</p>
-        </div>
-        <div class="step">
-          <p class="step-label"><span class="n">2단계</span> BookGrow, 2026.02~2026.04</p>
-          <h3>설정 파일에서 분리했습니다</h3>
-          <p>개발 중에는 DB 비밀번호와 소셜 로그인 키, API 키가 설정 파일과 함께 커밋됐습니다. 2026.03.23에 값을 설정 파일 밖으로 옮기고 로컬 설정 파일을 .gitignore에 넣었으며, 배포 때는 GitHub Secrets에서 값을 받게 했습니다.</p>
-        </div>
-        <div class="step">
-          <p class="step-label"><span class="n">3단계</span> 펴봄, 2026.10~</p>
-          <h3>규칙을 먼저 두고 점검을 자동으로 돌렸습니다</h3>
-          <p>첫날인 2026.10.27부터 .env는 Git에서 빼고 .env.example에는 이름만 적었으며, 비밀 값은 Claude 채팅창에 붙여 넣지 않고 제가 직접 입력했습니다. 2026.11.25에는 push 전에 키 모양 문자열 개수를 세어 0이 아니면 멈추는 점검을 더했고, 같은 날 AI가 키 형식을 확인하다 비밀 키 앞 12자를 도구 출력에 찍은 일도 AI 실수 기록에 남겼습니다. 2차 평가에서 강사님께 자주 어기는 규칙을 자동 점검으로 옮기라는 지적을 받은 뒤, 2026.12.04부터는 키 값과 .env 파일, 메일 주소, 문서 주소가 새로 들어갔는지 세는 점검이 pre-push 훅과 PR마다 도는 GitHub Actions에서 돌아갑니다.</p>
-        </div>
-      </div>
-      <p class="footnote">2026.12.04에 펴봄 저장소의 커밋 888개 전체를 OpenAI와 Supabase, Resend 키, DB 주소, 토큰 모양 기준으로 검사했을 때 실제 키 모양 문자열은 나오지 않았습니다.</p>
+      <a class="totop" href="#intro">맨 위로</a>
     </div>
   </section>
 
@@ -456,8 +452,8 @@ footer p { margin: 0; }
     <div class="wrap">
       <h2 class="title">교육과 기술</h2>
       <ul class="list">
-        <li><b>원티드랩 AI 네이티브 커리어 캠프 2기</b> 2026.10~2027.01, 2027년 1월 수료 예정, <a class="ext" href="https://app.notion.com/p/7608ea8ed1008332a17d01b1bea4cf78" target="_blank" rel="noopener noreferrer" aria-label="원티드랩 캠프 데일리 리플렉션">데일리 리플렉션</a></li>
-        <li><b>이스트소프트 오르미 백엔드 과정</b> 2025.11~2026.04, 728시간, Java와 Spring, JPA 중심, 팀 프로젝트 2회 팀장, <a class="ext" href="https://app.notion.com/p/2b18ea8ed100812f8282ef627f1c8beb" target="_blank" rel="noopener noreferrer" aria-label="이스트소프트 과정 데일리 리플렉션">데일리 리플렉션</a></li>
+        <li><b>원티드랩 AI 네이티브 커리어 캠프 2기</b> 2026.10~2027.01, 2027년 1월 수료 예정, <a class="ext" href="https://app.notion.com/p/7608ea8ed1008332a17d01b1bea4cf78" aria-label="원티드랩 캠프 데일리 리플렉션">데일리 리플렉션</a></li>
+        <li><b>이스트소프트 오르미 백엔드 과정</b> 2025.11~2026.04, 728시간, Java와 Spring, JPA 중심, 팀 프로젝트 2회 팀장, <a class="ext" href="https://app.notion.com/p/2b18ea8ed100812f8282ef627f1c8beb" aria-label="이스트소프트 과정 데일리 리플렉션">데일리 리플렉션</a></li>
         <li><b>경성대학교 컴퓨터공학과</b> 2024.02 졸업</li>
       </ul>
       <h3 class="sub">기술</h3>
@@ -478,9 +474,10 @@ footer p { margin: 0; }
           <li><b>MySQL</b> <span class="lv">중급</span> <span class="used">BookGrow</span></li>
         </ul></dd>
       </dl>
+      <a class="totop" href="#intro">맨 위로</a>
     </div>
   </section>
 </main>
-<footer><div class="wrap foot"><p class="contact"><a href="mailto:blackmindy@naver.com">blackmindy@naver.com</a> <a class="ext" href="https://github.com/mini-cs" target="_blank" rel="noopener noreferrer">github.com/mini-cs</a></p><p>2026.12.11 업데이트</p></div></footer>
+<footer><div class="wrap foot"><p class="contact"><a href="mailto:blackmindy@naver.com">blackmindy@naver.com</a> <a class="ext" href="https://github.com/mini-cs">github.com/mini-cs</a></p><p>2026.12.14 업데이트</p></div></footer>
 </body>
 </html>

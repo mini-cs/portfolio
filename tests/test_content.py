@@ -12,11 +12,12 @@ def test_github_links_are_public():
     assert repos and repos <= PUBLIC_REPOS
 
 
-def test_external_links_open_new_tab():
-    external = [a for a in anchors() if a.get("href", "").startswith("http")]
-    assert external
-    for a in external:
-        assert a.get("target") == "_blank" and "noopener" in a.get("rel", ""), a.get("href")
+def test_no_new_tab_links():
+    # 멘토 12/11 39:48 새 탭이 열려 뒤로 가기가 안 되는 줄 알았다 → 모든 링크를 같은 탭으로
+    assert anchors()
+    for a in anchors():
+        assert "target" not in a, a.get("href")
+    assert "target=" not in html()
 
 
 def test_no_stale_table_count():
@@ -78,8 +79,8 @@ def test_princessmaker_links_its_demo_video_because_it_cannot_run():
     h = section_html("princessmaker")
     assert re.search(
         r'<a class="ext" href="https://drive\.google\.com/file/d/1lNuPwulXkdzGljxSCBKSNlnScTQvGTa2/view"'
-        r' target="_blank" rel="noopener noreferrer"[^>]*>시연 영상</a>', h)
-    assert "동작은 시연 영상으로 볼 수 있습니다" in h
+        r'[^>]*>시연 영상</a>', h)
+    assert "종료되어" not in h
 
 
 def test_pyeobom_links_its_v2_demo_video():
@@ -87,7 +88,7 @@ def test_pyeobom_links_its_v2_demo_video():
     h = section_html("pyeobom")
     assert re.search(
         r'<a class="ext" href="https://docs\.google\.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view"'
-        r' target="_blank" rel="noopener noreferrer" aria-label="펴봄 시연 영상">시연 영상</a>', h)
+        r' aria-label="펴봄 시연 영상">시연 영상</a>', h)
     links = re.search(r"<dt>링크</dt><dd>(.*?)</dd>", h).group(1)
     assert links.index("pyeobom.help") < links.index("시연 영상")
 

@@ -8,9 +8,9 @@ from page import PAGE, banned_in, html
 TILES = [
     # (구역 id, 색 클래스, 이름, 한 줄, 기간, 그림)
     ("bookgrow", "t-bookgrow", "BookGrow", "Spring Boot 독서 관리 서비스, 5명 팀 팀장", "2026.02~2026.04", "img/bookgrow-search.jpg"),
-    ("pyeobom", "t-pyeobom", "펴봄", "설명서 Q&amp;A 서비스, 개인 운영", "2026.10~2026.12, 운영 중", "img/pyeobom-answer.jpg"),
+    ("pyeobom", "t-pyeobom", "펴봄", "설명서 Q&amp;A 서비스, 개인 운영", "2026.10~2026.12, 운영 중", "img/pyeobom-answer-1214.jpg"),
     ("princessmaker", "t-princess", "프린세스 메이커", "Java와 Oracle 콘솔 게임, 4명 팀 팀장", "2026.01", "img/princessmaker-console.png"),
-    ("internship", "t-hyosung", "효성전기 IT팀", "협력업체 조회 프로그램 개발, 운영 서버 반영", "2023.09~2023.12", None),
+    ("internship", "t-hyosung", "효성전기 IT팀", "협력사 조회 프로그램 개발, 운영 서버 반영", "2023.09~2023.12", None),
 ]
 COLORS = {"t-bookgrow": "#1e5a46", "t-pyeobom": "#2b4ea8", "t-princess": "#16181d", "t-hyosung": "#e9ecf1"}
 

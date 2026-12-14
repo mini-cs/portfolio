@@ -2,7 +2,7 @@ import re
 
 from page import anchors, html, section_ids
 
-SECTION_IDS = ["intro", "bookgrow", "pyeobom", "princessmaker", "internship", "secrets", "education"]
+SECTION_IDS = ["intro", "bookgrow", "pyeobom", "princessmaker", "internship", "education"]
 
 
 def test_sections_in_order():
