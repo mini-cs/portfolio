@@ -77,6 +77,19 @@ figure.diagram { max-width: none; }
 .story .feat-pic img { width: 100%; }
 .feat-txt h3 { margin-top: 0; }
 
+/* 화면 타일(2026-12-14 A안): 웹처럼 2열, 종이에서는 눌러 볼 수 없으므로 그림을 자르지 않고 전체를 보인다 */
+.feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin-top: 14px; }
+.story > .feat.wide + .feats { margin-top: 16px; }
+.feats > .shot, .feats > .feat { margin: 0; break-inside: avoid; }
+.feats > .shot img, .feats .feat-pic img { width: 150px; }
+.feats > .shot figcaption { margin-top: 6px; font-size: 14px; line-height: 1.68; color: var(--body); }
+.feats > .shot figcaption b { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.feats .feat-txt { margin-top: 6px; }
+.feats .feat-txt h3 { font-size: 15px; font-weight: 600; line-height: 1.5; }
+.feats .feat-txt p { margin-top: 4px; font-size: 14px; color: var(--body); }
+.story > .feats + h3 { margin-top: 16px; }
+.viewer { display: none !important; }
+
 /* 교육과 기술 */
 .sub { font-size: 15px; font-weight: 600; margin-top: 18px; break-after: avoid; }
 .skills { display: grid; grid-template-columns: 6em minmax(0, 1fr); margin: 6px 0 0; border-top: 1px solid var(--line); break-inside: avoid; }

@@ -151,3 +151,21 @@ def test_toc_has_no_secrets_section():
 def test_feature_rows_keep_picture_and_text_together(printed):
     rows = printed.eval_on_selector_all(".feat", "els => els.map(e => getComputedStyle(e).breakInside)")
     assert rows and all(r == "avoid" for r in rows), rows
+
+
+def test_print_hides_viewer(printed):
+    # 그림 크게 보기 창은 웹 전용
+    shown = printed.evaluate("() => { const d = document.querySelector('dialog.viewer'); d.showModal(); const s = getComputedStyle(d).display; d.close(); return s; }")
+    assert shown == "none", shown
+
+
+def test_print_tiles_two_columns_with_whole_pictures(printed):
+    # A안 타일을 종이에도 2열로 두되, 웹처럼 아래를 자르지 않고 그림 전체를 보인다(PDF에서는 눌러 볼 수 없다)
+    for sec, n in [("bookgrow", 2), ("pyeobom", 4)]:
+        cells = printed.eval_on_selector_all(f"#{sec} .feats > *", "els => els.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; })")
+        assert len(cells) == n and len({l for l, _ in cells}) == 2, (sec, cells)
+        pics = printed.eval_on_selector_all(f"#{sec} .feats img", """els => els.map(e => {
+            const i = e.getBoundingClientRect(), a = e.closest('a').getBoundingClientRect();
+            return [i.top >= a.top - 1, i.bottom <= a.bottom + 1, i.width, i.height]; })""")
+        for inside_top, inside_bottom, w, h in pics:
+            assert inside_top and inside_bottom and 0 < w <= 160 and h > 0, (sec, pics)
