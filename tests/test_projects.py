@@ -77,7 +77,7 @@ def test_bookgrow_hero_and_features():
 
 def test_bookgrow_matches_resume():
     t = section_text(BG)
-    for s in ["키워드만", "3단계 검색", "국립중앙도서관 API", "네이버 API", "ISBN", "개인화 도서 추천", "최대 10권", "JSON",
+    for s in ["키워드만", "3단계 검색", "국립중앙도서관 API", "네이버 API", "ISBN", "개인화 도서 추천", "JSON",
               "앨런 AI", "줄거리", "GitHub Actions", "EC2", "GitHub Secrets", "폴더 구조를 출력", "WBS", "마이페이지 컨트롤러", "서비스 계층"]:
         assert s in t, s
     # 멘토 12/11 28:04 세 권, 28:46 테이블 14개, 32:31 구현 분담, 12/11 본인 결정 배포 횟수와 커밋 수
@@ -119,8 +119,8 @@ def test_pyeobom_hero_and_features():
 
 def test_pyeobom_matches_resume():
     t = section_text(PY)
-    for s in ["제조사 약관", "800자", "100자", "text-embedding-3-small", "pgvector", "코사인 거리", "gpt-6-luna", "20분의 1",
-              "찾지 못했다", "DB 연결에만 약 4초", "약 7.8초에서 2.7초", "Supabase", "RLS", "DB 트리거", "24시간",
+    for s in ["제조사 약관", "800자", "100자", "text-embedding-3-small", "pgvector", "코사인 거리", "gpt-6-luna", "가격이 합리적인",
+              "찾지 못했다", "Supabase", "RLS", "DB 트리거", "레이트 리밋",
               "실패하는 테스트를 먼저 커밋", "PR", "미리보기 배포", "승인한 것만", "push 직전 훅", "되돌리기 어려운"]:
         assert s in t, s
     # 작은 평가 숫자와 요청 번호는 꼬리 질문을 부르므로 빼고(멘토 12/10 40:35, 45:25) 이력서와 맞춤
@@ -171,8 +171,8 @@ def test_internship_matches_resume():
         "흩어진 IT 자산 관리를 앱 하나로 모았습니다",
     ]
     t = section_text(IN)
-    for s in ["구매팀", "스칼라 서브쿼리", "하나의 쿼리로 통합 조회", "MyBatis 매퍼", "누락되는 결함", "e-Pro", "UPDATE 쿼리",
-              "400대 이상", "직접 만들었습니다", "접근 통제", "IP와 시리얼 번호", "미니탭"]:
+    for s in ["구매팀", "쿼리를 하나로 결합", "MyBatis 매퍼", "누락되는 결함", "누락된 SQL", "e-Pro", "일관성과 정확성",
+              "400대 이상", "직접 만들었습니다", "접근 범위", "IP와 시리얼 번호", "미니탭"]:
         assert s in t, s
     # 멘토 12/11 07:46 구매팀원 피드백과 가독성 줄, 15:34 Works 표기, 12/10 고객센터 줄
     for s in ["Works", "다우오피스", "고객센터", "구매팀원이 직접 보고", "글자 크기", "HR", "업무 전체가 멈", "직접 운영 서버에 올", "현업"]:
