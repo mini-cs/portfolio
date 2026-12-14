@@ -85,7 +85,7 @@ def test_phone_tiles_two_columns(page, width):
     widths = [b["w"] for b in bg + py]
     assert max(widths) - min(widths) <= 1, widths
     wrap = box(page, "#pyeobom .wrap")
-    assert widths[0] >= (wrap["w"] - 28) / 2 - 1, (widths, wrap)  # 칸이 그리드 한 칸을 다 쓴다
+    assert widths[0] >= (wrap["w"] - 28) / 2 - 3, (widths, wrap)  # 칸이 그리드 한 칸을 다 쓴다(카드 테두리 1px씩 안쪽)
     # 휴대폰 화면은 칸 폭의 54%로 칸 가운데, 위에서 36px
     imgs = boxes(page, "#bookgrow .feats img, #pyeobom .feats img")
     assert len(imgs) == 6
@@ -119,3 +119,38 @@ def test_tiles_single_column_on_phones(page, width):
         assert len(heads) == len(pics)
         for p, hd in zip(pics, heads):
             assert 0 <= hd["t"] - p["b"] <= 40, (sec, p, hd)
+
+
+CARDS = "#bookgrow .feats > *, #pyeobom .feats > *, #bookgrow .feat.wide"
+
+
+@pytest.mark.parametrize("width", [1440, 820, 375])
+def test_picture_and_text_are_one_card(page, width):
+    # 본인 12/14 '사진만 나눠진 느낌' → 사진과 설명을 얇은 테두리 하나로 묶는다(B안). 사진 칸은 회색, 설명 칸은 흰색
+    open_at(page, width)
+    cards = page.eval_on_selector_all(CARDS, """els => els.map(e => {
+        const s = getComputedStyle(e), r = e.getBoundingClientRect();
+        const te = e.querySelector('.feat-txt, figcaption'), t = te.getBoundingClientRect(), ts = getComputedStyle(te);
+        // 글자가 놓이는 안쪽 상자(안쪽 여백을 뺀 자리)
+        return {bw: s.borderTopWidth, bc: s.borderTopColor, bg: s.backgroundColor, rad: s.borderTopLeftRadius,
+                l: r.left, r: r.right, b: r.bottom,
+                tl: t.left + parseFloat(ts.paddingLeft), tr: t.right - parseFloat(ts.paddingRight), tb: t.bottom - parseFloat(ts.paddingBottom)}; })""")
+    assert len(cards) == 7
+    for c in cards:
+        assert (c["bw"], c["bc"], c["bg"], c["rad"]) == ("1px", "rgb(226, 226, 226)", "rgb(255, 255, 255)", "0px"), c
+        assert c["tl"] >= c["l"] + 20 or width >= 900, c  # 넓은 화면의 검색 줄은 글이 그림 오른쪽
+        assert c["tr"] <= c["r"] - 20 and c["tb"] <= c["b"] - 20, c
+    lines = page.eval_on_selector_all("#bookgrow .feats > .feat .feat-pic > a, #pyeobom .feats > .feat .feat-pic > a, #pyeobom .feats > .shot > a",
+                                      "els => els.map(e => getComputedStyle(e).borderBottomWidth)")
+    assert set(lines) == {"1px"}, lines
+
+
+def test_cards_in_a_row_are_the_same_height(page):
+    open_at(page, 1440)
+    for sec in ["bookgrow", "pyeobom"]:
+        cs = boxes(page, f"#{sec} .feats > *")
+        rows = {}
+        for c in cs:
+            rows.setdefault(round(c["t"]), []).append(c["h"])
+        for hs in rows.values():
+            assert max(hs) - min(hs) <= 1, (sec, rows)

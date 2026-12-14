@@ -169,3 +169,9 @@ def test_print_tiles_two_columns_with_whole_pictures(printed):
             return [i.top >= a.top - 1, i.bottom <= a.bottom + 1, i.width, i.height]; })""")
         for inside_top, inside_bottom, w, h in pics:
             assert inside_top and inside_bottom and 0 < w <= 160 and h > 0, (sec, pics)
+
+
+def test_print_feature_cards_are_bordered(printed):
+    # 웹 B안처럼 종이에서도 사진과 설명을 테두리 하나로 묶는다
+    ws = printed.eval_on_selector_all("#bookgrow .feats > *, #pyeobom .feats > *, #bookgrow .feat.wide", "els => els.map(e => getComputedStyle(e).borderTopWidth)")
+    assert len(ws) == 7 and set(ws) == {"1px"}, ws
