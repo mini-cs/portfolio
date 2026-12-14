@@ -21,6 +21,7 @@
   --faint: #666666;
   --pen: #1f3fbf;
   --line: #e2e2e2;
+  --mat: #f1f1f0;
   --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "D2Coding", monospace;
   --wrap: 1000px;
@@ -83,32 +84,49 @@ main > section + section { border-top: 1px solid var(--line); }
 
 /* 프로젝트 본문 */
 .story { margin-top: 56px; }
-.story > *:not(.diagram) { max-width: 680px; }
+.story > *:not(.diagram):not(.feat):not(.feats) { max-width: 680px; }
 .story h3 { font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; margin-top: 40px; }
 .story h3:first-child { margin-top: 0; }
 .story p { margin-top: 10px; font-size: 17px; line-height: 1.75; color: var(--body); }
 figure { margin: 24px 0 0; }
 figure img { display: block; max-width: 100%; height: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 12px; }
 figcaption { margin-top: 8px; font-size: 15px; color: var(--faint); }
+/* 프로젝트 화면(본인 A안 2026-12-14): 가로로 넓은 화면은 한 줄, 세로로 긴 휴대폰 화면은 2열 타일, 모든 화면은 같은 회색 판 위.
+   판은 각지게, 판 안 그림은 테두리 없이 모서리 4px. 휴대폰 화면은 판 아래에서 잘리고 누르면 전체가 뜬다 */
 .shot { margin: 48px 0 0; }
-.shot img { width: 680px; padding: 0; border-radius: 4px; }
-.shot img.phone { width: 320px; }
+.shot > a, .feat-pic > a { display: block; width: auto; background: var(--mat); }
+.shot > a { padding: 30px; }
+.shot img, .feat-pic img { border: 0; padding: 0; border-radius: 4px; background: var(--paper); }
+.shot img { width: 100%; }
 .shot figcaption { margin-top: 12px; max-width: 40em; }
-
-/* 기능 줄: 화면 한 장과 한두 문장(2026-12-14). 넓은 화면에서는 나란히, 좁은 화면에서는 위아래 */
-.story > .feat { max-width: 920px; display: grid; gap: 18px 40px; align-items: start; margin-top: 64px; }
-.story > .feat:first-child { margin-top: 0; }
-.story > .feat + h3 { margin-top: 72px; }
 .feat-pic { margin: 0; }
-.feat-pic img { width: 100%; max-width: 240px; padding: 0; }
-.feat.wide .feat-pic img { max-width: 100%; }
-.feat-txt p:first-of-type { margin-top: 12px; }
-@media (max-width: 767px) {
-  .story > .feat { display: flex; flex-direction: column-reverse; }
+.feat-txt h3, .feats > .shot figcaption b { font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; color: var(--ink); }
+.feat-txt p, .feats > .shot figcaption { font-size: 17px; line-height: 1.75; color: var(--body); }
+.feat-txt p { margin-top: 10px; }
+.feats > .shot figcaption b { display: block; margin-bottom: 10px; }
+
+/* 한 줄: 넓은 기능 화면(BookGrow 검색) */
+.feat.wide .feat-pic > a { padding: 30px; }
+.feat.wide .feat-pic img { width: 100%; }
+.feat.wide .feat-txt { margin-top: 24px; }
+.feat.wide + .feats { margin-top: 64px; }
+@media (min-width: 900px) {
+  .feat.wide { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: 44px; align-items: center; }
+  .feat.wide .feat-txt { margin-top: 0; }
 }
-@media (min-width: 768px) {
-  .story > .feat { grid-template-columns: 240px minmax(0, 1fr); }
-  .story > .feat.wide { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+
+/* 타일: 휴대폰 화면 2열(펴봄은 운영 화면까지 네 칸) */
+.feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 28px; }
+.wrap > .feats { margin-top: 48px; }
+.feats > .shot { margin: 0; }
+.feats > .feat .feat-pic > a, .feats > .shot > a { position: relative; height: 400px; padding: 0; overflow: hidden; }
+.feats > .feat .feat-pic img, .feats > .shot img { position: absolute; top: 36px; left: 50%; width: 54%; transform: translateX(-50%); }
+.feats .feat-txt, .feats > .shot figcaption { margin-top: 20px; max-width: none; }
+.story > .feats + h3 { margin-top: 72px; }
+@media (max-width: 767px) {
+  .feats { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .feats > .feat .feat-pic > a, .feats > .shot > a { height: 420px; }
+  .feats > .feat .feat-pic img, .feats > .shot img { width: 62%; }
 }
 .totop { display: inline-block; margin-top: 56px; padding: 6px 0; font-size: 15px; color: var(--faint); }
 
@@ -295,18 +313,20 @@ footer p { margin: 0; }
             <p>앞 단계에서 찾지 못한 책과 비어 있는 표지와 소개는 다음 단계에서 채웁니다. API로 찾은 책은 ISBN이나 정규화한 제목과 저자로 같은 책인지 확인해 DB에 저장하므로 검색이 쌓일수록 도서 DB도 함께 채워집니다.</p>
           </div>
         </div>
-        <div class="feat">
-          <figure class="feat-pic"><a href="img/bookgrow-ai-recommend.jpg"><img src="img/bookgrow-ai-recommend.jpg" alt="BookGrow AI 독서 도우미의 취향 기반 추천 화면, 책장을 분석해 추천한 도서 목록" width="358" height="610"></a></figure>
-          <div class="feat-txt">
-            <h3>책장을 바탕으로 한 개인화 도서 추천</h3>
-            <p>사용자가 책장에 담은 책의 제목과 저자, 장르, 완독 여부를 AI가 읽을 수 있는 문장으로 가공해 앨런 AI에 넘겼습니다. AI가 없는 책을 지어내지 않도록 실존 도서만 정해진 JSON 형식으로 돌려받게 프롬프트를 다듬었습니다.</p>
+        <div class="feats">
+          <div class="feat">
+            <figure class="feat-pic"><a href="img/bookgrow-ai-recommend.jpg"><img src="img/bookgrow-ai-recommend.jpg" alt="BookGrow AI 독서 도우미의 취향 기반 추천 화면, 책장을 분석해 추천한 도서 목록" width="358" height="610"></a></figure>
+            <div class="feat-txt">
+              <h3>책장을 바탕으로 한 개인화 도서 추천</h3>
+              <p>사용자가 책장에 담은 책의 제목과 저자, 장르, 완독 여부를 AI가 읽을 수 있는 문장으로 가공해 앨런 AI에 넘겼습니다. AI가 없는 책을 지어내지 않도록 실존 도서만 정해진 JSON 형식으로 돌려받게 프롬프트를 다듬었습니다.</p>
+            </div>
           </div>
-        </div>
-        <div class="feat">
-          <figure class="feat-pic"><a href="img/bookgrow-ai-summary.jpg"><img src="img/bookgrow-ai-summary.jpg" alt="BookGrow AI 독서 도우미의 줄거리 요약 화면, 검색해 고른 책의 줄거리를 요약한 답" width="396" height="615"></a></figure>
-          <div class="feat-txt">
-            <h3>앨런 AI로 책 줄거리를 요약해 보여 줍니다</h3>
-            <p>같은 AI 독서 도우미에서 책을 검색해 고르면 앨런 AI가 그 책의 줄거리를 요약해 보여 줍니다. 줄거리 요약과 책장 기반 추천은 제가 구현했습니다.</p>
+          <div class="feat">
+            <figure class="feat-pic"><a href="img/bookgrow-ai-summary.jpg"><img src="img/bookgrow-ai-summary.jpg" alt="BookGrow AI 독서 도우미의 줄거리 요약 화면, 검색해 고른 책의 줄거리를 요약한 답" width="396" height="615"></a></figure>
+            <div class="feat-txt">
+              <h3>앨런 AI로 책 줄거리를 요약해 보여 줍니다</h3>
+              <p>같은 AI 독서 도우미에서 책을 검색해 고르면 앨런 AI가 그 책의 줄거리를 요약해 보여 줍니다. 줄거리 요약과 책장 기반 추천은 제가 구현했습니다.</p>
+            </div>
           </div>
         </div>
         <h3>push하면 EC2까지 자동으로 배포되는 CI/CD</h3>
@@ -337,11 +357,11 @@ footer p { margin: 0; }
         <div><dt>기술</dt><dd>Python, FastAPI, OpenAI API, Neon Postgres, pgvector, Supabase, Vercel</dd></div>
         <div><dt>링크</dt><dd><a class="ext" href="https://pyeobom.help">pyeobom.help</a> <a class="ext" href="https://github.com/mini-cs/pyeobom" aria-label="펴봄 GitHub 저장소"><img class="logo" src="img/github-mark.svg" alt="" width="98" height="96">GitHub</a> <a class="ext" href="https://app.notion.com/p/Q-A-4068ea8ed10081a69794cddee580935c" aria-label="펴봄 Notion 페이지"><img class="logo" src="img/notion-logo.png" alt="" width="64" height="64">Notion</a> <a class="ext" href="https://docs.google.com/videos/d/1K51ltGYCj1-XOealQtzqDZE2C57DyaD3t9toan2CH6o/view" aria-label="펴봄 시연 영상"><img class="icon" src="img/icon-video.svg" alt="" width="24" height="24">시연 영상</a></dd></div>
       </dl>
-      <figure class="shot">
-        <a href="img/pyeobom-answer-1214.jpg"><img class="phone" src="img/pyeobom-answer-1214.jpg" alt="펴봄 운영 화면, 이불 코스의 최대 용량을 묻자 4 kg이라고 답하고 사용설명서 22쪽 원문을 펼친 모습" width="390" height="620"></a>
-        <figcaption>2026.12.14에 찍은 운영 화면입니다. LG 드럼세탁기에서 이불 코스의 최대 용량을 묻자 4 kg이라고 답하고, 근거로 사용설명서 22쪽 원문을 펼쳐 보여 줍니다.</figcaption>
-      </figure>
-      <div class="story">
+      <div class="feats">
+        <figure class="shot">
+          <a href="img/pyeobom-answer-1214.jpg"><img src="img/pyeobom-answer-1214.jpg" alt="펴봄 운영 화면, 이불 코스의 최대 용량을 묻자 4 kg이라고 답하고 사용설명서 22쪽 원문을 펼친 모습" width="390" height="620"></a>
+          <figcaption><b>운영 화면</b> 2026.12.14에 찍은 운영 화면입니다. LG 드럼세탁기에서 이불 코스의 최대 용량을 묻자 4 kg이라고 답하고, 근거로 사용설명서 22쪽 원문을 펼쳐 보여 줍니다.</figcaption>
+        </figure>
         <div class="feat">
           <figure class="feat-pic"><a href="img/pyeobom-models.jpg"><img src="img/pyeobom-models.jpg" alt="펴봄 세탁기 모델 고르기 화면, 삼성과 LG 세탁기 모델 목록" width="390" height="620"></a></figure>
           <div class="feat-txt">
@@ -364,6 +384,8 @@ footer p { margin: 0; }
             <p>2차 개발에서 더한 기능입니다. 모델 추가 요청이 무분별하게 들어오지 않도록 Supabase 인증으로 로그인한 사용자만 요청하게 했습니다. 요청 테이블에는 RLS를 걸어 자기 요청만 보게 하고, 요청이 동시에 들어와도 한도를 넘지 않도록 DB 트리거로 사용자별 레이트 리밋을 걸었습니다. 요청이 들어오거나 상태가 바뀌면 메일로 알려 줍니다.</p>
           </div>
         </div>
+      </div>
+      <div class="story">
         <h3>질문 하나가 답이 되기까지</h3>
         <figure class="diagram" id="pyeobom-flow">
           <ol class="flow">

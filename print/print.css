@@ -73,6 +73,7 @@ figure.diagram { max-width: none; }
 .story > .feat.wide { grid-template-columns: 250px minmax(0, 1fr); }
 .story > .feat:first-child { margin-top: 0; }
 .feat-pic { margin: 0; }
+.feat { break-inside: avoid; }
 .story .feat-pic img { width: 100%; }
 .feat-txt h3 { margin-top: 0; }
 

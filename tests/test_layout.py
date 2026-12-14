@@ -142,12 +142,5 @@ def test_feature_pictures_are_not_much_taller_than_needed(page, width):
         assert h <= 480, (src, h)
 
 
-@pytest.mark.parametrize("width", [320, 375])
-def test_feature_heading_comes_before_picture_on_phones(page, width):
-    # 최종 검토 2026-12-14: 휴대폰에서 그림이 한 화면 넘게 먼저 나와 무슨 기능인지 늦게 알았다
-    page.set_viewport_size({"width": width, "height": 800})
-    page.goto(PAGE.as_uri())
-    tops = page.eval_on_selector_all(".feat", "els => els.map(e => [e.querySelector('h3').getBoundingClientRect().top, e.querySelector('img').getBoundingClientRect().top])")
-    assert tops
-    for h3_top, img_top in tops:
-        assert h3_top < img_top, (h3_top, img_top)
+# 휴대폰에서 소제목을 그림 앞에 두던 테스트(12/14 최종 검토)는 A안에서 뺐다: 멘토 12/14 16:01 "이미지가 먼저 오는 게 맞고".
+# 그림이 한 화면을 덮던 원래 문제는 타일 그림 칸 높이 제한으로 막는다(test_tiles_layout.py::test_tiles_single_column_on_phones).
