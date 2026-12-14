@@ -58,8 +58,8 @@ def test_bookgrow_head():
     assert f["기간"] == "2026.02~2026.04"
     assert f["역할"] == "팀장, 백엔드 개발과 DB 설계, 팀 5명"
     assert f["기술"] == "Java, Spring Boot, JPA, Spring Security, MySQL, AWS EC2, AWS S3, GitHub Actions"
-    assert re.search(r'href="https://github\.com/2025-EST-BE-13/OMG"[^>]*aria-label="BookGrow GitHub 저장소">GitHub</a>', f["링크"])
-    assert re.search(r'href="https://app\.notion\.com/p/BookGrow-2f898ed17e8881c0bac0c173b9f7293a"[^>]*>Notion</a>', f["링크"])
+    assert re.search(r'href="https://github\.com/2025-EST-BE-13/OMG"[^>]*aria-label="BookGrow GitHub 저장소"><img class="logo" src="img/github-mark\.svg"[^>]*>GitHub</a>', f["링크"])
+    assert re.search(r'href="https://app\.notion\.com/p/BookGrow-2f898ed17e8881c0bac0c173b9f7293a"[^>]*><img class="logo" src="img/notion-logo\.png"[^>]*>Notion</a>', f["링크"])
     assert re.search(r'href="https://drive\.google\.com/file/d/1jdhhAwa8tlz5ZpeWbXC9OHKVh-jLbGBO/view"[^>]*>시연 영상</a>', f["링크"])
     t = section_text(BG)
     assert "국립중앙도서관 사서 추천 도서 공공데이터로 만든 어린이와 청소년 독서 관리 서비스입니다." in t

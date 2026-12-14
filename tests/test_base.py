@@ -68,7 +68,7 @@ def test_intro_is_name_role_two_sentences_and_actions():
     acts = re.search(r'<div class="acts">(.*?)</div>', h, re.S).group(1)
     assert '<a class="pdf" href="portfolio.pdf" download="임종찬_포트폴리오.pdf">PDF 내려받기</a>' in acts
     assert ('<a class="ext" href="https://github.com/mini-cs" '
-            'aria-label="임종찬 GitHub 프로필">GitHub</a>') in acts
+            'aria-label="임종찬 GitHub 프로필"><img class="logo" src="img/github-mark.svg" alt="" width="98" height="96">GitHub</a>') in acts
     assert '<a href="mailto:blackmindy@naver.com">메일</a>' in acts
 
 

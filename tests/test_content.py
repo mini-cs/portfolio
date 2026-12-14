@@ -28,7 +28,9 @@ def test_images_exist_with_alt():
     found = imgs()
     assert found
     for i in found:
-        assert i.get("alt")
+        # 링크 앞 로고는 글자와 aria-label이 이름을 말하므로 꾸밈 그림(alt="")으로 둔다
+        if i.get("class") != "logo":
+            assert i.get("alt")
         assert (PAGE.parent / i["src"]).is_file(), i["src"]
 
 
@@ -44,7 +46,7 @@ REFLECTIONS = [
 
 def test_project_notion_links():
     for sec, url in NOTION.items():
-        assert re.search(rf'href="{re.escape(url)}"[^>]*>Notion</a>', section_html(sec)), sec
+        assert re.search(rf'href="{re.escape(url)}"[^>]*><img class="logo" src="img/notion-logo\.png"[^>]*>Notion</a>', section_html(sec)), sec
     assert "Notion 정리" not in html()
 
 

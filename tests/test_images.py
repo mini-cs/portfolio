@@ -28,7 +28,9 @@ def test_images_are_light():
 
 def test_every_img_has_alt_and_size():
     for i in imgs():
-        assert i.get("alt", "").strip(), i.get("src")
+        # 링크 앞 로고는 글자와 aria-label이 이름을 말하므로 꾸밈 그림(alt="")으로 둔다
+        if i.get("class") != "logo":
+            assert i.get("alt", "").strip(), i.get("src")
         assert i.get("width") and i.get("height"), i.get("src")
 
 
